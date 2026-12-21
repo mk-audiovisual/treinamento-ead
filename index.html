@@ -597,18 +597,18 @@ body.modo-datashow .topbar{display:none}
 #adminPanel .hint{display:none}#adminPanel h3{font-size:22px;margin-top:28px}
 #adminPanel .btn{font-size:18px;padding:16px 20px}
 .btn{font-size:18px}
-/* v23 — seleção múltipla de treinamentos */
-.v23-card{position:relative}
-.v23-check{display:flex;align-items:center;gap:12px;margin-top:14px;font-size:17px;font-weight:800;cursor:pointer}
-.v23-check input{width:34px;height:34px;flex:0 0 auto;accent-color:#15803d;cursor:pointer}
-.v23-card.selecionado{outline:5px solid #15803d;outline-offset:-5px}
-.v23-selecao-bar{display:none;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}
-body.ead-admin .v23-selecao-bar{display:flex}
-.v23-selecao-bar button{border:0;border-radius:14px;padding:14px 18px;font-size:17px;font-weight:800;cursor:pointer;background:#15803d;color:#fff}
-.v23-selecao-bar button.sec{background:#475569}
-#v23ResumoSelecao{font-size:18px;font-weight:800;background:#dcfce7;color:#14532d;border-radius:14px;padding:14px;margin:12px 0}
+/* v24 — seleção múltipla de treinamentos */
+.v24-card{position:relative}
+.v24-check{display:flex;align-items:center;gap:12px;margin-top:14px;font-size:17px;font-weight:800;cursor:pointer}
+.v24-check input{width:34px;height:34px;flex:0 0 auto;accent-color:#15803d;cursor:pointer}
+.v24-card.selecionado{outline:5px solid #15803d;outline-offset:-5px}
+.v24-selecao-bar{display:none;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}
+body.ead-admin .v24-selecao-bar{display:flex}
+.v24-selecao-bar button{border:0;border-radius:14px;padding:14px 18px;font-size:17px;font-weight:800;cursor:pointer;background:#15803d;color:#fff}
+.v24-selecao-bar button.sec{background:#475569}
+#v24ResumoSelecao{font-size:18px;font-weight:800;background:#dcfce7;color:#14532d;border-radius:14px;padding:14px;margin:12px 0}
 </style>
-<header><h1>🎓 Treinamento EAD <span class="badge">v23</span></h1><p>Escolha o treinamento e siga os passos 1, 2 e 3.</p></header>
+<header><h1>🎓 Treinamento EAD <span class="badge">v24</span></h1><p>Escolha o treinamento e siga os passos 1, 2 e 3.</p></header>
 <div class="topbar">
 <span class="quem" id="quemLogado"></span>
 <nav class="abas">
@@ -626,7 +626,7 @@ body.ead-admin .v23-selecao-bar{display:flex}
 <main>
 
 <section class="card" id="v21Home"><h2>Meus treinamentos</h2>
-<div class="v23-selecao-bar" id="v23BarraSelecao"><strong>Selecionar vários treinamentos:</strong><button type="button" onclick="v23SelecionarTodos()">☑ Selecionar todos</button><button type="button" class="sec" onclick="v23LimparSelecao()">Limpar</button><span id="v23Contagem"></span></div>
+<div class="v24-selecao-bar" id="v24BarraSelecao"><strong>Selecionar vários treinamentos:</strong><button type="button" onclick="v24SelecionarTodos()">☑ Selecionar todos</button><button type="button" class="sec" onclick="v24LimparSelecao()">Limpar</button><span id="v24Contagem"></span></div>
 <div class="v21-cards" id="v21Cards"></div>
 <div class="v21-passos">
 <button class="v21-passo" onclick="v21Ir('video')">1 · Assistir ao vídeo</button>
@@ -670,7 +670,7 @@ body.ead-admin .v23-selecao-bar{display:flex}
 <p class="hint" id="projMsg"></p>
 <h3>👥 Participantes dos projetos selecionados</h3>
 <p class="hint">Marque <b>vários treinamentos</b> nos cartões acima, cole <b>um nome por linha</b>, defina a <b>senha padrão</b> e adicione uma vez só. As mesmas pessoas entram em todos os projetos selecionados e veem todos eles ao entrar.</p>
-<div id="v23ResumoSelecao">Projetos selecionados: carregando…</div>
+<div id="v24ResumoSelecao">Projetos selecionados: carregando…</div>
 <label>Nomes dos participantes (um por linha)</label><textarea id="admNomes" rows="6" placeholder="Nome completo 1&#10;Nome completo 2" style="width:100%"></textarea>
 <div class="grid2"><div><label>Senha padrão dos participantes</label><input id="admSenhaPadrao" placeholder="Senha padrão definida pelo administrador"></div>
 <div><label>Função padrão (opcional)</label><input id="admFuncaoPadrao" placeholder="Ex.: Ajudante de saneamento"></div></div>
@@ -1578,8 +1578,18 @@ window.irAba=function(aba){
  window.scrollTo(0,0)};
 function abaGuardada(){
  try{return localStorage.getItem(chaveAba())}catch(e){return null}}
+/* v24: função Administrador no cadastro do aluno abre o painel interno
+   com o próprio login/senha do EAD, sem senha geral da Central.
+   Aluno comum nunca herda sessão administrativa de outro login. */
+function ehFuncaoAdmin(a){
+ var f=String((a&&a.funcao)||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim().toLowerCase();
+ return f==="admin"||f.indexOf("administrador")===0||f.indexOf("administradora")===0}
 function aplicarAluno(a){
  window.__eadAluno=a;
+ if(a&&ehFuncaoAdmin(a)){lsSet("ead-admin-sessao",{admin:true,login:a.login,nome:a.nome,via:"funcao"})}
+ else if(a){var admAnt=lsGet("ead-admin-sessao",null);
+  if(admAnt&&(admAnt.via==="funcao"||admAnt.login!==a.login)){try{localStorage.removeItem("ead-admin-sessao")}catch(e){}
+   document.body.classList.remove("ead-admin")}}
  var box=$("loginAluno");
  box.querySelector(".deslogado").style.display=a?"none":"";
  box.querySelector(".logado").style.display="none";
@@ -1589,7 +1599,8 @@ function aplicarAluno(a){
   $("quemLogado").textContent="👤 "+a.nome;
   $("aluno").value=a.nome;$("funcao").value=a.funcao||"";$("empresa").value=a.empresa||"";
   ["aluno","funcao","empresa"].forEach(function(id){$(id).readOnly=true});
-  if(modo==="teste")irAba("teste");
+  if(ehFuncaoAdmin(a)&&modo!=="datashow")mostrarAdmin();
+  else if(modo==="teste")irAba("teste");
   else if(modo!=="datashow"){var ab=abaGuardada();
    if(ab==="config"&&adminOk())mostrarAdmin();
    else irAba((ab==="config"||ab==="modelo")?"aulas":(ab||"aulas"));}}
@@ -1633,7 +1644,7 @@ window.alunoEntrar=function(){
    .then(function(r){return r.ok?r.json():[]}).catch(function(){return[]})
    .then(function(rows){
      var projetosAluno=(rows||[]).map(function(x){return x.projeto});
-     /* v23: mescla vínculo por projeto + fallback lista no cadastro principal */
+     /* v24: mescla vínculo por projeto + fallback lista no cadastro principal */
      if(a.projeto)String(a.projeto).split(",").forEach(function(p){p=p.trim();if(p&&projetosAluno.indexOf(p)<0)projetosAluno.push(p)});
     var s={login:a.login,nome:a.nome,funcao:a.funcao||"",empresa:a.empresa||"",projeto:projetosAluno[0]||a.projeto||null,projetos:projetosAluno};
     lsSet("ead-aluno-sessao",s);$("alMsg").textContent="";
@@ -1647,7 +1658,8 @@ window.alunoEntrar=function(){
 /* Administrador */
 function adminOk(){var a=lsGet("ead-admin-sessao",null);return !!(a&&a.admin)}
 window.abrirConfig=function(){
- if(adminOk()){mostrarAdmin();return}
+ if(window.__eadAluno&&ehFuncaoAdmin(window.__eadAluno)){lsSet("ead-admin-sessao",{admin:true,login:window.__eadAluno.login,nome:window.__eadAluno.nome,via:"funcao"});mostrarAdmin();return}
+ if(adminOk()&&(!window.__eadAluno||ehFuncaoAdmin(window.__eadAluno))){mostrarAdmin();return}
  var senha=prompt("Senha do administrador (a mesma da Central):");
  if(!senha)return;
  sha("admin|"+senha).then(function(hash){
@@ -1737,7 +1749,7 @@ function vincularParticipanteVarios(login,projetosIds){
  return Promise.all((projetosIds||[]).map(function(id){return vincularParticipante(login,id)}))
   .then(function(res){return res.every(Boolean)}).catch(function(){return false})}
 function salvarProjetosFallback(login,projetosIds){
- /* Sem SQL v20, guarda a lista no cadastro principal; login v23 lê a lista. */
+ /* Sem SQL v20, guarda a lista no cadastro principal; login v24 lê a lista. */
  return fetch(SB+"/rest/v1/ead_alunos?login=eq."+encodeURIComponent(login),{method:"PATCH",headers:hdrs({Prefer:"return=minimal"}),
   body:JSON.stringify({projeto:(projetosIds||[]).join(",")})})
  .then(function(r){return r.ok}).catch(function(){return false})}
@@ -2367,7 +2379,7 @@ document.addEventListener("visibilitychange",function(){if(!document.hidden)eadP
 <script>window.MK_FACE_AUTH={system:"treinamento-ead",systemName:"Treinamento EAD",alwaysShow:false}</script>
 <script src="mk-face-auth.js" defer></script>
 
-<script id="v23-selecao-multipla-js">
+<script id="v24-selecao-multipla-js">
 function v21Ir(onde){
  var ids={video:['secAula1','secAula2','secAula3','secAulaNR'],teste:['secTeste'],pdf:['secAnexos','secCert']}[onde]||[];
  for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);
@@ -2375,55 +2387,55 @@ function v21Ir(onde){
 }
 function v21AdminIr(id){abrirConfig();setTimeout(function(){var el=document.getElementById(id);
  if(el){el.scrollIntoView({behavior:'smooth',block:'center'});if(el.focus)el.focus()}},350)}
-/* v23 — seleção múltipla (admin). Persistida neste aparelho. */
-function v23AtualId(){return window.__eadProjetoId||new URLSearchParams(location.search).get('projeto')||'libero-seguranca-nts0392'}
-function v23LerSelecao(){try{var bruto=localStorage.getItem('ead-v23-selecionados');if(bruto===null)return null;var v=JSON.parse(bruto);return Array.isArray(v)?v.filter(Boolean):[]}catch(e){return[]}}
-function v23SalvarSelecao(ids){try{localStorage.setItem('ead-v23-selecionados',JSON.stringify(ids))}catch(e){}}
-function v23Opcoes(){var sel=document.getElementById('projetoSel'),out=[],vistos={};
+/* v24 — seleção múltipla (admin). Persistida neste aparelho. */
+function v24AtualId(){return window.__eadProjetoId||new URLSearchParams(location.search).get('projeto')||'libero-seguranca-nts0392'}
+function v24LerSelecao(){try{var bruto=localStorage.getItem('ead-v23-selecionados');if(bruto===null)return null;var v=JSON.parse(bruto);return Array.isArray(v)?v.filter(Boolean):[]}catch(e){return[]}}
+function v24SalvarSelecao(ids){try{localStorage.setItem('ead-v23-selecionados',JSON.stringify(ids))}catch(e){}}
+function v24Opcoes(){var sel=document.getElementById('projetoSel'),out=[],vistos={};
  if(!sel)return out;
  for(var i=0;i<sel.options.length;i++){var o=sel.options[i];if(vistos[o.value])continue;vistos[o.value]=true;out.push({id:o.value,nome:o.textContent})}
  return out}
 window.__eadProjetosSelecionados=function(){
- var opcoes=v23Opcoes(),ids=v23LerSelecao();
- if(ids===null)ids=[v23AtualId()];
+ var opcoes=v24Opcoes(),ids=v24LerSelecao();
+ if(ids===null)ids=[v24AtualId()];
  return opcoes.filter(function(p){return ids.indexOf(p.id)>=0})};
-function v23AtualizarResumo(){
+function v24AtualizarResumo(){
  var sel=window.__eadProjetosSelecionados();
- var cont=document.getElementById('v23Contagem');
+ var cont=document.getElementById('v24Contagem');
  if(cont)cont.textContent=sel.length+' selecionado(s)';
- var resumo=document.getElementById('v23ResumoSelecao');
+ var resumo=document.getElementById('v24ResumoSelecao');
  if(resumo)resumo.textContent='Projetos selecionados ('+sel.length+'): '+(sel.length?sel.map(function(p){return p.nome}).join(' · '):'nenhum — marque nos cartões acima');}
-window.v23AlternarSelecao=function(id,marcado){
- var ids=v23LerSelecao()||[v23AtualId()];
+window.v24AlternarSelecao=function(id,marcado){
+ var ids=v24LerSelecao()||[v24AtualId()];
  if(marcado&&ids.indexOf(id)<0)ids.push(id);
  if(!marcado)ids=ids.filter(function(x){return x!==id});
- v23SalvarSelecao(ids);v21Cards();v23AtualizarResumo()};
-window.v23SelecionarTodos=function(){v23SalvarSelecao(v23Opcoes().map(function(p){return p.id}));v21Cards();v23AtualizarResumo()};
-window.v23LimparSelecao=function(){v23SalvarSelecao([]);v21Cards();v23AtualizarResumo()};
+ v24SalvarSelecao(ids);v21Cards();v24AtualizarResumo()};
+window.v24SelecionarTodos=function(){v24SalvarSelecao(v24Opcoes().map(function(p){return p.id}));v21Cards();v24AtualizarResumo()};
+window.v24LimparSelecao=function(){v24SalvarSelecao([]);v21Cards();v24AtualizarResumo()};
 function v21Cards(){
  var box=document.getElementById('v21Cards');if(!box)return;
- var atualId=v23AtualId(),opcoes=v23Opcoes();
+ var atualId=v24AtualId(),opcoes=v24Opcoes();
  var admin=document.body.classList.contains('ead-admin');
  var selecionados=window.__eadProjetosSelecionados().map(function(p){return p.id});
  var html=opcoes.map(function(p){
   var ehAtual=p.id===atualId,sel=selecionados.indexOf(p.id)>=0;
   var nome=p.nome.replace(/</g,'&lt;'),idAttr=p.id.replace(/"/g,'&quot;'),idJs=p.id.replace(/'/g,"\\'");
   if(admin){
-   return '<div class="v21-card v23-card'+(ehAtual?' atual':'')+(sel?' selecionado':'')+'">'
+   return '<div class="v21-card v24-card'+(ehAtual?' atual':'')+(sel?' selecionado':'')+'">'
     +'<button type="button" style="all:unset;display:block;width:100%;cursor:pointer;font:inherit;line-height:inherit" onclick="v21Abrir(\''+idJs+'\')">'+nome
     +'<small>'+(ehAtual?'Aberto agora — siga os passos 1, 2 e 3':'Toque no nome para abrir')+'</small></button>'
-    +'<label class="v23-check"><input type="checkbox" data-v23-projeto="'+idAttr+'" '+(sel?'checked':'')
-    +' onchange="v23AlternarSelecao(this.getAttribute(\'data-v23-projeto\'),this.checked)"> Selecionar este treinamento</label></div>';
+    +'<label class="v24-check"><input type="checkbox" data-v24-projeto="'+idAttr+'" '+(sel?'checked':'')
+    +' onchange="v24AlternarSelecao(this.getAttribute(\'data-v24-projeto\'),this.checked)"> Selecionar este treinamento</label></div>';
   }
   return '<button class="v21-card'+(ehAtual?' atual':'')+'" onclick="v21Abrir(\''+idJs+'\')">'+nome
    +'<small>'+(ehAtual?'Aberto agora — siga os passos 1, 2 e 3':'Liberado para você — toque para abrir')+'</small></button>';
  }).join('');
  if(box.innerHTML!==html)box.innerHTML=html;
- v23AtualizarResumo();
+ v24AtualizarResumo();
 }
 function v21Abrir(id){
  if(document.body.classList.contains('ead-admin')){
-  var ids=v23LerSelecao()||[v23AtualId()];if(ids.indexOf(id)<0){ids.push(id);v23SalvarSelecao(ids)}}
+  var ids=v24LerSelecao()||[v24AtualId()];if(ids.indexOf(id)<0){ids.push(id);v24SalvarSelecao(ids)}}
  var sel=document.getElementById('projetoSel');
  if(sel&&sel.value!==id){trocarProjeto(id)}else{v21Ir('video')}}
 setInterval(v21Cards,800);v21Cards();
