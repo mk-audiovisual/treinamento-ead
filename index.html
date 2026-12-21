@@ -598,7 +598,7 @@ body.modo-datashow .topbar{display:none}
 #adminPanel .btn{font-size:18px;padding:16px 20px}
 .btn{font-size:18px}
 </style>
-<header><h1>🎓 Treinamento EAD <span class="badge">v21</span></h1><p>Escolha o treinamento e siga os passos 1, 2 e 3.</p></header>
+<header><h1>🎓 Treinamento EAD <span class="badge">v22</span></h1><p>Escolha o treinamento e siga os passos 1, 2 e 3.</p></header>
 <div class="topbar">
 <span class="quem" id="quemLogado"></span>
 <nav class="abas">
@@ -2023,8 +2023,42 @@ function aplicarProjeto(){
  var permitidos=(window.__eadAluno&&window.__eadAluno.projetos&&window.__eadAluno.projetos.length)?window.__eadAluno.projetos:null;
  document.body.classList.toggle("aluno-multi",!!(permitidos&&permitidos.length>1&&!document.body.classList.contains("ead-admin")));
  var opcoes=projetos.filter(function(x){return (x.ativo!==false||x.id===PROJ)&&(!permitidos||permitidos.indexOf(x.id)>=0||document.body.classList.contains("ead-admin"))});
+ /* v22 — lista limpa de cartões: só treinamentos oficiais/fixos e projetos
+    reais nomeados. Projeto genérico (ex.: "Mk") e duplicado equivalente
+    (ex.: "Treinamento para resgate na vala" = "Resgate na vala") saem da
+    lista do aluno, SEM apagar nada do banco. O seletor do administrador
+    (Configurações) continua mostrando todos para gerenciar. */
+ function normNome(t){return String(t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim()}
+ function chaveEquivalente(x){
+  var n=normNome(x.nome);
+  if(/libero/.test(n))return "oficial:libero";
+  if(/resgate/.test(n)&&/vala/.test(n))return "oficial:resgate-na-vala";
+  if(/checklist/.test(n)&&/obrasoft/.test(n))return "oficial:checklist-obrasoft";
+  var m=n.match(/nrs? saneamento ([1-4])/);if(m)return "oficial:nrs-"+m[1];
+  n=n.replace(/^(treinamento|curso|aula)( (para|de|do|da|dos|das))? /,"").replace(/ (treinamento|curso)$/,"");
+  return "nome:"+n}
+ function nomeGenerico(x){
+  var n=normNome(x.nome);
+  if(!n||n.length<3)return true;
+  return ["mk","mk audiovisual","ead","projeto","projeto novo","novo projeto","treinamento","curso","teste","sem nome","sem titulo"].indexOf(n)>=0}
+ var idsFixos={};PROJETOS_FIXOS.forEach(function(f){idsFixos[f.id]=true});
+ var chavesVistas={},idsVistos={},limpos=[];
+ /* oficiais primeiro, na ordem fixa; depois projetos reais do banco */
+ var ordenados=PROJETOS_FIXOS.map(function(f){
+   var doBanco=null;opcoes.forEach(function(x){if(x.id===f.id)doBanco=x});
+   return doBanco||(opcoes.some(function(x){return x.id===f.id})?f:null)}).filter(Boolean)
+  .concat(opcoes.filter(function(x){return !idsFixos[x.id]}));
+ /* se aluno tem permissão restrita, oficial fora da permissão não entra:
+    ordenados já parte de opcoes, que respeita permitidos/admin */
+ ordenados.forEach(function(x){
+  if(idsVistos[x.id])return;
+  if(!idsFixos[x.id]&&nomeGenerico(x))return;
+  var chave=chaveEquivalente(x);
+  if(chavesVistas[chave])return;
+  idsVistos[x.id]=true;chavesVistas[chave]=true;limpos.push(x)});
+ var htmlLimpo=limpos.map(function(x){return '<option value="'+esc(x.id)+'"'+(x.id===PROJ?" selected":"")+">"+esc(x.nome)+"</option>"}).join("");
  var html=opcoes.map(function(x){return '<option value="'+esc(x.id)+'"'+(x.id===PROJ?" selected":"")+">"+esc(x.nome)+(x.ativo===false?" (escondido)":"")+"</option>"}).join("");
- $("projetoSel").innerHTML=html;
+ $("projetoSel").innerHTML=htmlLimpo;
  $("admProjetoSel").innerHTML=html;
  $("projetoMsg").textContent=ehLibero?"Projeto com as Aulas 1, 2 e 3 e a avaliação de 20 perguntas do Líbero."
   :(PROJ==="resgate-na-vala"?"Treinamento de resgate na vala com avaliação própria de 10 perguntas."
@@ -2302,9 +2336,12 @@ function v21AdminIr(id){abrirConfig();setTimeout(function(){var el=document.getE
 function v21Cards(){
  var sel=document.getElementById('projetoSel'),box=document.getElementById('v21Cards');
  if(!sel||!box)return;
- var html='';
+ var atualId=window.__eadProjetoId||new URLSearchParams(location.search).get('projeto')||'libero-seguranca-nts0392';
+ var html='',vistos={};
  for(var i=0;i<sel.options.length;i++){var o=sel.options[i];
-  html+='<button class="v21-card'+(o.selected?' atual':'')+'" onclick="v21Abrir(\''+o.value+'\')">'+o.textContent.replace(/</g,'&lt;')+'<small>'+(o.selected?'Aberto agora — siga os passos 1, 2 e 3':'Toque para abrir')+'</small></button>'}
+  if(vistos[o.value])continue;vistos[o.value]=true;
+  var ehAtual=o.value===atualId;
+  html+='<button class="v21-card'+(ehAtual?' atual':'')+'" onclick="v21Abrir(\''+o.value.replace(/'/g,"\\'")+'\')">'+o.textContent.replace(/</g,'&lt;')+'<small>'+(ehAtual?'Aberto agora — siga os passos 1, 2 e 3':'Toque para abrir')+'</small></button>'}
  if(box.innerHTML!==html)box.innerHTML=html;
 }
 function v21Abrir(id){var sel=document.getElementById('projetoSel');
