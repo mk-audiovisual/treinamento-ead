@@ -577,7 +577,7 @@ video{aspect-ratio:16/9}
 body.modo-datashow .topbar{display:none}
 
 </style>
-<header><h1>🎓 Treinamento EAD <span class="badge">v18</span></h1><p>Cursos em vídeo narrado, avaliação e certificado</p></header>
+<header><h1>🎓 Treinamento EAD <span class="badge">v19</span></h1><p>Cursos em vídeo narrado, avaliação e certificado</p></header>
 <div class="topbar">
 <span class="quem" id="quemLogado"></span>
 <nav class="abas">
@@ -594,7 +594,7 @@ body.modo-datashow .topbar{display:none}
 </div>
 <main>
 <section class="card" id="secDatashow"><h2 id="dsTitulo">📽️ Apresentação — Líbero de Segurança</h2>
-<video id="dsVideo" controls preload="metadata" src="videos/aula1-libero.mp4"></video>
+<video id="dsVideo" controls preload="metadata" src="https://pxgseazqbdsiqinrosio.supabase.co/storage/v1/object/public/ead-videos/libero-seguranca/aula1-libero.mp4"></video>
 <p>
 <button class="btn" onclick="dsAula(1)">▶️ Aula 1 — Treinamento do Líbero</button>
 <button class="btn" onclick="dsAula(2)">▶️ Aula 2 — Checklist no Obrasoft</button>
@@ -704,11 +704,11 @@ body.modo-datashow .topbar{display:none}
 <div class="bar"><i id="prog"></i></div><p class="hint" id="progTxt"></p></section>
 
 <section class="card so-curso" id="secAula1"><h2>▶️ Aula 1 — Treinamento do Líbero de Segurança (13min46s)</h2>
-<video id="v1" controls preload="metadata" src="videos/aula1-libero.mp4"></video>
+<video id="v1" controls preload="metadata" src="https://pxgseazqbdsiqinrosio.supabase.co/storage/v1/object/public/ead-videos/libero-seguranca/aula1-libero.mp4"></video>
 <button class="btn ok" onclick="marcar('aula1')">✅ Marcar aula 1 como assistida</button></section>
 
 <section class="card so-curso" id="secAula2"><h2>▶️ Aula 2 — Como preencher o checklist no Obrasoft (5min04s)</h2>
-<video id="v2" controls preload="metadata" src="videos/aula2-checklist.mp4"></video>
+<video id="v2" controls preload="metadata" src="https://pxgseazqbdsiqinrosio.supabase.co/storage/v1/object/public/ead-videos/checklist-obrasoft/aula2-checklist.mp4"></video>
 <button class="btn ok" onclick="marcar('aula2')">✅ Marcar aula 2 como assistida</button></section>
 
 <section class="card so-curso" id="secAula3"><h2>▶️ Aula 3 — Resgate na vala (4min22s)</h2>
@@ -1475,9 +1475,9 @@ var dsAtual=1;
 var __projBase=window.__eadProjetoId||"libero-seguranca-nts0392";
 var BASE_AULAS=(__projBase==="libero-seguranca-nts0392")?3:((__projBase==="resgate-na-vala"||__projBase==="checklist-obrasoft")?1:0);
 var dsPlaylist=(__projBase==="resgate-na-vala")?[{titulo:"📽️ Aula 3 — Resgate na vala",src:"https://pxgseazqbdsiqinrosio.supabase.co/storage/v1/object/public/ead-videos/resgate-na-vala/aula3-resgate-vala.mp4"}]
- :(__projBase==="checklist-obrasoft")?[{titulo:"📽️ Aula 2 — Como preencher o checklist no Obrasoft",src:"videos/aula2-checklist.mp4"}]
- :BASE_AULAS?[{titulo:"📽️ Aula 1 — Treinamento do Líbero de Segurança",src:"videos/aula1-libero.mp4"},
- {titulo:"📽️ Aula 2 — Como preencher o checklist no Obrasoft",src:"videos/aula2-checklist.mp4"},
+ :(__projBase==="checklist-obrasoft")?[{titulo:"📽️ Aula 2 — Como preencher o checklist no Obrasoft",src:"https://pxgseazqbdsiqinrosio.supabase.co/storage/v1/object/public/ead-videos/checklist-obrasoft/aula2-checklist.mp4"}]
+ :BASE_AULAS?[{titulo:"📽️ Aula 1 — Treinamento do Líbero de Segurança",src:"https://pxgseazqbdsiqinrosio.supabase.co/storage/v1/object/public/ead-videos/libero-seguranca/aula1-libero.mp4"},
+ {titulo:"📽️ Aula 2 — Como preencher o checklist no Obrasoft",src:"https://pxgseazqbdsiqinrosio.supabase.co/storage/v1/object/public/ead-videos/checklist-obrasoft/aula2-checklist.mp4"},
  {titulo:"📽️ Aula 3 — Resgate na vala",src:"https://pxgseazqbdsiqinrosio.supabase.co/storage/v1/object/public/ead-videos/resgate-na-vala/aula3-resgate-vala.mp4"}]:[];
 window.dsAula=function(n){dsAtual=n;var item=dsPlaylist[n-1]||dsPlaylist[0];if(!item){$("dsTitulo").textContent="📽️ Este projeto ainda não tem vídeos selecionados.";return}var v=$("dsVideo");v.src=item.src;
  $("dsTitulo").textContent=item.titulo;
