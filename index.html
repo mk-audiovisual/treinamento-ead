@@ -578,7 +578,27 @@ video{aspect-ratio:16/9}
 body.modo-datashow .topbar{display:none}
 
 </style>
-<header><h1>🎓 Treinamento EAD <span class="badge">v20</span></h1><p>Cursos em vídeo narrado, avaliação e certificado</p></header>
+
+<style id="v21-simples">
+.abas{display:none!important}.topbar .btn.whats,.topbar .btn[onclick*="irDatashow"]{display:none!important}
+#secProjetos{display:none!important}.hint{font-size:15px}
+#v21Home h2{font-size:26px;margin:4px 0 12px}
+.v21-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.v21-card{text-align:left;border:3px solid var(--gold);background:var(--surface);color:var(--text);border-radius:18px;padding:20px;font-size:20px;font-weight:800;cursor:pointer;line-height:1.3;min-height:110px}
+.v21-card small{display:block;font-size:15px;font-weight:600;color:var(--muted);margin-top:8px}
+.v21-card.atual{background:var(--gold);color:#111}.v21-card.atual small{color:#333}
+.v21-passos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+@media(max-width:640px){.v21-passos{grid-template-columns:1fr}}
+.v21-passo{border:0;border-radius:16px;padding:18px 12px;font-size:19px;font-weight:800;cursor:pointer;background:#15803d;color:#fff}
+.v21-passo:nth-child(2){background:#b45309}.v21-passo:nth-child(3){background:#1d4ed8}
+#v21Admin{display:none}body.ead-admin #v21Admin{display:block}
+.v21-admin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.v21-admin-grid button{border:0;border-radius:16px;padding:20px 12px;font-size:19px;font-weight:800;cursor:pointer;background:var(--gold);color:#111}
+#adminPanel .hint{display:none}#adminPanel h3{font-size:22px;margin-top:28px}
+#adminPanel .btn{font-size:18px;padding:16px 20px}
+.btn{font-size:18px}
+</style>
+<header><h1>🎓 Treinamento EAD <span class="badge">v21</span></h1><p>Escolha o treinamento e siga os passos 1, 2 e 3.</p></header>
 <div class="topbar">
 <span class="quem" id="quemLogado"></span>
 <nav class="abas">
@@ -594,6 +614,24 @@ body.modo-datashow .topbar{display:none}
 <button class="btn small sec" type="button" id="mkTutorialBtn" aria-haspopup="dialog" title="Tutorial em vídeo">▶ Aprenda comigo</button>
 </div>
 <main>
+
+<section class="card" id="v21Home"><h2>Meus treinamentos</h2>
+<div class="v21-cards" id="v21Cards"></div>
+<div class="v21-passos">
+<button class="v21-passo" onclick="v21Ir('video')">1 · Assistir ao vídeo</button>
+<button class="v21-passo" onclick="v21Ir('teste')">2 · Fazer a avaliação</button>
+<button class="v21-passo" onclick="v21Ir('pdf')">3 · PDF e certificado</button>
+</div>
+<p class="hint">Instruções: escolha o treinamento, assista ao vídeo, responda à avaliação e, após a aprovação, assine e gere o certificado.</p></section>
+<section class="card" id="v21Admin"><h2>Administrador</h2>
+<div class="v21-admin-grid">
+<button onclick="v21AdminIr('admNomes')">👥 Adicionar pessoas</button>
+<button onclick="enviarLinkProjeto()">🔗 Enviar link</button>
+<button onclick="v21AdminIr('vidTitulo')">🎬 Adicionar vídeo</button>
+<button onclick="v21AdminIr('anxTitulo')">📎 Adicionar PDF</button>
+<button onclick="v21AdminIr('admNotas')">🏅 Ver notas</button>
+<button onclick="abrirConfig()">⚙️ Configurações</button>
+</div></section>
 <section class="card" id="secDatashow"><h2 id="dsTitulo">📽️ Apresentação — Líbero de Segurança</h2>
 <video id="dsVideo" controls preload="metadata" src="https://pxgseazqbdsiqinrosio.supabase.co/storage/v1/object/public/ead-videos/libero-seguranca/aula1-libero.mp4"></video>
 <p>
@@ -2252,5 +2290,26 @@ document.addEventListener("visibilitychange",function(){if(!document.hidden)eadP
 </script>
 <script>window.MK_FACE_AUTH={system:"treinamento-ead",systemName:"Treinamento EAD",alwaysShow:false}</script>
 <script src="mk-face-auth.js" defer></script>
+
+<script id="v21-simples-js">
+function v21Ir(onde){
+ var ids={video:['secAula1','secAula2','secAula3','secAulaNR'],teste:['secTeste'],pdf:['secAnexos','secCert']}[onde]||[];
+ for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);
+  if(el&&el.offsetParent!==null){el.scrollIntoView({behavior:'smooth',block:'start'});return}}
+}
+function v21AdminIr(id){abrirConfig();setTimeout(function(){var el=document.getElementById(id);
+ if(el){el.scrollIntoView({behavior:'smooth',block:'center'});if(el.focus)el.focus()}},350)}
+function v21Cards(){
+ var sel=document.getElementById('projetoSel'),box=document.getElementById('v21Cards');
+ if(!sel||!box)return;
+ var html='';
+ for(var i=0;i<sel.options.length;i++){var o=sel.options[i];
+  html+='<button class="v21-card'+(o.selected?' atual':'')+'" onclick="v21Abrir(\''+o.value+'\')">'+o.textContent.replace(/</g,'&lt;')+'<small>'+(o.selected?'Aberto agora — siga os passos 1, 2 e 3':'Toque para abrir')+'</small></button>'}
+ if(box.innerHTML!==html)box.innerHTML=html;
+}
+function v21Abrir(id){var sel=document.getElementById('projetoSel');
+ if(sel&&sel.value!==id){trocarProjeto(id)}else{v21Ir('video')}}
+setInterval(v21Cards,800);v21Cards();
+</script>
 </body>
 </html>
