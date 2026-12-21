@@ -663,7 +663,7 @@ body.ead-admin .v24-selecao-bar{display:flex}
 .v27-tempo-escolha input[type=radio]{width:30px;height:30px;accent-color:#b45309;flex:0 0 auto}
 .v27-tempo-escolha input[type=number]{width:110px;font-size:20px;padding:10px}
 </style>
-<header><h1>🎓 Treinamento EAD <span class="badge">v29</span></h1><p>Escolha o treinamento e siga os passos 1, 2 e 3.</p></header>
+<header><h1>🎓 Treinamento EAD <span class="badge">v30</span></h1><p>Escolha o treinamento e siga os passos 1, 2 e 3.</p></header>
 <div class="topbar">
 <span class="quem" id="quemLogado"></span>
 <nav class="abas">
@@ -723,7 +723,7 @@ body.ead-admin .v24-selecao-bar{display:flex}
 <button class="btn sec" id="btnProjAtivo" onclick="admProjetoAtivo()">Esconder / mostrar projeto</button>
 <p class="hint" id="projMsg"></p>
 <h3>👥 Adicionar pessoas em massa</h3>
-<p class="hint">Cole <b>vários nomes de uma vez</b> (um por linha), defina a <b>senha padrão</b> — ou senha própria de cada um escrevendo <b>Nome;senha</b> na linha —, <b>escolha os projetos aqui mesmo</b> e adicione todos de uma vez. Cada pessoa verá só os vídeos e o quiz dos projetos escolhidos.</p>
+<p class="hint">Cole <b>vários nomes de uma vez</b> (um por linha). O <b>login de cada um é o primeiro nome</b> (se repetir, o sistema diferencia com número: ex.: francisco, francisco2). Defina a <b>senha padrão</b> — vale para todos, inclusive quem já estava cadastrado — — ou senha própria de cada um escrevendo <b>Nome;senha</b> na linha —, <b>escolha os projetos aqui mesmo</b> e adicione todos de uma vez. Cada pessoa verá só os vídeos e o quiz dos projetos escolhidos.</p>
 <div class="v25-projetos"><strong>Escolha os projetos destas pessoas:</strong>
 <div id="v25ProjetosMassa">Carregando projetos…</div>
 <button type="button" class="btn small ok" onclick="v24SelecionarTodos()">☑ Selecionar todos</button>
@@ -1819,7 +1819,7 @@ window.baixarCertificadoPdf=function(){
  if(!window.__eadCertDados){alert("Gere o certificado primeiro.");return}
  certBaixar(window.__eadCertDados);
 };
-/* v29 — assinatura GOV.br: só orienta e abre o assinador oficial; nenhuma senha GOV é coletada aqui */
+/* v30 — assinatura GOV.br: só orienta e abre o assinador oficial; nenhuma senha GOV é coletada aqui */
 var GOV_ASSINADOR_URL="https://assinador.iti.br/";
 function abrirAssinadorGov(){
  var w=window.open(GOV_ASSINADOR_URL,"_blank","noopener");
@@ -2154,22 +2154,24 @@ window.admAdicionarParticipantes=function(){
  if(!projetosSel.length){$("admPartMsg").textContent="Escolha pelo menos um projeto aqui na seção de pessoas.";return}
  var tempo=tempoEscolhidoAdmin();if(tempo<0){$("admPartMsg").textContent="Digite os minutos do teste ou escolha Tempo livre.";return}
  salvarTempoProjetos(projetosIds,tempo);
- $("admPartMsg").textContent="Adicionando participantes a "+projetosSel.length+" projeto(s) selecionado(s)…";
+ if(window.__eadMassaRodando){$("admPartMsg").textContent="Já estou adicionando, aguarde terminar…";return}
+ window.__eadMassaRodando=true;
+ $("admPartMsg").textContent="Conferindo cadastros no servidor e adicionando participantes a "+projetosSel.length+" projeto(s) selecionado(s)…";
  var feitos=[],jaEstavam=[],falhas=[],semJoin=false;
  function proximo(i){
   if(i>=nomes.length){
    $("admPartMsg").innerHTML="✅ Participantes incluídos em <b>"+projetosSel.length+" projeto(s)</b>: "+projetosSel.map(function(p){return esc(p.nome)}).join(" · ")+"<br><b>"+feitos.length+"</b> pessoa(s)"+(jaEstavam.length?" · já cadastrados incluídos: "+jaEstavam.join(", "):"")+(falhas.length?" · falhas: "+falhas.join(", "):"")+(semJoin?"<br>⚠️ Tabela de vínculo ainda não existe; a lista de projetos ficou salva no cadastro principal e o participante verá todos ao entrar. Rode o schema-ead-v20.sql 1 vez no Supabase quando puder.":"")+"<br>Logins: "+feitos.join(", ")+"<br>"+(tempo>0?("⏱️ Tempo do teste: <b>"+tempo+" minutos</b> (vai no link e salvo nos projetos)."):"⏱️ Tempo livre (sem cronômetro).")+"<br>Os nomes ficam <b>salvos no servidor</b> até você excluir um por um ou todos — em curso novo, reaproveite os cadastrados sem digitar de novo.<br>Agora envie os links dos projetos selecionados.";
-   admCarregarPessoas();return}
+   window.__eadMassaRodando=false;admCarregarPessoas();return}
   var nome=nomes[i].nome,senhaPessoa=nomes[i].senha||senha;
   var existente=null;pessoas.forEach(function(a){if(a.nome.trim().toLowerCase()===nome.toLowerCase())existente=a});
   if(existente){
     var antigos=existente.projeto?String(existente.projeto).split(",").map(function(x){return x.trim()}).filter(Boolean):[];
     var todos=antigos.slice();projetosIds.forEach(function(id){if(todos.indexOf(id)<0)todos.push(id)});
     existente.projeto=todos.join(",");
-    var trocaSenha=nomes[i].senha?sha(existente.login+"|"+nomes[i].senha).then(function(hash){return fetch(SB+"/rest/v1/ead_alunos?login=eq."+encodeURIComponent(existente.login),{method:"PATCH",headers:hdrs({Prefer:"return=minimal"}),body:JSON.stringify({senha_hash:hash,ativo:true})}).then(function(r){return r.ok})}).catch(function(){return false}):Promise.resolve(true);
+    var trocaSenha=senhaPessoa?sha(existente.login+"|"+senhaPessoa).then(function(hash){return fetch(SB+"/rest/v1/ead_alunos?login=eq."+encodeURIComponent(existente.login),{method:"PATCH",headers:hdrs({Prefer:"return=minimal"}),body:JSON.stringify({senha_hash:hash,ativo:true})}).then(function(r){return r.ok})}).catch(function(){return false}):Promise.resolve(true);
     Promise.all([vincularParticipanteVarios(existente.login,projetosIds),salvarProjetosFallback(existente.login,todos),trocaSenha])
      .then(function(res){if(!res[0])semJoin=true;jaEstavam.push(nome+" ("+existente.login+")");feitos.push(existente.login);proximo(i+1)});return}
-  var baseLogin=slug(nome).split("-").filter(Boolean).slice(0,2).join(".")||slug(nome);
+  var baseLogin=slug(nome).split("-").filter(Boolean)[0]||slug(nome); /* v30: login = primeiro nome */
   var login=baseLogin,n=2;
   while(pessoas.some(function(a){return a.login===login})){login=baseLogin+n;n++}
   sha(login+"|"+senhaPessoa).then(function(hash){
@@ -2181,7 +2183,12 @@ window.admAdicionarParticipantes=function(){
    .then(function(rec2){pessoas.push(rec2);return vincularParticipanteVarios(login,projetosIds).then(function(ok){if(!ok)semJoin=true;feitos.push(login);proximo(i+1)})})
   }).catch(function(){falhas.push(nome);proximo(i+1)});
  }
- proximo(0)};
+ /* v30: relê a lista do servidor antes, para não falhar por lista velha no aparelho */
+ fetch(SB+"/rest/v1/ead_alunos?select=login,nome,funcao,empresa,senha_hash,ativo,criado_em,projeto&order=nome.asc",{headers:hdrs()})
+ .then(function(r){return r.ok?r.json():null})
+ .then(function(rows){if(rows&&rows.length)pessoas=rows})
+ .catch(function(){})
+ .then(function(){proximo(0)})};
 /* Anexos PDF por projeto */
 var anexosProjeto=[];
 window.carregarAnexos=function(){
