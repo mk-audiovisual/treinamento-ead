@@ -577,7 +577,7 @@ video{aspect-ratio:16/9}
 body.modo-datashow .topbar{display:none}
 
 </style>
-<header><h1>🎓 Treinamento EAD <span class="badge">v17</span></h1><p>Cursos em vídeo narrado, avaliação e certificado</p></header>
+<header><h1>🎓 Treinamento EAD <span class="badge">v18</span></h1><p>Cursos em vídeo narrado, avaliação e certificado</p></header>
 <div class="topbar">
 <span class="quem" id="quemLogado"></span>
 <nav class="abas">
@@ -598,6 +598,7 @@ body.modo-datashow .topbar{display:none}
 <p>
 <button class="btn" onclick="dsAula(1)">▶️ Aula 1 — Treinamento do Líbero</button>
 <button class="btn" onclick="dsAula(2)">▶️ Aula 2 — Checklist no Obrasoft</button>
+<button class="btn" onclick="dsAula(3)">▶️ Aula 3 — Resgate na vala</button>
 <span id="dsExtras"></span>
 <button class="btn ok" onclick="dsTelaCheia()">⛶ Tela cheia (Datashow)</button>
 <a class="btn sec" href="?modo=curso">Sair do modo Datashow</a></p>
@@ -710,6 +711,10 @@ body.modo-datashow .topbar{display:none}
 <video id="v2" controls preload="metadata" src="videos/aula2-checklist.mp4"></video>
 <button class="btn ok" onclick="marcar('aula2')">✅ Marcar aula 2 como assistida</button></section>
 
+<section class="card so-curso" id="secAula3"><h2>▶️ Aula 3 — Resgate na vala (4min22s)</h2>
+<video id="v3" controls preload="metadata" src="https://pxgseazqbdsiqinrosio.supabase.co/storage/v1/object/public/ead-videos/resgate-na-vala/aula3-resgate-vala.mp4"></video>
+<button class="btn ok" onclick="marcar('aula3')">✅ Marcar aula 3 como assistida</button></section>
+
 <div id="aulasExtras"></div>
 
 <section class="card" id="secTeste"><h2 id="quizTitulo">📝 Avaliação do curso — 20 perguntas</h2>
@@ -808,18 +813,43 @@ var CURSO=(new URLSearchParams(location.search).get("projeto")||"libero-seguranc
 window.CURSO=CURSO;window.__eadProjetoId=CURSO;
 window.__eadProjetoNome=(CURSO==="libero-seguranca-nts0392"?"Líbero de Segurança — NTS 0392":CURSO);
 var PERGUNTAS=[["Qual é o objetivo principal do treinamento do Líbero de Segurança (NTS 0392)?", ["Aumentar a velocidade da escavação", "Padronizar a atuação do Líbero e as decisões de liberação e paralisação nas frentes de escavação", "Substituir a APR e a permissão de trabalho", "Ensinar o operador a trabalhar sem comunicação"], 1, "O objetivo é padronizar o comando seguro, a comunicação e as decisões de liberação/paralisação."], ["Sem o Líbero de Segurança presente na frente com escavação mecanizada, o que acontece?", ["A atividade pode começar devagar", "É condição impeditiva: a frente não começa", "Só o içamento fica proibido", "A atividade pode começar com o encarregado no lugar"], 1, "A ausência do Líbero impede o início da atividade."], ["Quem pode exercer as funções de operador e de Líbero?", ["Qualquer trabalhador com experiência", "Apenas o encarregado da frente", "Profissionais subcontratados capacitados", "Somente profissionais não subcontratados, capacitados, aptos e autorizados"], 3, "É vedado o exercício por profissionais subcontratados; exige capacitação, aptidão e autorização."], ["O que o crachá do operador e do Líbero deve conter e como deve estar?", ["Nome e telefone, opcional", "Nome apenas, guardado no bolso", "Nome, foto, função autorizada e validade, visível", "Só a foto da empresa"], 2, "Crachá visível com nome, foto, função autorizada e validade."], ["No início de cada turno e a cada mudança de condição, o Líbero deve:", ["Apenas observar a máquina", "Conduzir o rito de segurança e preencher o checklist de liberação no Obrasoft com registros fotográficos", "Assinar a folha no fim do dia", "Liberar verbalmente sem registro"], 1, "Rito de segurança + checklist no Obrasoft antes da liberação."], ["Onde o Líbero deve permanecer durante a operação?", ["Fora da vala, no campo de visão do operador e fora da trajetória do braço e da projeção da carga", "Atrás da máquina", "Em cima da máquina", "Dentro da vala, perto da concha"], 0, "Fora da vala, visível ao operador e fora da trajetória/projeção."], ["Se o Líbero precisar se ausentar, o que deve ocorrer?", ["O operador assume o balizamento", "Basta avisar pelo rádio e sair", "A operação continua com a equipe", "Outro Líbero capacitado deve assumir formalmente a função"], 3, "Não se ausentar sem substituto capacitado assumindo formalmente."], ["Antes do primeiro acionamento do turno e ao retomar, o operador deve:", ["Nada, o Líbero avisa", "Acelerar a máquina para testar", "Dar três toques curtos de buzina no primeiro acionamento e um toque ao retomar", "Buzinar continuamente"], 2, "Três toques curtos no primeiro acionamento; um toque na retomada."], ["O operador deve paralisar imediatamente quando:", ["A vala estiver quase pronta", "Perder o contato visual com o Líbero ou identificar pessoa na ZEO", "O rádio estiver com bateria cheia", "A equipe pedir para acelerar"], 1, "Perda de contato visual ou pessoa na ZEO = parada imediata."], ["Quais itens identificam obrigatoriamente o Líbero?", ["Colete e capacete vermelhos fluorescentes, apito, bastão luminoso à noite, rádio e cartão com nome e foto", "Somente o colete vermelho", "Capacete azul e apito", "Colete amarelo e capacete branco"], 0, "Identificação completa em vermelho fluorescente, com apito, rádio e cartão."], ["O que é a ZEO e como é dimensionada?", ["Área dentro da vala", "Faixa de pedestres da obra", "Zona de espera dos veículos, tamanho fixo de 5 m", "Área ao redor da máquina onde pessoas são proibidas; raio = alcance horizontal máximo do braço + folga de segurança, medido do centro de giro"], 3, "ZEO: alcance máximo do braço + folga, a partir do centro de giro da torre."], ["Bandeira de estado da vala hasteada significa:", ["Içamento autorizado", "Vala vazia, máquina liberada", "Há trabalhador dentro da vala: proibido acionar ou movimentar a máquina", "Fim do turno"], 2, "Hasteada = trabalhador na vala, máquina proibida. Recolhida = vala vazia."], ["Quem pode alterar o estado sinalizado pela bandeira?", ["O operador", "Qualquer trabalhador da equipe", "Somente o Líbero de Segurança", "O encarregado, por telefone"], 2, "Apenas o Líbero hasteia e recolhe a bandeira."], ["Qual conjunto resume as regras de ouro?", ["Não iniciar sem Líbero, todos fora da ZEO, ninguém na vala com máquina operando, em dúvida pare, sem contato visual não opere", "Confiar na experiência da equipe", "Trabalhar com um sinaleiro para cada máquina ao mesmo tempo", "Começar rápido e parar só em acidente"], 0, "Regras de ouro do treinamento, incluindo 'em dúvida, pare'."], ["O sinal de parada de emergência é:", ["Braços abertos para os lados", "Apontar para baixo com os dois braços", "Um braço erguido com a palma ao operador", "Os dois braços cruzados acima da cabeça"], 3, "Dois braços cruzados acima da cabeça = parada de emergência."], ["No içamento com retroescavadeira, abaixar as patolas é sinalizado e serve para:", ["Mãos abrindo; abrir a concha", "Ambos os braços apontando para baixo; estabilizar a máquina antes de movimentar a carga", "Um braço para cima; acelerar o giro", "Braços cruzados; parar o motor"], 1, "Patolas estabilizam a máquina, requisito antes de qualquer carga."], ["O içamento com retroescavadeira é considerado:", ["Rotina normal da escavação", "Excepcional: exige justificativa técnica, APR específica, plano de içamento e autorização formal", "Permitido sem plano se a carga for leve", "Proibido em qualquer situação"], 1, "Içamento excepcional, com plano, APR e autorização formal."], ["Durante o içamento, é proibido:", ["Pessoa sob a carga suspensa ou na sua projeção e trabalhador dentro da vala", "Isolar a área", "Comunicação por sinais", "Usar corda guia"], 0, "Ninguém sob a carga/projeção nem dentro da vala."], ["No checklist do Obrasoft, requisito impeditivo não atendido significa:", ["Marcar 'Não se Aplica' e seguir", "Apenas registrar observação", "Pode iniciar e regularizar depois", "A atividade não pode ser iniciada até a regularização; não inicie sem o checklist aprovado"], 3, "Impeditivo não atendido bloqueia o início."], ["Quais documentos devem estar na pasta física da frente de serviço?", ["Nenhum, tudo fica no celular", "Somente a APR", "APR, permissão de trabalho, projeto executivo de escavação/escoramento, plano de emergência, mapa de interferências e autorizações assinadas", "Apenas o projeto"], 2, "Sem a pasta completa, a frente não começa."]];
+window.__eadPerguntasLibero=PERGUNTAS;
+var PERGUNTAS_RESGATE=[
+["Qual é a regra de ouro do resgate na vala?",["Entrar rápido para ajudar","Nunca entrar na vala sem plano de resgate","Esperar o fim do turno","Chamar só o encarregado"],1,"Sem plano, o socorrista pode virar a segunda vítima. Pare, avalie e acione o procedimento."],
+["Antes do trabalho na vala, o que deve ser avaliado?",["Só a profundidade","Profundidade, solo, água, redes enterradas, máquinas, tráfego e entorno","Só o clima","Nada, se a equipe for experiente"],1,"A avaliação de risco vem antes, com permissão de trabalho e responsáveis definidos."],
+["Como a área da vala deve ficar?",["Aberta para a equipe circular","Isolada e sinalizada, com passarela segura e acesso controlado","Só com um cone","Sem sinalização para não atrasar"],1,"Cercas, cones, fitas e placas; veículos longe da borda."],
+["Quando o escoramento é indispensável?",["Nunca","Sempre que houver risco de desmoronamento, seguindo o projeto e inspecionado","Só em vala funda","Só quando chover"],1,"Material escavado afastado da borda e ninguém em trecho sem proteção."],
+["Antes da entrada, a atmosfera deve ser testada verificando:",["Só o cheiro","Oxigênio, gases inflamáveis e gases tóxicos, com detector calibrado","Só a temperatura","Nada, se houver ventilador"],1,"Monitoramento contínuo; se o alarme tocar, sair imediatamente."],
+["Sobre ventilação da vala, o correto é:",["Usar oxigênio puro","Ventilador e duto alcançando o fundo, captando ar limpo longe de escapamentos","Ventilar só na emergência","Apontar o ventilador para a borda"],1,"Oxigênio puro aumenta o risco de incêndio: nunca usar para ventilar."],
+["Qual é o papel do vigia?",["Entrar junto para ajudar","Permanecer fora, manter comunicação e nunca abandonar o posto","Buscar ferramentas","Operar a máquina"],1,"Funções claras: responsável autoriza, vigia fora, equipe de resgate pronta."],
+["Sempre que possível, o resgate deve ser:",["Com entrada imediata de qualquer pessoa","Sem entrada, pelo sistema externo: tripé nivelado e travado, guincho e cinto inspecionados, retirada vertical lenta e controlada","Puxando pela roupa","Com a máquina escavando ao lado"],1,"Resgate sem entrada é a primeira opção."],
+["Se o vigia chamar quem está na vala e não houver resposta:",["Aguardar mais um pouco","Tratar como emergência e iniciar o plano de resgate","Encerrar o turno","Entrar sozinho sem equipamento"],1,"Sem resposta = emergência: alarme, isolamento e apoio especializado."],
+["Após retirar a vítima, o que fazer?",["Voltar ao trabalho","Primeiros socorros: consciência, respiração, sangramentos, manter aquecida e monitorar até o atendimento especializado","Dar água e liberar","Fotografar para o relatório primeiro"],1,"E o simulado periódico mantém o plano pronto na prática."]];
+var PERGUNTAS_CHECKLIST=[
+["Antes de preencher o checklist no Obrasoft, o recomendado é:",["Fotografar pelo aplicativo","Organizar as fotos na galeria com a câmera normal do celular","Deixar para fotografar no fim","Usar fotos de outro dia"],1,"Fotos na galeria antes evitam travar, duplicar ou apagar dados."],
+["Na sincronização do Obrasoft, deve-se:",["Fechar o aplicativo","Manter o aplicativo aberto e a tela ligada até o fim","Bloquear o celular","Trocar de aplicativo"],1,"Aguardar a barra de progresso desaparecer por completo."],
+["Ao abrir o Obrasoft, o primeiro passo é:",["Criar o checklist direto","Login e senha corporativos e sincronização inicial","Assinar o checklist","Enviar a mensagem de aprovação"],1,"A sincronização inicial atualiza as frentes disponíveis."],
+["Depois de selecionar a frente de serviço, é importante:",["Anotar o ID da frente, usado na mensagem de aprovação","Apagar o ID","Trocar de frente","Fechar o aplicativo"],0,"O ID da frente entra na solicitação de aprovação."],
+["No item ordem de serviço e kit do Líbero, equipe da operação deve:",["Marcar Não se Aplica","Marcar Atende e anexar foto da ordem e do Líbero com kit completo","Deixar em branco","Marcar Atende sem foto"],1,"Kit é requisito impeditivo: capacete e colete vermelhos, rádio, óculos, crachá visível e protetor auricular."],
+["APR e DDS são requisitos impeditivos e exigem:",["Só a primeira página","Todas as páginas da APR assinadas, foto do grupo no DDS e lista de presença nítida","Só a lista de presença","Nenhum anexo"],1,"Nome e assinatura de todos na lista de presença."],
+["Na permissão de trabalho de escavação, deve-se anexar:",["Nada","Todas as páginas assinadas, com as dimensões declaradas","Só a capa","Foto da máquina"],1,"PT de escavação é requisito impeditivo."],
+["Sem içamento no dia, na PT de içamento marca-se:",["Atende sem foto","Não se Aplica e comenta N/A","Deixa em branco","Atende com foto antiga"],1,"Havendo içamento: Atende com as fotos da PT."],
+["Havendo rede de gás na identificação de interferências:",["Ignorar","Anexar o chamado da concessionária (obrigatório) e foto das demarcações","Só comentar","Marcar Não se Aplica"],1,"Com gás, o chamado da concessionária é obrigatório."],
+["Para finalizar o checklist, o correto é:",["Só salvar","Assinar com o dedo, digitar nome completo, salvar, Salvar novamente e Sincronizar Agora","Enviar sem assinar","Fechar sem sincronizar"],1,"Depois, solicitar aprovação com número da frente, nome do Líbero e ID da frente."]];
+if(CURSO==="resgate-na-vala")PERGUNTAS=PERGUNTAS_RESGATE;
+if(CURSO==="checklist-obrasoft")PERGUNTAS=PERGUNTAS_CHECKLIST;
 var estado={assistidas:{},aprovado:false,acertos:0};
 var ESTADO_KEY=(CURSO==="libero-seguranca-nts0392"?"ead-libero-v1":"ead-projeto-"+CURSO);
 try{estado=JSON.parse(localStorage.getItem(ESTADO_KEY)||JSON.stringify(estado))}catch(e){}
 function salvar(){try{localStorage.setItem(ESTADO_KEY,JSON.stringify(estado))}catch(e){}progresso()}
-window.__eadTotalAulas=(CURSO==="libero-seguranca-nts0392"?2:0);
+window.__eadTotalAulas=(CURSO==="libero-seguranca-nts0392"?3:((CURSO==="resgate-na-vala"||CURSO==="checklist-obrasoft")?1:0));
 function progresso(){var total=window.__eadTotalAulas;if(total==null)total=2;var n=0;for(var k in estado.assistidas)if(estado.assistidas[k])n++;if(n>total)n=total;var p=total?Math.round(n/total*100):0;document.getElementById("prog").style.width=p+"%";document.getElementById("progTxt").textContent=n+" de "+total+" aulas assistidas ("+p+"%)"+(estado.aprovado?" · Avaliação aprovada com "+estado.acertos+"/"+(estado.total||20):"")}
 window.__eadHash=function(x){var s=JSON.stringify(x||[]),h=5381;for(var i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return (h>>>0).toString(36)+":"+s.length};
 window.__eadMarcar=marcar;window.__eadProgresso=progresso;
 function marcar(a){estado.assistidas[a]=true;salvar()}
-["v1","v2"].forEach(function(id,i){document.getElementById(id).addEventListener("ended",function(){marcar(i?"aula2":"aula1")})});
+["v1","v2","v3"].forEach(function(id,i){var el=document.getElementById(id);if(el)el.addEventListener("ended",function(){marcar("aula"+(i+1))})});
 var quiz=document.getElementById("quiz");
-window.__eadPerguntasBase=PERGUNTAS;
+window.__eadPerguntasBase=window.__eadPerguntasLibero||PERGUNTAS;
 function escQ(t){return String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
 function renderQuiz(){
  quiz.innerHTML="";
@@ -1442,9 +1472,13 @@ window.enviarLinkTeste=function(){
 window.irDatashow=function(){location.href=linkModo("datashow")};
 /* Datashow */
 var dsAtual=1;
-var BASE_AULAS=((window.__eadProjetoId||"libero-seguranca-nts0392")==="libero-seguranca-nts0392")?2:0;
-var dsPlaylist=BASE_AULAS?[{titulo:"📽️ Aula 1 — Treinamento do Líbero de Segurança",src:"videos/aula1-libero.mp4"},
- {titulo:"📽️ Aula 2 — Como preencher o checklist no Obrasoft",src:"videos/aula2-checklist.mp4"}]:[];
+var __projBase=window.__eadProjetoId||"libero-seguranca-nts0392";
+var BASE_AULAS=(__projBase==="libero-seguranca-nts0392")?3:((__projBase==="resgate-na-vala"||__projBase==="checklist-obrasoft")?1:0);
+var dsPlaylist=(__projBase==="resgate-na-vala")?[{titulo:"📽️ Aula 3 — Resgate na vala",src:"https://pxgseazqbdsiqinrosio.supabase.co/storage/v1/object/public/ead-videos/resgate-na-vala/aula3-resgate-vala.mp4"}]
+ :(__projBase==="checklist-obrasoft")?[{titulo:"📽️ Aula 2 — Como preencher o checklist no Obrasoft",src:"videos/aula2-checklist.mp4"}]
+ :BASE_AULAS?[{titulo:"📽️ Aula 1 — Treinamento do Líbero de Segurança",src:"videos/aula1-libero.mp4"},
+ {titulo:"📽️ Aula 2 — Como preencher o checklist no Obrasoft",src:"videos/aula2-checklist.mp4"},
+ {titulo:"📽️ Aula 3 — Resgate na vala",src:"https://pxgseazqbdsiqinrosio.supabase.co/storage/v1/object/public/ead-videos/resgate-na-vala/aula3-resgate-vala.mp4"}]:[];
 window.dsAula=function(n){dsAtual=n;var item=dsPlaylist[n-1]||dsPlaylist[0];if(!item){$("dsTitulo").textContent="📽️ Este projeto ainda não tem vídeos selecionados.";return}var v=$("dsVideo");v.src=item.src;
  $("dsTitulo").textContent=item.titulo;
  v.play().catch(function(){})};
@@ -1796,7 +1830,10 @@ function $(id){return document.getElementById(id)}
 function esc(t){return String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
 function hdrs(extra){var h={apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":"application/json"};if(extra)for(var k in extra)h[k]=extra[k];return h}
 function slug(nome){return String(nome||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,60)}
-var projetos=[{id:LIBERO,nome:"Líbero de Segurança — NTS 0392",descricao:"Treinamento completo a partir do material da REP: comando seguro das frentes de escavação mecanizada, ZEO, bandeira, regras de ouro, sinais manuais, içamento excepcional e checklist no Obrasoft.",ativo:true}];
+var PROJETOS_FIXOS=[{id:LIBERO,nome:"Líbero de Segurança — NTS 0392",descricao:"Treinamento completo a partir do material da REP: comando seguro das frentes de escavação mecanizada, ZEO, bandeira, regras de ouro, sinais manuais, içamento excepcional e checklist no Obrasoft.",ativo:true},
+{id:"resgate-na-vala",nome:"Resgate na vala",descricao:"Plano de resgate, avaliação de risco, isolamento, escoramento, atmosfera, ventilação, vigia, resgate sem entrada e primeiros socorros. Avaliação própria de 10 perguntas.",ativo:true},
+{id:"checklist-obrasoft",nome:"Checklist no Obrasoft",descricao:"Como preencher o checklist diário no Obrasoft, da abertura à sincronização e solicitação de aprovação. Avaliação própria de 10 perguntas.",ativo:true}];
+var projetos=PROJETOS_FIXOS.slice();
 var perguntasProjeto=[];
 
 window.trocarProjeto=function(id,modoForcado){
@@ -1814,25 +1851,31 @@ function aplicarProjeto(){
  $("dsTitulo").textContent="📽️ Apresentação — "+atual.nome;
  var ehLibero=PROJ===LIBERO;
  $("secAula1").style.display=ehLibero?"":"none";
- $("secAula2").style.display=ehLibero?"":"none";
+ $("secAula2").style.display=(ehLibero||PROJ==="checklist-obrasoft")?"":"none";
+ var sec3=$("secAula3");if(sec3)sec3.style.display=(ehLibero||PROJ==="resgate-na-vala")?"":"none";
  var dsBtns=document.querySelectorAll("#secDatashow .btn");
  /* botões fixos Aula 1/2 do Datashow só no projeto Líbero */
  var botoes=$("secDatashow").querySelectorAll("button");
- botoes.forEach(function(b){if(/Aula [12] —/.test(b.textContent))b.style.display=ehLibero?"":"none"});
+ botoes.forEach(function(b){
+   if(/Aula 1 —/.test(b.textContent))b.style.display=ehLibero?"":"none";
+   else if(/Aula 2 —/.test(b.textContent))b.style.display=(ehLibero||PROJ==="checklist-obrasoft")?"":"none";
+   else if(/Aula 3 —/.test(b.textContent))b.style.display=(ehLibero||PROJ==="resgate-na-vala")?"":"none"});
  var opcoes=projetos.filter(function(x){return x.ativo!==false||x.id===PROJ});
  var html=opcoes.map(function(x){return '<option value="'+esc(x.id)+'"'+(x.id===PROJ?" selected":"")+">"+esc(x.nome)+(x.ativo===false?" (escondido)":"")+"</option>"}).join("");
  $("projetoSel").innerHTML=html;
  $("admProjetoSel").innerHTML=html;
- $("projetoMsg").textContent=ehLibero?"Projeto com as Aulas 1 e 2 e a avaliação de 20 perguntas do Líbero."
-  :"Projeto próprio: vídeos e avaliação selecionados pelo administrador para “"+atual.nome+"”.";
+ $("projetoMsg").textContent=ehLibero?"Projeto com as Aulas 1, 2 e 3 e a avaliação de 20 perguntas do Líbero."
+  :(PROJ==="resgate-na-vala"?"Treinamento de resgate na vala com avaliação própria de 10 perguntas."
+  :(PROJ==="checklist-obrasoft"?"Treinamento do checklist no Obrasoft com avaliação própria de 10 perguntas."
+  :"Projeto próprio: vídeos e avaliação selecionados pelo administrador para “"+atual.nome+"”."));
 }
 function carregarProjetos(){
  return fetch(SB+"/rest/v1/ead_projetos?select=id,nome,descricao,ativo,criado_em&order=criado_em.asc",{headers:hdrs()})
  .then(function(r){if(!r.ok)throw new Error("http");return r.json()})
  .then(function(rows){
   if(rows&&rows.length){projetos=rows;
-   if(!projetos.some(function(x){return x.id===LIBERO}))
-    projetos.unshift({id:LIBERO,nome:"Líbero de Segurança — NTS 0392",descricao:"",ativo:true});}
+   PROJETOS_FIXOS.forEach(function(fixo){
+    if(!projetos.some(function(x){return x.id===fixo.id}))projetos.push(fixo)});}
   var h=window.__eadHash(projetos);
   if(h!==window.__eadHashProjetos){
    window.__eadHashProjetos=h;
@@ -1879,7 +1922,7 @@ function quizEmAndamento(){
 function aplicarPerguntas(ativas){
  if(ativas.length&&window.__eadSetPerguntas)
   window.__eadSetPerguntas(ativas.map(function(q){return [q.pergunta,q.alternativas||[],q.correta,q.explicacao||""]}));
- else if(PROJ!==LIBERO&&window.__eadSetPerguntas)window.__eadSetPerguntas([]);
+ else if(PROJ!==LIBERO&&PROJ!=="resgate-na-vala"&&PROJ!=="checklist-obrasoft"&&window.__eadSetPerguntas)window.__eadSetPerguntas([]);
 }
 function carregarPerguntas(){
  return fetch(SB+"/rest/v1/ead_perguntas?projeto=eq."+encodeURIComponent(PROJ)+"&select=id,pergunta,alternativas,correta,explicacao,ordem,ativo&order=ordem.asc,criado_em.asc",{headers:hdrs()})
