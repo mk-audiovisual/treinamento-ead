@@ -663,7 +663,7 @@ body.ead-admin .v24-selecao-bar{display:flex}
 .v27-tempo-escolha input[type=radio]{width:30px;height:30px;accent-color:#b45309;flex:0 0 auto}
 .v27-tempo-escolha input[type=number]{width:110px;font-size:20px;padding:10px}
 </style>
-<header><h1>🎓 Treinamento EAD <span class="badge">v31</span></h1><p>Escolha o treinamento e siga os passos 1, 2 e 3.</p></header>
+<header><h1>🎓 Treinamento EAD <span class="badge">v32</span></h1><p>Escolha o treinamento e siga os passos 1, 2 e 3.</p></header>
 <div class="topbar">
 <span class="quem" id="quemLogado"></span>
 <nav class="abas">
@@ -1989,10 +1989,16 @@ function aplicarAluno(a){
 /* Sessao guardada no aparelho: NAO expira sozinha. So sai no botao Sair.
    Fechou e abriu de novo: entra direto, na mesma aba em que estava. */
 var ses=lsGet("ead-aluno-sessao",null);
+/* v32: restaurar sessao so depois que TODO o bloco executou. Antes, aplicarAluno
+   chamava mostrarAdmin -> admCarregarNotas (window.*, definida mais abaixo),
+   lancava ReferenceError, abortava o IIFE inteiro e admAdicionarParticipantes
+   nunca era definido: o cadastro em massa nao funcionava p/ admin logado. */
+setTimeout(function(){
 if(ses&&ses.login){
  if(ses.projetos&&ses.projetos.length&&ses.projetos.indexOf(PROJ_ATUAL)<0&&modo!=="admin"){location.replace(location.pathname+"?modo="+encodeURIComponent(modo==="teste"?"avaliacao":modo)+"&projeto="+encodeURIComponent(ses.projetos[0]));}else if(ses.projeto&&ses.projeto!==PROJ_ATUAL&&modo!=="admin"){
   location.replace(location.pathname+"?modo="+encodeURIComponent(modo==="teste"?"avaliacao":modo)+"&projeto="+encodeURIComponent(ses.projeto));
  }else{aplicarAluno(ses);if(window.__eadTempoAtualizar)window.__eadTempoAtualizar();}}
+},0);
 window.sairSistema=function(){
  if(!confirm("Sair do sistema? Na próxima vez será preciso entrar com login e senha de novo."))return;
  try{localStorage.removeItem("ead-aluno-sessao");
@@ -2061,7 +2067,7 @@ function mostrarAdmin(){
  restaurarTempoAdmin();
  $("linkTesteBox").textContent=linkModo("teste");
  $("linkCursoBox").textContent=linkModo("curso")+"  ·  Datashow: "+linkModo("datashow");
- admCarregarPessoas();admCarregarNotas();admCarregarVideos();if(window.carregarAnexos)window.carregarAnexos();if(window.__eadAdmProjeto)window.__eadAdmProjeto()}
+ admCarregarPessoas();if(window.admCarregarNotas)window.admCarregarNotas();admCarregarVideos();if(window.carregarAnexos)window.carregarAnexos();if(window.__eadAdmProjeto)window.__eadAdmProjeto()}
 var pessoas=[];
 function admCarregarPessoas(){
  fetch(SB+"/rest/v1/ead_alunos?select=login,nome,funcao,empresa,senha_hash,ativo,criado_em,projeto&order=nome.asc",{headers:hdrs()})
@@ -2277,7 +2283,7 @@ window.admApagarPessoa=function(login){
    .then(function(){return fetch(SB+"/rest/v1/ead_alunos?login=eq."+encodeURIComponent(login),{method:"DELETE",headers:hdrs({Prefer:"return=minimal"})})})
    .then(function(r){if(!r||!r.ok)throw new Error("http");
     pessoas=pessoas.filter(function(a){return a.login!==login});
-    lsSet("ead-alunos-cache",pessoas);admRenderPessoas();admCarregarNotas();
+    lsSet("ead-alunos-cache",pessoas);admRenderPessoas();if(window.admCarregarNotas)window.admCarregarNotas();
     alert("Login de "+pessoa.nome+" apagado. As notas continuam no histórico.")})})
  .catch(function(){alert("Não consegui apagar no servidor. Confira a internet e tente de novo.")})};
 window.admApagarTodos=function(){
@@ -2288,7 +2294,7 @@ window.admApagarTodos=function(){
  if(dig!=="APAGAR"){alert("Cancelado. Nada foi apagado.");return}
  var feitos=0,falhas=[];
  function proximo(i){
-  if(i>=alvos.length){lsSet("ead-alunos-cache",pessoas);admRenderPessoas();admCarregarNotas();
+  if(i>=alvos.length){lsSet("ead-alunos-cache",pessoas);admRenderPessoas();if(window.admCarregarNotas)window.admCarregarNotas();
    alert("Apagados: "+feitos+" login(s)."+(falhas.length?" Falharam: "+falhas.join(", "):"")+" As notas continuam no histórico.");return}
   var login=alvos[i].login;
   fetch(SB+"/rest/v1/ead_projeto_alunos?login=eq."+encodeURIComponent(login),{method:"DELETE",headers:hdrs({Prefer:"return=minimal"})}).catch(function(){return null})
@@ -2467,7 +2473,7 @@ function eadPoll(){
   if(!tocando){window.__eadVideosRenderPendente=false;renderAulasExtras()}
  }
  var ehAdmin=document.body.classList.contains("ead-admin");
- if(ehAdmin){admCarregarPessoas();admCarregarNotas();window.__eadRecarregarVideos()}
+ if(ehAdmin){admCarregarPessoas();if(window.admCarregarNotas)window.admCarregarNotas();window.__eadRecarregarVideos()}
  else carregarVideosServidor();
 }
 setInterval(eadPoll,4000);
