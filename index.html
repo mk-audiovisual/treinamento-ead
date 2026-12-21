@@ -613,8 +613,22 @@ body.ead-admin .v24-selecao-bar{display:flex}
 .v25-projetos label.marcado{background:#dcfce7}
 .v25-projetos input{width:32px;height:32px;accent-color:#15803d;flex:0 0 auto}
 .v25-acoes-pessoa{display:flex;gap:6px;flex-wrap:wrap}
+/* v27 — quiz por voz + tempo de teste */
+.v27-ouvir{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:14px;padding:14px 20px;margin:6px 0 10px;font-size:18px;font-weight:800;cursor:pointer;background:#1d4ed8;color:#fff;min-height:56px}
+.v27-ouvir:active{transform:scale(.98)}
+.v27-alt-row{display:flex;gap:8px;align-items:stretch;margin:6px 0}
+.v27-alt-row .alt{flex:1;margin:0}
+.v27-som-alt{flex:0 0 auto;border:0;border-radius:12px;padding:0 18px;font-size:26px;cursor:pointer;background:#1d4ed8;color:#fff;min-width:64px;min-height:56px}
+.v27-tempo{border:3px solid #b45309;border-radius:16px;padding:16px;margin:12px 0;background:#fffbeb;text-align:center}
+.v27-tempo .relogio{font-size:44px;font-weight:900;letter-spacing:2px;color:#92400e}
+.v27-tempo .relogio.acabando{color:#b91c1c}
+.v27-tempo button{border:0;border-radius:14px;padding:16px 24px;font-size:19px;font-weight:800;cursor:pointer;background:#15803d;color:#fff;margin-top:10px}
+.v27-tempo-escolha{border:2px solid #b45309;border-radius:16px;padding:14px;margin:12px 0;background:#fffbeb}
+.v27-tempo-escolha label{display:flex;gap:12px;align-items:center;font-size:18px;font-weight:700;padding:8px;cursor:pointer}
+.v27-tempo-escolha input[type=radio]{width:30px;height:30px;accent-color:#b45309;flex:0 0 auto}
+.v27-tempo-escolha input[type=number]{width:110px;font-size:20px;padding:10px}
 </style>
-<header><h1>🎓 Treinamento EAD <span class="badge">v25</span></h1><p>Escolha o treinamento e siga os passos 1, 2 e 3.</p></header>
+<header><h1>🎓 Treinamento EAD <span class="badge">v27</span></h1><p>Escolha o treinamento e siga os passos 1, 2 e 3.</p></header>
 <div class="topbar">
 <span class="quem" id="quemLogado"></span>
 <nav class="abas">
@@ -683,6 +697,10 @@ body.ead-admin .v24-selecao-bar{display:flex}
 <label>Nomes dos participantes (um por linha)</label><textarea id="admNomes" rows="6" placeholder="Nome completo 1&#10;Nome completo 2;senha-da-pessoa" style="width:100%"></textarea>
 <div class="grid2"><div><label>Senha padrão dos participantes</label><input id="admSenhaPadrao" placeholder="Senha padrão definida pelo administrador"></div>
 <div><label>Função padrão (opcional)</label><input id="admFuncaoPadrao" placeholder="Ex.: Ajudante de saneamento"></div></div>
+<div class="v27-tempo-escolha"><strong>⏱️ Tempo para terminar o teste (quiz):</strong>
+<label><input type="radio" name="admTempoTipo" value="livre" checked onchange="tempoAdminMudou()"> Tempo livre (sem cronômetro)</label>
+<label><input type="radio" name="admTempoTipo" value="minutos" onchange="tempoAdminMudou()"> Com tempo: <input type="number" id="admTempoMinutos" min="1" max="600" step="1" placeholder="Ex.: 30" oninput="tempoAdminMudou()"> minutos para terminar</label>
+<p class="hint">O tempo escolhido vai <b>no link do quiz</b> e fica <b>salvo na configuração de cada projeto escolhido</b>. Ao acabar o tempo, o teste é enviado sozinho com as respostas marcadas, sem perder nada. Os <b>nomes cadastrados ficam salvos no servidor</b> até você excluir um por um ou todos de uma vez — em curso novo, é só reaproveitar os cadastrados, sem digitar de novo.</p></div>
 <button class="btn ok" onclick="admAdicionarParticipantes()">➕ Adicionar todos aos projetos escolhidos</button>
 <button class="btn whats" onclick="enviarLinkProjeto()">🔗 Enviar links e quiz dos projetos escolhidos (WhatsApp)</button>
 <button class="btn sec" onclick="copiarLinksSelecionados()">Copiar links dos projetos selecionados</button>
@@ -743,7 +761,8 @@ body.ead-admin .v24-selecao-bar{display:flex}
 <p class="hint" id="qMsg"></p>
 <div id="admPerguntas"><p class="hint">Carregando perguntas…</p></div>
 <h3>👥 Pessoas cadastradas</h3>
-<p class="hint"><b>Desativar</b> bloqueia a entrada e guarda tudo (dá para reativar). <b>Apagar</b> exclui o login de quem já saiu — as notas ficam guardadas no histórico, com aviso antes. Os nomes ficam salvos: só saem apagando um por um ou todos de uma vez.</p>
+<p class="hint"><b>Desativar</b> bloqueia a entrada e guarda tudo (dá para reativar). <b>Apagar</b> exclui o login de quem já saiu — as notas ficam guardadas no histórico, com aviso antes. Os nomes ficam <b>salvos no servidor</b>: só saem apagando um por um ou todos de uma vez. Chegou curso novo? Marque as pessoas na lista e reaproveite nos projetos escolhidos acima, sem recadastrar.</p>
+<button class="btn small ok" onclick="admReaproveitarSelecionados()">♻️ Incluir os marcados nos projetos escolhidos (curso novo)</button>
 <button class="btn small danger" onclick="admApagarTodos()">🗑️ Apagar todos os logins (menos administradores)</button>
 <div id="admPessoas"><p class="hint">Carregando…</p></div>
 <h3>🏅 Notas de cada um</h3>
@@ -800,6 +819,8 @@ body.ead-admin .v24-selecao-bar{display:flex}
 <div id="aulasExtras"></div>
 
 <section class="card" id="secTeste"><h2 id="quizTitulo">📝 Avaliação do curso — 20 perguntas</h2>
+<div class="v27-tempo" id="quizTempoBar" style="display:none"></div>
+<p class="hint">🔊 <b>Ouvir a pergunta:</b> aperte o botão azul <b>“Ouvir pergunta e respostas”</b> em cima de cada pergunta para escutar tudo em voz alta. Cada resposta também tem o botão 🔊 do lado, para ouvir antes de marcar.</p>
 <p class="hint" id="quizHint">Responda todas. Aprovação com <b>14 acertos ou mais (70%)</b>. Depois de enviar, aparece a explicação de cada pergunta. Se não passar, pode refazer.</p>
 <div id="quiz"></div>
 <button class="btn" id="btnEnviar" onclick="enviar()">Enviar respostas</button>
@@ -939,27 +960,133 @@ var __vNR=document.getElementById("vNR");if(__vNR)__vNR.addEventListener("ended"
 var quiz=document.getElementById("quiz");
 window.__eadPerguntasBase=window.__eadPerguntasLibero||PERGUNTAS;
 function escQ(t){return String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+/* ===== v27 — quiz acessível por voz (quem não sabe ler ouve tudo) ===== */
+var LETRAS=["A","B","C","D","E","F"];
+function pararLeitura(){try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}}
+function falarTexto(txt){
+ if(!("speechSynthesis" in window)){alert("Este aparelho não tem leitura em voz alta. Peça ajuda ao administrador.");return}
+ pararLeitura();
+ var u=new SpeechSynthesisUtterance(txt);u.lang="pt-BR";u.rate=0.95;
+ try{var vozes=speechSynthesis.getVoices()||[];for(var i=0;i<vozes.length;i++){if(/^pt/i.test(vozes[i].lang||"")){u.voice=vozes[i];break}}}catch(e){}
+ speechSynthesis.speak(u)}
+window.lerPergunta=function(i){var q=PERGUNTAS[i];if(!q)return;
+ var txt="Pergunta "+(i+1)+" de "+PERGUNTAS.length+". "+q[0]+". As respostas são: "+
+  q[1].map(function(a,j){return "Letra "+(LETRAS[j]||(j+1))+": "+a}).join(". ")+
+  ". Marque a resposta certa.";
+ falarTexto(txt)};
+window.lerAlternativa=function(i,j){var q=PERGUNTAS[i];if(!q||!q[1][j])return;
+ falarTexto("Letra "+(LETRAS[j]||(j+1))+": "+q[1][j])};
+window.pararLeituraQuiz=pararLeitura;
+/* ===== v27 — tempo do teste: livre ou minutos definidos pela Dani =====
+   O tempo vem no link (?tempo=30) e/ou salvo na configuração do projeto
+   no servidor (config ead-tempo-<projeto>). Cronômetro visível; ao acabar,
+   envia sozinho com o que estiver marcado (sem perder respostas).
+   Início e rascunho ficam guardados no aparelho: recarregar não zera. */
+var tempoMinutos=null,tempoTimer=null,tempoFim=0,tempoRodando=false,tempoEncerrado=false;
+function tempoParamUrl(){try{var t=new URLSearchParams(location.search).get("tempo");
+ if(t==null||t===""||t==="livre"||t==="0")return null;var n=parseInt(t,10);
+ return (isFinite(n)&&n>0)?Math.min(n,600):null}catch(e){return null}}
+function chaveTempoInicio(){var a=window.__eadAluno;return "ead-tempo-inicio-"+CURSO+"-"+(a?a.login:"sem-login")}
+function chaveRascunho(){var a=window.__eadAluno;return "ead-quiz-rascunho-"+CURSO+"-"+(a?a.login:"sem-login")}
+function salvarRascunho(){var r={};PERGUNTAS.forEach(function(q,i){
+  var sel=document.querySelector('input[name="q'+i+'"]:checked');if(sel)r[i]=+sel.value});
+ try{localStorage.setItem(chaveRascunho(),JSON.stringify(r))}catch(e){}}
+function restaurarRascunho(){try{var r=JSON.parse(localStorage.getItem(chaveRascunho())||"{}");
+ for(var i in r){var el=document.querySelector('input[name="q'+i+'"][value="'+r[i]+'"]');if(el)el.checked=true}}catch(e){}}
+function limparTempoGuardado(){try{localStorage.removeItem(chaveTempoInicio());
+ localStorage.removeItem(chaveRascunho())}catch(e){}}
+function fmtTempo(seg){seg=Math.max(0,Math.ceil(seg));var m=Math.floor(seg/60),s2=seg%60;
+ return (m<10?"0":"")+m+":"+(s2<10?"0":"")+s2}
+function setQuizHabilitado(on){
+ document.querySelectorAll("#quiz input[type=radio]").forEach(function(x){x.disabled=!on});
+ var b=document.getElementById("btnEnviar");if(b)b.disabled=!on}
+function pintarTempo(){
+ var bar=document.getElementById("quizTempoBar");if(!bar)return;
+ if(!tempoMinutos){bar.style.display="none";return}
+ bar.style.display="block";
+ if(tempoEncerrado){bar.innerHTML="<b>⏰ Tempo encerrado.</b> Suas respostas foram enviadas.";return}
+ if(!tempoRodando){
+  bar.innerHTML="<b>⏱️ Esta avaliação tem tempo: "+tempoMinutos+" minuto"+(tempoMinutos===1?"":"s")+" para terminar.</b>"+
+   "<br>Quando apertar o botão, o cronômetro começa e não para. Ao acabar o tempo, o teste é enviado sozinho com as respostas marcadas."+
+   '<br><button type="button" onclick="comecarAvaliacao()">▶️ Começar avaliação ('+tempoMinutos+" min)</button>";return}
+ var resta=(tempoFim-Date.now())/1000;
+ bar.innerHTML="<b>⏱️ Tempo restante</b><div class=\"relogio"+(resta<=60?" acabando":"")+"\">"+fmtTempo(resta)+"</div>"+
+  (resta<=60?"<b>Está acabando! Ao zerar, envia sozinho.</b>":"Ao zerar, o teste é enviado sozinho com as respostas marcadas.")}
+function tickTempo(){
+ if(!tempoRodando)return;
+ if(Date.now()>=tempoFim){tempoRodando=false;clearInterval(tempoTimer);tempoTimer=null;
+  tempoEncerrado=true;pararLeitura();pintarTempo();
+  falarTexto("O tempo acabou. Suas respostas foram enviadas.");
+  enviar(true);return}
+ pintarTempo()}
+window.comecarAvaliacao=function(){
+ if(!tempoMinutos||tempoRodando||tempoEncerrado)return;
+ if(!window.__eadAluno){alert("Entre com seu login e senha antes de começar a avaliação.");return}
+ tempoFim=Date.now()+tempoMinutos*60000;tempoRodando=true;
+ try{localStorage.setItem(chaveTempoInicio(),JSON.stringify({fim:tempoFim,minutos:tempoMinutos}))}catch(e){}
+ setQuizHabilitado(true);pintarTempo();
+ clearInterval(tempoTimer);tempoTimer=setInterval(tickTempo,500);
+ falarTexto("Avaliação começando. Você tem "+tempoMinutos+" minutos. Boa prova!")};
+function aplicarTempo(min){
+ if(min&&min>0)tempoMinutos=Math.min(parseInt(min,10),600);
+ if(!tempoMinutos){pintarTempo();return}
+ /* retoma cronômetro já começado neste aparelho (recarregar não zera) */
+ try{var g=JSON.parse(localStorage.getItem(chaveTempoInicio())||"null");
+  if(g&&g.fim&&!tempoRodando&&!tempoEncerrado){
+   tempoFim=g.fim;tempoRodando=true;setQuizHabilitado(true);
+   clearInterval(tempoTimer);tempoTimer=setInterval(tickTempo,500);tickTempo();return}}catch(e){}
+ if(!tempoRodando&&!tempoEncerrado){
+  var marcadas=document.querySelectorAll("#quiz input[type=radio]:checked").length;
+  if(marcadas>0&&window.__eadAluno){window.comecarAvaliacao();return}
+  setQuizHabilitado(false)}
+ pintarTempo()}
+window.__eadTempoAtualizar=function(){
+ if(tempoMinutos){aplicarTempo(tempoMinutos);return}
+ var daUrl=tempoParamUrl();
+ if(daUrl){aplicarTempo(daUrl);return}
+ /* sem tempo no link: busca o salvo na configuração do projeto */
+ fetch(SB_URL+"/rest/v1/config?chave=eq."+encodeURIComponent("ead-tempo-"+CURSO)+"&select=valor",
+  {headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY}})
+ .then(function(r){return r.ok?r.json():[]}).catch(function(){return[]})
+ .then(function(rows){var v=rows&&rows[0]?parseInt(rows[0].valor,10):0;
+  if(v>0)aplicarTempo(v);else pintarTempo()})};
 function renderQuiz(){
+ pararLeitura();
  quiz.innerHTML="";
  if(!PERGUNTAS.length){quiz.innerHTML='<p class="hint">Este projeto ainda não tem perguntas cadastradas. O administrador monta a avaliação na ⚙️ Configuração, em “Avaliação deste projeto”.</p>';}
- PERGUNTAS.forEach(function(q,i){var d=document.createElement("div");d.className="q";var h="<b>"+(i+1)+". "+escQ(q[0])+"</b>";q[1].forEach(function(a,j){h+='<label class="alt" id="alt-'+i+'-'+j+'"><input type="radio" name="q'+i+'" value="'+j+'">'+escQ(a)+"</label>"});h+='<div class="exp" id="exp-'+i+'">💡 '+escQ(q[3]||"")+"</div>";d.innerHTML=h;quiz.appendChild(d)});
+ PERGUNTAS.forEach(function(q,i){var d=document.createElement("div");d.className="q";
+  var h="<b>"+(i+1)+". "+escQ(q[0])+"</b>"+
+   '<button type="button" class="v27-ouvir" onclick="lerPergunta('+i+')" aria-label="Ouvir a pergunta '+(i+1)+' e as respostas">🔊 Ouvir pergunta e respostas</button>';
+  q[1].forEach(function(a,j){h+='<div class="v27-alt-row"><label class="alt" id="alt-'+i+'-'+j+'"><input type="radio" name="q'+i+'" value="'+j+'"><b>'+(LETRAS[j]||(j+1))+")</b> "+escQ(a)+'</label>'+
+   '<button type="button" class="v27-som-alt" onclick="lerAlternativa('+i+","+j+')" aria-label="Ouvir a resposta '+(LETRAS[j]||(j+1))+' da pergunta '+(i+1)+'">🔊</button></div>'});
+  h+='<div class="exp" id="exp-'+i+'">💡 '+escQ(q[3]||"")+"</div>";d.innerHTML=h;quiz.appendChild(d)});
  var min=Math.ceil(PERGUNTAS.length*0.7);
  document.getElementById("quizTitulo").textContent="📝 Avaliação do curso — "+PERGUNTAS.length+" pergunta"+(PERGUNTAS.length===1?"":"s");
  document.getElementById("quizHint").innerHTML="Responda todas. Aprovação com <b>"+min+" acertos ou mais (70%)</b>. Depois de enviar, aparece a explicação de cada pergunta. Se não passar, pode refazer.";
+ restaurarRascunho();
+ if(tempoMinutos&&!tempoRodando&&!tempoEncerrado)setQuizHabilitado(false);
 }
+/* trocar de resposta para a leitura e guarda rascunho (não perde nada) */
+quiz.addEventListener("change",function(){pararLeitura();salvarRascunho()});
 window.__eadSetPerguntas=function(lista){PERGUNTAS=lista||[];renderQuiz()};
 renderQuiz();
-function enviar(){
- if(!PERGUNTAS.length){alert("Este projeto ainda não tem perguntas. O administrador precisa montar a avaliação na Configuração.");return}
- if(!window.__eadAluno){alert("Entre com seu login e senha (cadastrados pelo administrador) antes de enviar a avaliação.");return}
- var nome=(window.__eadAluno?window.__eadAluno.nome:document.getElementById("aluno").value.trim());if(!nome){alert("Preencha o nome completo do aluno.");return}
+window.__eadTempoAtualizar();
+function enviar(autoTempo){
+ if(!PERGUNTAS.length){if(!autoTempo)alert("Este projeto ainda não tem perguntas. O administrador precisa montar a avaliação na Configuração.");return}
+ if(!window.__eadAluno){if(!autoTempo)alert("Entre com seu login e senha (cadastrados pelo administrador) antes de enviar a avaliação.");return}
+ var nome=(window.__eadAluno?window.__eadAluno.nome:document.getElementById("aluno").value.trim());if(!nome){if(!autoTempo)alert("Preencha o nome completo do aluno.");return}
  var resp=[],acertos=0;
- for(var i=0;i<PERGUNTAS.length;i++){var s=document.querySelector('input[name="q'+i+'"]:checked');if(!s){alert("Responda a pergunta "+(i+1)+".");return}resp.push(+s.value);if(+s.value===PERGUNTAS[i][2])acertos++}
- PERGUNTAS.forEach(function(q,i){document.getElementById("alt-"+i+"-"+q[2]).classList.add("certa");if(resp[i]!==q[2])document.getElementById("alt-"+i+"-"+resp[i]).classList.add("errada");document.getElementById("exp-"+i).style.display="block"});
+ for(var i=0;i<PERGUNTAS.length;i++){var s=document.querySelector('input[name="q'+i+'"]:checked');
+  if(!s){if(!autoTempo){alert("Responda a pergunta "+(i+1)+".");return}resp.push(-1)}
+  else{resp.push(+s.value);if(+s.value===PERGUNTAS[i][2])acertos++}}
+ pararLeitura();
+ if(tempoTimer){clearInterval(tempoTimer);tempoTimer=null}
+ tempoRodando=false;limparTempoGuardado();
+ PERGUNTAS.forEach(function(q,i){document.getElementById("alt-"+i+"-"+q[2]).classList.add("certa");if(resp[i]>=0&&resp[i]!==q[2])document.getElementById("alt-"+i+"-"+resp[i]).classList.add("errada");document.getElementById("exp-"+i).style.display="block"});
  var total=PERGUNTAS.length,minimo=Math.ceil(total*0.7);var ok=acertos>=minimo;estado.aprovado=ok;estado.acertos=acertos;estado.total=total;salvar();
  var r=document.getElementById("resultado");r.className=ok?"aprovado":"reprovado";
  var nota=Math.round(acertos/total*100)/10;
- r.textContent=ok?("🎉 Aprovado! Nota "+nota.toFixed(1).replace(".",",")+" — "+acertos+"/"+total+" ("+Math.round(acertos/total*100)+"%). Assine abaixo e gere o certificado."):("Não aprovado. Nota "+nota.toFixed(1).replace(".",",")+" — "+acertos+"/"+total+". Refaça a avaliação — precisa de "+minimo+" acertos (nota 7,0).");
+ r.textContent=(autoTempo?"⏰ Tempo esgotado — respostas enviadas. ":"")+(ok?("🎉 Aprovado! Nota "+nota.toFixed(1).replace(".",",")+" — "+acertos+"/"+total+" ("+Math.round(acertos/total*100)+"%). Assine abaixo e gere o certificado."):("Não aprovado. Nota "+nota.toFixed(1).replace(".",",")+" — "+acertos+"/"+total+". Refaça a avaliação — precisa de "+minimo+" acertos (nota 7,0)."));
  var rec={id:Date.now().toString(36)+Math.random().toString(36).slice(2,8),curso:CURSO,login:(window.__eadAluno?window.__eadAluno.login:null),nota:nota,aluno:nome,funcao:document.getElementById("funcao").value.trim(),empresa:document.getElementById("empresa").value.trim(),acertos:acertos,total:total,aprovado:ok,respostas:resp,criado_em:new Date().toISOString()};
  enviarServidor(rec);r.scrollIntoView({behavior:"smooth"})}
 function enviarServidor(rec){
@@ -990,7 +1117,12 @@ function flushFila(){
   }else{flushRodando=false}
  }).catch(function(){flushRodando=false})}
 window.addEventListener("online",flushFila);
-function refazer(){document.querySelectorAll("#quiz input").forEach(function(x){x.checked=false});document.querySelectorAll(".alt").forEach(function(x){x.classList.remove("certa","errada")});document.querySelectorAll(".exp").forEach(function(x){x.style.display="none"});var r=document.getElementById("resultado");r.className="";r.style.display="none";quiz.scrollIntoView({behavior:"smooth"})}
+function refazer(){pararLeitura();
+ if(tempoTimer){clearInterval(tempoTimer);tempoTimer=null}
+ tempoRodando=false;tempoEncerrado=false;tempoFim=0;limparTempoGuardado();
+ document.querySelectorAll("#quiz input").forEach(function(x){x.checked=false});document.querySelectorAll(".alt").forEach(function(x){x.classList.remove("certa","errada")});document.querySelectorAll(".exp").forEach(function(x){x.style.display="none"});var r=document.getElementById("resultado");r.className="";r.style.display="none";
+ if(tempoMinutos)setQuizHabilitado(false);pintarTempo();
+ quiz.scrollIntoView({behavior:"smooth"})}
 /* Assinatura — caneta azul fininha padrão MK (#173a9e, 2.2px variando com a pressão) */
 var cv=document.getElementById("sig"),ctx=cv.getContext("2d"),desenhando=false,ultimo=null,assinou=false;
 ctx.strokeStyle="#173a9e";ctx.lineCap="round";ctx.lineJoin="round";
@@ -1546,7 +1678,36 @@ if(modo==="avaliacao")modo="teste";/* v6: nome visivel e avaliacao; modo=teste a
 if(modo==="teste")document.body.classList.add("modo-teste");
 if(modo==="datashow")document.body.classList.add("modo-datashow");
 function baseLink(){return location.origin+location.pathname}
-function linkModo(m){return baseLink()+"?modo="+(m==="teste"?"avaliacao":m)+"&projeto="+encodeURIComponent(window.__eadProjetoId||"libero-seguranca-nts0392")}
+function linkModo(m){var u=baseLink()+"?modo="+(m==="teste"?"avaliacao":m)+"&projeto="+encodeURIComponent(window.__eadProjetoId||"libero-seguranca-nts0392");
+ if(m==="teste"){var t=tempoEscolhidoAdmin(true);if(t>0)u+="&tempo="+t}return u}
+/* ===== v27 — tempo do teste escolhido pela Dani (livre ou minutos) ===== */
+function tempoEscolhidoAdmin(silencioso){
+ var tipo=document.querySelector('input[name="admTempoTipo"]:checked');
+ if(!tipo||tipo.value!=="minutos")return 0;
+ var el=$("admTempoMinutos"),n=el?parseInt(el.value,10):0;
+ if(!isFinite(n)||n<1||n>600){if(!silencioso)alert("Digite quantos minutos a pessoa tem para terminar o teste (de 1 a 600), ou escolha Tempo livre.");return -1}
+ return n}
+window.tempoAdminMudou=function(){
+ var tipo=document.querySelector('input[name="admTempoTipo"]:checked');
+ var el=$("admTempoMinutos");
+ lsSet("ead-adm-tempo",{tipo:tipo?tipo.value:"livre",minutos:el?el.value:""});
+ var lt=$("linkTesteBox");if(lt&&document.body.classList.contains("ead-admin"))lt.textContent=linkModo("teste")};
+function restaurarTempoAdmin(){
+ var g=lsGet("ead-adm-tempo",null);if(!g)return;
+ var r=document.querySelector('input[name="admTempoTipo"][value="'+(g.tipo==="minutos"?"minutos":"livre")+'"]');
+ if(r)r.checked=true;var el=$("admTempoMinutos");if(el&&g.minutos)el.value=g.minutos}
+function textoTempo(tempo){return tempo>0?("⏱️ Tempo para terminar o teste: "+tempo+" minuto"+(tempo===1?"":"s")+". Ao acabar o tempo, o teste é enviado sozinho com as respostas marcadas.\n")
+ :"⏱️ Tempo livre para fazer o teste (sem cronômetro).\n"}
+function linkQuizId(id,tempo){return baseLink()+"?modo=avaliacao&projeto="+encodeURIComponent(id)+(tempo>0?"&tempo="+tempo:"")}
+/* salva o tempo na configuracao de cada projeto no servidor (best-effort:
+   se nao gravar, o tempo continua valendo pelo link enviado) */
+function salvarTempoProjetos(projetosIds,tempo){
+ return Promise.all((projetosIds||[]).map(function(id){
+  return fetch(SB+"/rest/v1/config",{method:"POST",
+   headers:hdrs({Prefer:"resolution=merge-duplicates,return=minimal"}),
+   body:JSON.stringify({chave:"ead-tempo-"+id,valor:String(tempo||0)})})
+  .then(function(r){return r.ok}).catch(function(){return false})}))
+ .then(function(res){return res.every(Boolean)}).catch(function(){return false})}
 window.copiarLink=function(m){
  var url=linkModo(m);
  function feito(){alert("Link copiado:\n"+url)}
@@ -1554,7 +1715,7 @@ window.copiarLink=function(m){
  else prompt("Copie o link:",url)};
 window.enviarLinkTeste=function(){
  var url=linkModo("teste");
- var txt="Olá! Faça a avaliação do treinamento "+(window.__eadProjetoNome||"")+" neste link, entrando com seu login e senha: "+url;
+ var txt="Olá! Faça a avaliação do treinamento "+(window.__eadProjetoNome||"")+" neste link, entrando com seu login e senha: "+url+"\n"+textoTempo(tempoEscolhidoAdmin(true));
  if(navigator.share){navigator.share({title:"Avaliação — "+(window.__eadProjetoNome||"Treinamento"),text:txt,url:url}).catch(function(){})}
  else window.open("https://wa.me/?text="+encodeURIComponent(txt),"_blank")};
 window.irDatashow=function(){location.href=linkModo("datashow")};
@@ -1624,7 +1785,7 @@ var ses=lsGet("ead-aluno-sessao",null);
 if(ses&&ses.login){
  if(ses.projetos&&ses.projetos.length&&ses.projetos.indexOf(PROJ_ATUAL)<0&&modo!=="admin"){location.replace(location.pathname+"?modo="+encodeURIComponent(modo==="teste"?"avaliacao":modo)+"&projeto="+encodeURIComponent(ses.projetos[0]));}else if(ses.projeto&&ses.projeto!==PROJ_ATUAL&&modo!=="admin"){
   location.replace(location.pathname+"?modo="+encodeURIComponent(modo==="teste"?"avaliacao":modo)+"&projeto="+encodeURIComponent(ses.projeto));
- }else aplicarAluno(ses);}
+ }else{aplicarAluno(ses);if(window.__eadTempoAtualizar)window.__eadTempoAtualizar();}}
 window.sairSistema=function(){
  if(!confirm("Sair do sistema? Na próxima vez será preciso entrar com login e senha de novo."))return;
  try{localStorage.removeItem("ead-aluno-sessao");
@@ -1661,7 +1822,7 @@ window.alunoEntrar=function(){
     lsSet("ead-aluno-sessao",s);$("alMsg").textContent="";
     if(projetosAluno.length&&projetosAluno.indexOf(PROJ_ATUAL)<0){
      location.replace(location.pathname+"?modo="+encodeURIComponent(modo==="teste"?"avaliacao":"curso")+"&projeto="+encodeURIComponent(projetosAluno[0]));return}
-    aplicarAluno(s);if(window.__eadAdmProjeto)window.__eadAdmProjeto();
+    aplicarAluno(s);if(window.__eadTempoAtualizar)window.__eadTempoAtualizar();if(window.__eadAdmProjeto)window.__eadAdmProjeto();
    });
  }).catch(function(){$("alMsg").textContent="Não consegui verificar. Confira a internet e tente de novo."})};
 /* v5: login e senha sempre primeiro. Quem ainda nao foi cadastrado pede
@@ -1690,6 +1851,7 @@ function mostrarAdmin(){
  if(!$("quemLogado").textContent)$("quemLogado").textContent="⚙️ Administrador";
  irAba("config");
  $("adminPanel").style.display="block";
+ restaurarTempoAdmin();
  $("linkTesteBox").textContent=linkModo("teste");
  $("linkCursoBox").textContent=linkModo("curso")+"  ·  Datashow: "+linkModo("datashow");
  admCarregarPessoas();admCarregarNotas();admCarregarVideos();if(window.carregarAnexos)window.carregarAnexos();if(window.__eadAdmProjeto)window.__eadAdmProjeto()}
@@ -1709,7 +1871,7 @@ function admRenderPessoas(manterAviso){
  var aviso=manterAviso?$("admPessoas").innerHTML:"";
  if(!pessoas.length){$("admPessoas").innerHTML=aviso+'<p class="hint">Nenhuma pessoa cadastrada ainda. Adicione acima: nome, login e senha de cada funcionário.</p>';return}
  var h=aviso+'<table class="notas"><tr><th>Nome</th><th>Login</th><th>Função</th><th>Acesso</th><th>Ações</th></tr>';
- pessoas.forEach(function(a){h+="<tr><td><b>"+esc(a.nome)+"</b>"+(a.empresa?"<br><span class='hint'>"+esc(a.empresa)+"</span>":"")+(a.projeto?"<br><span class='hint'>projeto: "+esc(a.projeto)+"</span>":"")+"</td><td>"+esc(a.login)+"</td><td>"+esc(a.funcao||"—")+"</td><td>"+(a.ativo===false?'<span class="pill no">desativado</span>':'<span class="pill ok">ativo</span>')+"</td>"+
+ pessoas.forEach(function(a){h+="<tr><td><label style='display:flex;gap:8px;align-items:flex-start;cursor:pointer'><input type='checkbox' class='v27-reaproveitar' value='"+esc(a.login)+"' style='width:26px;height:26px;flex:0 0 auto;accent-color:#15803d'><span><b>"+esc(a.nome)+"</b></span></label>"+(a.empresa?"<br><span class='hint'>"+esc(a.empresa)+"</span>":"")+(a.projeto?"<br><span class='hint'>projeto: "+esc(a.projeto)+"</span>":"")+"</td><td>"+esc(a.login)+"</td><td>"+esc(a.funcao||"—")+"</td><td>"+(a.ativo===false?'<span class="pill no">desativado</span>':'<span class="pill ok">ativo</span>')+"</td>"+
   '<td><div class="v25-acoes-pessoa"><button class="btn small sec" onclick="admNovaSenha(\''+esc(a.login)+'\')">Nova senha</button>'+
   (a.ativo===false?'<button class="btn small ok" onclick="admAtivo(\''+esc(a.login)+'\',true)">Reativar</button>'
                    :'<button class="btn small danger" onclick="admAtivo(\''+esc(a.login)+'\',false)">Desativar</button>')+
@@ -1718,6 +1880,8 @@ function admRenderPessoas(manterAviso){
 window.admAdicionar=function(){
  var nome=$("admNome").value.trim(),login=$("admLogin").value.trim().toLowerCase(),senha=$("admSenha").value||($("admSenhaPadrao")?$("admSenhaPadrao").value:"");
  if(!nome||!login||!senha){$("admMsg").textContent="Preencha nome, login e senha da pessoa.";return}
+ var tempoUm=tempoEscolhidoAdmin();if(tempoUm<0)return;
+ salvarTempoProjetos(projetosSelecionadosAdmin().map(function(p){return p.id}),tempoUm);
  if(pessoas.some(function(a){return a.login===login})){$("admMsg").textContent="⚠️ Já existe uma pessoa com o login “"+login+"”. Use outro login (não duplica cadastro).";return}
  if(pessoas.some(function(a){return a.nome.trim().toLowerCase()===nome.toLowerCase()})){$("admMsg").textContent="⚠️ Já existe “"+nome+"” cadastrado. Confira a lista abaixo para não duplicar.";return}
  sha(login+"|"+senha).then(function(hash){
@@ -1741,16 +1905,21 @@ function linkProjetoId(id){return baseLink()+"?modo=curso&projeto="+encodeURICom
 window.copiarLinksSelecionados=function(){
  var lista=projetosSelecionadosAdmin();
  if(!lista.length){alert("Escolha pelo menos um projeto na seção Adicionar pessoas em massa.");return}
- var txt=lista.map(function(p){return p.nome+"\nVídeos: "+linkProjetoId(p.id)+"\nQuiz/avaliação: "+baseLink()+"?modo=avaliacao&projeto="+encodeURIComponent(p.id)}).join("\n\n");
+ var tempo=tempoEscolhidoAdmin();if(tempo<0)return;
+ salvarTempoProjetos(lista.map(function(p){return p.id}),tempo);
+ var txt=textoTempo(tempo)+lista.map(function(p){return p.nome+"\nVídeos: "+linkProjetoId(p.id)+"\nQuiz/avaliação: "+linkQuizId(p.id,tempo)}).join("\n\n");
  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){alert("Links copiados:\n\n"+txt)},function(){prompt("Copie os links:",txt)})}
  else prompt("Copie os links:",txt)};
 window.enviarLinkProjeto=function(){
  var lista=projetosSelecionadosAdmin();
  if(!lista.length){alert("Escolha pelo menos um projeto na seção Adicionar pessoas em massa.");return}
+ var tempo=tempoEscolhidoAdmin();if(tempo<0)return;
+ salvarTempoProjetos(lista.map(function(p){return p.id}),tempo);
  var url=linkProjetoId(lista[0].id);
- var txt=lista.length===1
-  ?"Olá! Você foi incluído(a) no treinamento "+lista[0].nome+". Entre com seu login e a senha informada pelo administrador. Vídeos: "+url+"\nQuiz/avaliação: "+baseLink()+"?modo=avaliacao&projeto="+encodeURIComponent(lista[0].id)
-  :"Olá! Você foi incluído(a) nestes treinamentos. Entre com seu login e a senha informada pelo administrador. Ao entrar, você verá só os treinamentos liberados:\n\n"+lista.map(function(p,i){return (i+1)+". "+p.nome+"\nVídeos: "+linkProjetoId(p.id)+"\nQuiz/avaliação: "+baseLink()+"?modo=avaliacao&projeto="+encodeURIComponent(p.id)}).join("\n\n");
+ var txt=(lista.length===1
+  ?"Olá! Você foi incluído(a) no treinamento "+lista[0].nome+". Entre com seu login e a senha informada pelo administrador. Vídeos: "+url+"\nQuiz/avaliação: "+linkQuizId(lista[0].id,tempo)
+  :"Olá! Você foi incluído(a) nestes treinamentos. Entre com seu login e a senha informada pelo administrador. Ao entrar, você verá só os treinamentos liberados:\n\n"+lista.map(function(p,i){return (i+1)+". "+p.nome+"\nVídeos: "+linkProjetoId(p.id)+"\nQuiz/avaliação: "+linkQuizId(p.id,tempo)}).join("\n\n"))
+  +"\n"+textoTempo(tempo);
  if(navigator.share){navigator.share({title:"Treinamentos",text:txt,url:url}).catch(function(){})}
  else window.open("https://wa.me/?text="+encodeURIComponent(txt),"_blank")};
 function vincularParticipante(login,projetoId){
@@ -1765,6 +1934,9 @@ function salvarProjetosFallback(login,projetosIds){
  return fetch(SB+"/rest/v1/ead_alunos?login=eq."+encodeURIComponent(login),{method:"PATCH",headers:hdrs({Prefer:"return=minimal"}),
   body:JSON.stringify({projeto:(projetosIds||[]).join(",")})})
  .then(function(r){return r.ok}).catch(function(){return false})}
+/* v26: slug precisa viver neste mesmo bloco (o de projetos é fechado);
+   sem isto, adicionar participante novo quebrava com "slug is not defined" (erro 69 da Central). */
+function slug(nome){return String(nome||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,60)}
 window.admAdicionarParticipantes=function(){
  var linhas=($("admNomes").value||"").split(/\n+/).map(function(x){return x.trim()}).filter(Boolean);
  var nomes=linhas.map(function(l){var p=l.split(";");return{nome:(p[0]||"").trim(),senha:(p.slice(1).join(";")||"").trim()}}).filter(function(x){return x.nome});
@@ -1773,11 +1945,13 @@ window.admAdicionarParticipantes=function(){
  if(!senha&&nomes.some(function(x){return !x.senha})){$("admPartMsg").textContent="Defina a senha padrão ou escreva Nome;senha em cada linha.";return}
  var projetosSel=projetosSelecionadosAdmin(),projetosIds=projetosSel.map(function(p){return p.id});
  if(!projetosSel.length){$("admPartMsg").textContent="Escolha pelo menos um projeto aqui na seção de pessoas.";return}
+ var tempo=tempoEscolhidoAdmin();if(tempo<0){$("admPartMsg").textContent="Digite os minutos do teste ou escolha Tempo livre.";return}
+ salvarTempoProjetos(projetosIds,tempo);
  $("admPartMsg").textContent="Adicionando participantes a "+projetosSel.length+" projeto(s) selecionado(s)…";
  var feitos=[],jaEstavam=[],falhas=[],semJoin=false;
  function proximo(i){
   if(i>=nomes.length){
-   $("admPartMsg").innerHTML="✅ Participantes incluídos em <b>"+projetosSel.length+" projeto(s)</b>: "+projetosSel.map(function(p){return esc(p.nome)}).join(" · ")+"<br><b>"+feitos.length+"</b> pessoa(s)"+(jaEstavam.length?" · já cadastrados incluídos: "+jaEstavam.join(", "):"")+(falhas.length?" · falhas: "+falhas.join(", "):"")+(semJoin?"<br>⚠️ Tabela de vínculo ainda não existe; a lista de projetos ficou salva no cadastro principal e o participante verá todos ao entrar. Rode o schema-ead-v20.sql 1 vez no Supabase quando puder.":"")+"<br>Logins: "+feitos.join(", ")+"<br>Agora envie os links dos projetos selecionados.";
+   $("admPartMsg").innerHTML="✅ Participantes incluídos em <b>"+projetosSel.length+" projeto(s)</b>: "+projetosSel.map(function(p){return esc(p.nome)}).join(" · ")+"<br><b>"+feitos.length+"</b> pessoa(s)"+(jaEstavam.length?" · já cadastrados incluídos: "+jaEstavam.join(", "):"")+(falhas.length?" · falhas: "+falhas.join(", "):"")+(semJoin?"<br>⚠️ Tabela de vínculo ainda não existe; a lista de projetos ficou salva no cadastro principal e o participante verá todos ao entrar. Rode o schema-ead-v20.sql 1 vez no Supabase quando puder.":"")+"<br>Logins: "+feitos.join(", ")+"<br>"+(tempo>0?("⏱️ Tempo do teste: <b>"+tempo+" minutos</b> (vai no link e salvo nos projetos)."):"⏱️ Tempo livre (sem cronômetro).")+"<br>Os nomes ficam <b>salvos no servidor</b> até você excluir um por um ou todos — em curso novo, reaproveite os cadastrados sem digitar de novo.<br>Agora envie os links dos projetos selecionados.";
    admCarregarPessoas();return}
   var nome=nomes[i].nome,senhaPessoa=nomes[i].senha||senha;
   var existente=null;pessoas.forEach(function(a){if(a.nome.trim().toLowerCase()===nome.toLowerCase())existente=a});
@@ -1844,6 +2018,25 @@ window.admExcluirAnexo=function(id){
  fetch(SB+"/rest/v1/ead_anexos?id=eq."+encodeURIComponent(id),{method:"DELETE",headers:hdrs({Prefer:"return=minimal"})})
  .then(function(r){if(!r.ok)throw new Error("http");window.carregarAnexos()})
  .catch(function(){alert("Não consegui excluir o anexo.")})};
+window.admReaproveitarSelecionados=function(){
+ var marcados=Array.prototype.map.call(document.querySelectorAll(".v27-reaproveitar:checked"),function(x){return x.value});
+ if(!marcados.length){alert("Marque pelo menos uma pessoa na lista de cadastrados para reaproveitar.");return}
+ var projetosSel=projetosSelecionadosAdmin(),projetosIds=projetosSel.map(function(p){return p.id});
+ if(!projetosSel.length){alert("Escolha pelo menos um projeto na seção Adicionar pessoas em massa.");return}
+ var tempo=tempoEscolhidoAdmin();if(tempo<0)return;
+ salvarTempoProjetos(projetosIds,tempo);
+ var feitos=0;
+ function proximo(i){
+  if(i>=marcados.length){admCarregarPessoas();
+   alert(feitos+" pessoa(s) já cadastrada(s) incluída(s) em "+projetosSel.length+" projeto(s), sem recadastrar e sem apagar ninguém."+(tempo>0?" Tempo do teste: "+tempo+" minutos.":" Tempo livre.")+" Agora envie os links.");return}
+  var login=marcados[i],pessoa=null;
+  pessoas.forEach(function(a){if(a.login===login)pessoa=a});
+  var antigos=pessoa&&pessoa.projeto?String(pessoa.projeto).split(",").map(function(x){return x.trim()}).filter(Boolean):[];
+  var todos=antigos.slice();projetosIds.forEach(function(id){if(todos.indexOf(id)<0)todos.push(id)});
+  if(pessoa)pessoa.projeto=todos.join(",");
+  Promise.all([vincularParticipanteVarios(login,projetosIds),salvarProjetosFallback(login,todos)])
+   .then(function(){feitos++;proximo(i+1)}).catch(function(){proximo(i+1)})}
+ proximo(0)};
 window.admAtivo=function(login,ativo){
  if(!ativo&&!confirm("Desativar o acesso de "+login+"? As notas dele(a) continuam guardadas."))return;
  fetch(SB+"/rest/v1/ead_alunos?login=eq."+encodeURIComponent(login),{method:"PATCH",headers:hdrs({Prefer:"return=minimal"}),body:JSON.stringify({ativo:ativo})})
