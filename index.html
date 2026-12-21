@@ -519,6 +519,41 @@ textarea{width:100%;padding:12px;border-radius:10px;border:1px solid var(--borde
 .cert-campo{position:absolute;box-sizing:border-box;line-height:1.18;white-space:pre-wrap;overflow:hidden;word-break:break-word;z-index:3}
 .cert-campo.assinatura{text-align:center}.cert-campo.assinatura img{display:block;width:100%;height:72%;object-fit:contain;margin:0 auto}
 .cert-campo .linha-ass{display:block;border-top:.28cqw solid #334155;margin-top:.4cqw;padding-top:.5cqw;font-size:1.45cqw;color:#334155}
+
+/* v28 — certificado modelo MRRT colorido (referência NR-20) */
+.cert-mrrt{position:absolute;inset:0;background:#fff;color:#374151;font-family:Arial,Helvetica,sans-serif;overflow:hidden}
+.cert-mrrt-frame{position:absolute;inset:2.2% 1.6%;border-left:1.05cqw solid #0e8aa8;border-right:1.05cqw solid #0e8aa8;border-top:1.05cqw solid #123a5c;border-bottom:1.05cqw solid #123a5c;box-sizing:border-box;padding:1.6cqw 2.6cqw 1.2cqw;display:flex;flex-direction:column}
+.mrrt-head{display:flex;justify-content:space-between;align-items:flex-end;gap:2cqw}
+.mrrt-logo{font-size:4.2cqw;font-weight:900;line-height:.95;letter-spacing:.02em;color:#374151}
+.mrrt-logo small{display:block;font-size:1.35cqw;font-weight:800;letter-spacing:.04em;margin-top:.35cqw}
+.mrrt-empresa{text-align:right;font-size:1.45cqw;line-height:1.45}
+.mrrt-empresa b{font-size:1.55cqw}
+.mrrt-hr{border-top:.14cqw solid #b6bcc4;margin-top:1cqw}
+.mrrt-bar{height:.85cqw;background:#0e8aa8;margin:.55cqw 0 .4cqw}
+.mrrt-title{text-align:center;font-size:3.55cqw;font-weight:900;color:#374151;margin:.4cqw 0 .8cqw;letter-spacing:.01em}
+.mrrt-center{text-align:center}
+.mrrt-intro{font-size:1.65cqw}
+.mrrt-nome{font-size:2.65cqw;font-weight:900;text-transform:uppercase;margin:.55cqw 0 .25cqw;color:#374151}
+.mrrt-cpf{font-size:1.5cqw;margin:.2cqw 0}
+.mrrt-participou{font-size:1.65cqw;margin:.55cqw 0}
+.mrrt-curso{font-size:2.25cqw;font-weight:900;text-transform:uppercase;line-height:1.22;max-width:82%;margin:0 auto}
+.mrrt-table{display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr;background:#e2f1f7;border-top:.14cqw solid #b6bcc4;border-bottom:.5cqw solid #0e8aa8;margin-top:1.15cqw}
+.mrrt-table div{padding:.75cqw 1cqw;border-right:.14cqw solid #b6bcc4;min-height:4.6cqw;box-sizing:border-box}
+.mrrt-table div:last-child{border-right:0}
+.mrrt-table span{display:block;font-size:1.28cqw;font-weight:900;text-transform:uppercase;margin-bottom:.65cqw}
+.mrrt-table b{font-size:1.5cqw}
+.mrrt-bottom{display:flex;gap:2cqw;flex:1;min-height:0;padding-top:.7cqw}
+.mrrt-conteudo{width:50%}
+.mrrt-conteudo h3{margin:0 0 .55cqw;font-size:1.65cqw;font-weight:900}
+.mrrt-conteudo ol{margin:0;padding-left:1.7cqw;font-size:1.32cqw;line-height:1.45}
+.mrrt-assinaturas{width:50%;display:flex;gap:1.6cqw;align-items:flex-end;padding-bottom:.4cqw}
+.mrrt-ass{flex:1;text-align:center;font-size:1.22cqw;line-height:1.35}
+.mrrt-ass img{display:block;width:88%;height:3.2cqw;object-fit:contain;margin:0 auto}
+.mrrt-ass .espaco{height:3.2cqw}
+.mrrt-ass .linha{border-top:.14cqw solid #9aa3ad;margin:.25cqw 0 .45cqw}
+.mrrt-ass b{display:block;font-size:1.28cqw;text-transform:uppercase}
+.mrrt-orange{height:.55cqw;background:#f5a623;margin-top:.5cqw}
+.mrrt-foot{font-size:1.12cqw;color:#7a828c;padding-top:.55cqw;display:flex;justify-content:space-between;gap:2cqw}
 .cert-editor .cert-campo{outline:1px dashed rgba(23,58,158,.75);background:rgba(255,255,255,.28);cursor:move;touch-action:none;user-select:none}
 .cert-editor .cert-campo.selecionado{outline:3px solid #173a9e;background:rgba(219,234,254,.45)}
 .cert-campos{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.cert-campos button{border:2px solid var(--gold);background:transparent;color:var(--text);border-radius:999px;padding:8px 13px;font-weight:700;cursor:pointer}.cert-campos button.ativa{background:var(--gold);color:#111}
@@ -628,7 +663,7 @@ body.ead-admin .v24-selecao-bar{display:flex}
 .v27-tempo-escolha input[type=radio]{width:30px;height:30px;accent-color:#b45309;flex:0 0 auto}
 .v27-tempo-escolha input[type=number]{width:110px;font-size:20px;padding:10px}
 </style>
-<header><h1>🎓 Treinamento EAD <span class="badge">v27</span></h1><p>Escolha o treinamento e siga os passos 1, 2 e 3.</p></header>
+<header><h1>🎓 Treinamento EAD <span class="badge">v29</span></h1><p>Escolha o treinamento e siga os passos 1, 2 e 3.</p></header>
 <div class="topbar">
 <span class="quem" id="quemLogado"></span>
 <nav class="abas">
@@ -829,13 +864,15 @@ body.ead-admin .v24-selecao-bar{display:flex}
 
 <section class="card so-curso" id="secAnexos"><h2>📎 PDF e anexos deste treinamento</h2><div id="listaAnexos"><p class="hint">Nenhum anexo neste treinamento.</p></div></section>
 <section class="card" id="secCert"><h2>🏆 Certificado e assinatura</h2>
-<p class="hint">Depois de aprovado, assine com o dedo ou canetinha — fio fininho de caneta azul, igual caneta real — e gere o certificado em <b>A4 paisagem, ocupando a folha toda</b>. O certificado é <b>próprio deste curso</b>: modelo da empresa ou desenho criado/personalizado pelo administrador, com logo, cores e moldura. Nome, curso, nota, data e assinatura entram automaticamente nos lugares posicionados.</p>
+<p class="hint">Depois de aprovado, assine com o dedo ou canetinha — fio fininho de caneta azul, igual caneta real — e gere o certificado em <b>A4 paisagem, ocupando a folha toda</b>. O certificado segue o <b>modelo MRRT colorido</b>: nome do colaborador, treinamento, local, carga horária, data, número, conteúdo programático e assinaturas da técnica de segurança e do participante entram automaticamente. A assinatura é em caneta azul.</p>
 <canvas id="sig" width="900" height="360"></canvas>
 <button class="btn sec" onclick="limparSig()">Limpar assinatura</button>
 <button class="btn" onclick="gerarCert()">Gerar certificado</button>
 <div id="cert" aria-label="Prévia do certificado em paisagem"></div>
 <button class="btn ok" id="btnPrint" style="display:none" onclick="imprimirCertificado()">🖨️ Imprimir certificado</button>
 <button class="btn sec" id="btnPdfCert" style="display:none" onclick="baixarCertificadoPdf()">📄 Baixar PDF paisagem</button>
+<button class="btn ok" id="btnGovCert" style="display:none;background:#1351b4;color:#fff" onclick="assinarCertificadoGov()">🇧🇷 Assinar pelo GOV.br</button>
+<p class="hint" id="govCertHint" style="display:none"><b>Para assinar pelo GOV.br:</b> 1) baixe o PDF do certificado; 2) toque em <b>Assinar pelo GOV.br</b> (abre o assinador oficial em nova aba); 3) entre com sua conta GOV.br <b>somente no site oficial</b>, escolha o PDF baixado, posicione a assinatura e baixe o arquivo assinado. Este sistema nunca pede sua senha GOV.br. Conta GOV.br prata ou ouro.</p>
 <p class="hint" id="certMsg"></p></section>
 
 <section class="card so-admin" id="secModeloCert"><h2>🏆 Certificado deste curso</h2>
@@ -853,6 +890,7 @@ body.ead-admin .v24-selecao-bar{display:flex}
 <div id="certPadraoBox">
 <h3>🎨 Desenho do certificado deste curso</h3>
 <div class="cert-presets">
+<button type="button" onclick="aplicarPresetCertificado('mrrt')">🟦 Modelo MRRT colorido</button>
 <button type="button" onclick="aplicarPresetCertificado('lateral-dourada')">✨ Lateral dourada</button>
 <button type="button" onclick="aplicarPresetCertificado('azul-empresa')">🔵 Azul da empresa</button>
 <button type="button" onclick="aplicarPresetCertificado('verde-seguranca')">🟢 Verde segurança</button>
@@ -871,7 +909,17 @@ body.ead-admin .v24-selecao-bar{display:flex}
 <div><label>Cor do fundo</label><input id="cdCorFundo" type="color" oninput="ajustarDesenhoCert('corFundo',this.value)"></div>
 <div><label>Cor dos textos</label><input id="cdCorTexto" type="color" oninput="ajustarDesenhoCert('corTexto',this.value)"></div>
 </div>
-<button class="btn sec" onclick="restaurarDesenhoCertificado()">↻ Restaurar desenho padrão bonito</button>
+<div class="cert-controles">
+<div><label>Local do treinamento</label><input id="cdLocal" oninput="ajustarDesenhoCert('local',this.value)"></div>
+<div><label>Carga horária deste curso (ex.: 2 horas)</label><input id="cdCarga" placeholder="Preencher 1 vez por curso" oninput="ajustarDesenhoCert('carga',this.value)"></div>
+<div><label>Certificado nº (vazio = gerar automático)</label><input id="cdNumero" oninput="ajustarDesenhoCert('numero',this.value)"></div>
+<div><label>Nome da técnica / instrutora</label><input id="cdInstrutora" oninput="ajustarDesenhoCert('instrutora',this.value)"></div>
+<div><label>Cargo da técnica / instrutora</label><input id="cdCargoInstrutora" oninput="ajustarDesenhoCert('cargoInstrutora',this.value)"></div>
+<div><label>Registro técnico</label><input id="cdRegistroInstrutora" oninput="ajustarDesenhoCert('registroInstrutora',this.value)"></div>
+</div>
+<label>Conteúdo programático (um item por linha; vazio = conteúdo padrão do projeto)</label>
+<textarea id="cdConteudo" rows="5" oninput="ajustarDesenhoCert('conteudo',this.value)"></textarea>
+<button class="btn sec" onclick="restaurarDesenhoCertificado()">↻ Restaurar modelo MRRT colorido</button>
 </div>
 <h3>🖼️ Logo / ícone da empresa</h3>
 <p class="hint">A logo pode entrar tanto no certificado da empresa quanto no criado aqui. Depois de adicionar, arraste a <b>Logo</b> na prévia e ajuste largura/altura nos campos abaixo.</p>
@@ -906,6 +954,8 @@ body.ead-admin .v24-selecao-bar{display:flex}
 <button class="btn ok" onclick="salvarModeloCertificado()">💾 Salvar certificado deste curso</button>
 <button class="btn" onclick="imprimirExemploCertificado()">🖨️ Imprimir prévia</button>
 <button class="btn sec" onclick="baixarExemploCertificadoPdf()">📄 Baixar PDF da prévia</button>
+<button class="btn ok" style="background:#1351b4;color:#fff" onclick="assinarPreviaGov()">🇧🇷 Assinar pelo GOV.br</button>
+<p class="hint"><b>Assinatura GOV.br (admin):</b> baixe o PDF da prévia/certificado, toque no botão para abrir o assinador oficial em nova aba e envie o PDF lá. A senha GOV.br é digitada somente no site oficial — nunca neste sistema.</p>
 </section>
 <div id="certPrintRoot" style="display:none" aria-hidden="true"></div>
 </main>
@@ -1146,11 +1196,36 @@ function certCamposPadrao(lateral){var dx=lateral?7:0,dw=lateral?-7:0;return {
  data:{x:9+dx,y:79,w:34,h:8,fonte:14,cor:"#111111",align:"center",bold:false,visible:true},
  assinatura:{x:58+dx,y:73,w:34+dw,h:17,fonte:11,cor:"#173a9e",align:"center",bold:false,visible:true}
 }}
-function certDesenhoPadrao(){return {empresa:"",titulo:"Certificado de Conclusão",
- subtitulo:"Treinamento concluído com aproveitamento",intro:"Certificamos que",
- rodape:"Documento gerado pelo sistema de Treinamento EAD",moldura:"lateral-esquerda",
- lateral:13,corPrincipal:"#b8860b",corSecundaria:"#14213d",corFundo:"#fffdf4",corTexto:"#111111",
+function certDesenhoPadrao(){return {modelo:"mrrt",empresa:"MRRT SERVIÇOS EM SANEAMENTO",cnpj:"43.643.463/0001-84",
+ titulo:"CERTIFICADO DE PARTICIPAÇÃO",subtitulo:"",intro:"Certificamos que o colaborador",
+ rodape:"Documento preparado para assinatura após conferência dos dados e comprovação da participação.",
+ local:"São Paulo - SP",carga:"",conteudo:"",numero:"",
+ instrutora:"DANIELA MOURA DO NASCIMENTO",cargoInstrutora:"Técnica de Segurança do Trabalho",
+ registroInstrutora:"Registro Técnico 0235564/SP",moldura:"lateral-esquerda",
+ lateral:13,corPrincipal:"#0e8aa8",corSecundaria:"#123a5c",corFundo:"#ffffff",corTexto:"#374151",
  logo:"",logoUrl:"",logoNome:""}}
+/* v28: conteúdo programático padrão de cada projeto (editável no certificado do curso) */
+var CERT_INFO={
+ "libero-seguranca-nts0392":{conteudo:["Funções e responsabilidades do Líbero de Segurança (NTS 0392)","Comando seguro das frentes de escavação mecanizada e ZEO","Bandeira de estado da vala e regras de ouro","Sinais manuais e comunicação com o operador","Içamento excepcional e checklist de liberação no Obrasoft"]},
+ "resgate-na-vala":{conteudo:["Plano de resgate e avaliação de risco","Isolamento, escoramento e acesso seguro à vala","Atmosfera, ventilação e papel do vigia","Resgate sem entrada e primeiros socorros"]},
+ "checklist-obrasoft":{conteudo:["Abertura e preenchimento do checklist diário no Obrasoft","Registros fotográficos e requisitos impeditivos","Sincronização e solicitação de aprovação"]},
+ "nrs-saneamento-fundamentos":{conteudo:["Fundamentos de segurança em obras de saneamento","NR-01 — gerenciamento de riscos (PGR) e APR","NR-06 — equipamentos de proteção individual (EPI)","NR-18 — segurança na construção, escavações e valas"]},
+ "nrs-saneamento-maquinas-eletricidade":{conteudo:["NR-12 — máquinas e equipamentos","NR-10 — segurança em instalações e serviços em eletricidade","Soldagem e eletrofusão com segurança"]},
+ "nrs-saneamento-confinado-altura":{conteudo:["NR-33 — espaços confinados: avaliação, PET e funções","Monitoramento atmosférico, comunicação e resgate","NR-35 — trabalho em altura e prevenção de quedas"]},
+ "nrs-saneamento-higiene-via-clima":{conteudo:["Higiene ocupacional: esgoto, águas contaminadas e produtos químicos","Sinalização e isolamento em via pública","Clima, parada segura e responsabilidades"]}
+};
+function certInfoProjeto(){return CERT_INFO[CURSO]||{conteudo:[]}}
+function certConteudoLista(dados){
+ var bruto=(dados&&dados.conteudo)||"";
+ var itens=Array.isArray(bruto)?bruto:String(bruto).split(/\n|;/).map(function(x){return x.trim()}).filter(Boolean);
+ if(!itens.length)itens=certInfoProjeto().conteudo||[];
+ if(!itens.length&&dados&&dados.curso)itens=["Conteúdo do treinamento "+dados.curso,"Avaliação de aprendizagem"];
+ return itens.slice(0,7)}
+function certNumeroAuto(nome,data){
+ var base=String(nome||"aluno").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-zA-Z0-9]+/g,"").toUpperCase().slice(0,6)||"ALUNO";
+ var d=String(data||"").replace(/\D/g,"");
+ if(d.length===8)d=d.slice(0,4)+d.slice(6,8);
+ return "EAD-"+(d||"")+"-"+base}
 function certModeloChave(){return "ead-cert-modelo-v14-"+CURSO}
 var certModelo=null,certCampoSel="nome",certModeloSujo=false,certArrastando=null;
 function certModeloNovo(){return {tipo:"padrao",imagem:"",imagemUrl:"",nomeArquivo:"",desenho:certDesenhoPadrao(),campos:certCamposPadrao(true),atualizadoEm:0,projeto:CURSO}}
@@ -1161,8 +1236,9 @@ function certNormalizarModelo(m){
  base.nomeArquivo=String(m.nomeArquivo||"");base.atualizadoEm=Number(m.atualizadoEm)||0;
  base.tipo=(m.tipo==="empresa"||m.tipo==="padrao")?m.tipo:((base.imagem||base.imagemUrl)?"empresa":"padrao");
  var d=(m.desenho&&typeof m.desenho==="object")?m.desenho:null;
- if(d){["empresa","titulo","subtitulo","intro","rodape","logo","logoUrl","logoNome"].forEach(function(k){
-   if(typeof d[k]==="string")base.desenho[k]=d[k].slice(0,k==="logo"?4000000:240)});
+  if(d){["modelo","empresa","cnpj","titulo","subtitulo","intro","rodape","local","carga","conteudo","numero","instrutora","cargoInstrutora","registroInstrutora","logo","logoUrl","logoNome"].forEach(function(k){
+   if(typeof d[k]==="string"&&d[k])base.desenho[k]=d[k].slice(0,k==="logo"?4000000:(k==="conteudo"?1500:240))});
+  if(["mrrt","livre"].indexOf(base.desenho.modelo)<0)base.desenho.modelo="mrrt";
   if(["lateral-esquerda","lateral-direita","dupla","simples","sem"].indexOf(d.moldura)>=0)base.desenho.moldura=d.moldura;
   if(isFinite(Number(d.lateral)))base.desenho.lateral=Math.max(6,Math.min(24,Number(d.lateral)));
   ["corPrincipal","corSecundaria","corFundo","corTexto"].forEach(function(k){
@@ -1184,24 +1260,58 @@ certCarregarLocal();
 function certSalvarLocal(){
  try{localStorage.setItem(certModeloChave(),JSON.stringify(certModelo));return true}
  catch(e){return false}}
+function certDadosBase(nome,curso,nota,data){
+ var d=(certModelo&&certModelo.desenho)||certDesenhoPadrao();
+ var aluno=window.__eadAluno||{};
+ /* CPF: só se existir no cadastro do próprio participante logado; nunca de exemplo */
+ var cpf=(aluno.cpf&&nome&&String(aluno.nome||"").trim().toLowerCase()===String(nome).trim().toLowerCase())?String(aluno.cpf):"";
+ return {nome:nome,curso:curso,nota:nota,data:data,cpf:cpf,
+  local:d.local||"São Paulo - SP",carga:d.carga||"A definir",
+  conteudo:d.conteudo||"",numero:d.numero||certNumeroAuto(nome,data),
+  assinatura:assinou?cv.toDataURL("image/png"):""}}
 function certDadosAtuais(){
  var total=estado.total||20,nota=Math.round(estado.acertos/total*100)/10;
- return {
-  nome:(document.getElementById("aluno").value||"").trim()||(window.__eadAluno&&window.__eadAluno.nome)||"",
-  curso:window.__eadProjetoNome||"Líbero de Segurança — NTS 0392",
-  nota:"Nota "+nota.toFixed(1).replace(".",",")+" — aproveitamento de "+estado.acertos+"/"+total+" ("+Math.round(estado.acertos/total*100)+"%)",
-  data:new Date().toLocaleDateString("pt-BR"),
-  assinatura:assinou?cv.toDataURL("image/png"):""
- }}
+ return certDadosBase(
+  (document.getElementById("aluno").value||"").trim()||(window.__eadAluno&&window.__eadAluno.nome)||"",
+  window.__eadProjetoNome||"Líbero de Segurança — NTS 0392",
+  "Nota "+nota.toFixed(1).replace(".",",")+" — aproveitamento de "+estado.acertos+"/"+total+" ("+Math.round(estado.acertos/total*100)+"%)",
+  new Date().toLocaleDateString("pt-BR"))}
 function certDadosExemplo(){
- return {
-  nome:document.getElementById("mcExNome").value.trim()||"Nome do aluno aprovado",
-  curso:document.getElementById("mcExCurso").value.trim()||window.__eadProjetoNome||"",
-  nota:document.getElementById("mcExNota").value.trim(),
-  data:document.getElementById("mcExData").value.trim()||new Date().toLocaleDateString("pt-BR"),
-  assinatura:assinou?cv.toDataURL("image/png"):""
- }}
+ var dados=certDadosBase(
+  document.getElementById("mcExNome").value.trim()||"Nome do aluno aprovado",
+  document.getElementById("mcExCurso").value.trim()||window.__eadProjetoNome||"",
+  document.getElementById("mcExNota").value.trim(),
+  document.getElementById("mcExData").value.trim()||new Date().toLocaleDateString("pt-BR"));
+ dados.cpf="";return dados}
+
+function certTituloMrrt(d){return (d.titulo&&d.titulo!=="Certificado de Conclusão")?d.titulo:"CERTIFICADO DE PARTICIPAÇÃO"}
+function certStageMrrt(dados){
+ var d=(certModelo&&certModelo.desenho)||certDesenhoPadrao();
+ var itens=certConteudoLista(dados).map(function(x){return "<li>"+escQ(x)+"</li>"}).join("");
+ var h='<div class="cert-stage"><div class="cert-mrrt"><div class="cert-mrrt-frame">';
+ h+='<div class="mrrt-head"><div class="mrrt-logo">MRRT<small>SERVIÇOS EM SANEAMENTO</small></div>';
+ h+='<div class="mrrt-empresa"><b>'+escQ(d.empresa||"MRRT SERVIÇOS EM SANEAMENTO")+'</b>'+(d.cnpj?'<br>CNPJ: '+escQ(d.cnpj):"")+'</div></div>';
+ h+='<div class="mrrt-hr"></div><div class="mrrt-bar"></div>';
+ h+='<div class="mrrt-title">'+escQ(certTituloMrrt(d))+'</div>';
+ h+='<div class="mrrt-center"><div class="mrrt-intro">'+escQ(d.intro||"Certificamos que o colaborador")+'</div>';
+ h+='<div class="mrrt-nome">'+escQ(dados.nome||"")+'</div>';
+ if(dados.cpf)h+='<div class="mrrt-cpf">CPF: '+escQ(dados.cpf)+'</div>';
+ h+='<div class="mrrt-participou">participou do treinamento:</div>';
+ h+='<div class="mrrt-curso">'+escQ(dados.curso||"")+'</div></div>';
+ h+='<div class="mrrt-table">';
+ h+='<div><span>Local do treinamento</span><b>'+escQ(dados.local||"")+'</b></div>';
+ h+='<div><span>Carga horária</span><b>'+escQ(dados.carga||"A definir")+'</b></div>';
+ h+='<div><span>Data do curso</span><b>'+escQ(dados.data||"")+'</b></div>';
+ h+='<div><span>Certificado nº</span><b>'+escQ(dados.numero||"A atribuir")+'</b></div></div>';
+ h+='<div class="mrrt-bottom"><div class="mrrt-conteudo"><h3>CONTEÚDO PROGRAMÁTICO</h3><ol>'+itens+'</ol></div>';
+ h+='<div class="mrrt-assinaturas">';
+ h+='<div class="mrrt-ass"><div class="espaco"></div><div class="linha"></div><b>'+escQ(d.instrutora||"")+'</b>'+escQ(d.cargoInstrutora||"")+(d.registroInstrutora?'<br>'+escQ(d.registroInstrutora):"")+'</div>';
+ h+='<div class="mrrt-ass">'+(dados.assinatura?'<img alt="Assinatura do participante em caneta azul" src="'+dados.assinatura+'">':'<div class="espaco"></div>')+'<div class="linha"></div><b>'+escQ(dados.nome||"")+'</b>Participante</div>';
+ h+='</div></div>';
+ h+='<div class="mrrt-orange"></div><div class="mrrt-foot"><span>'+escQ(d.rodape||"")+'</span>'+(dados.nota?'<span>'+escQ(dados.nota)+'</span>':"")+'</div>';
+ return h+'</div></div></div>'}
 function certStageHtml(dados,editor){
+ if(certModelo&&certModelo.tipo!=="empresa"&&certModelo.desenho&&certModelo.desenho.modelo==="mrrt")return certStageMrrt(dados);
  var m=certModelo||certModeloNovo(),d=m.desenho||certDesenhoPadrao();
  var src=(m.tipo==="empresa")?(m.imagem||m.imagemUrl||""):"";
  var h='<div class="cert-stage">';
@@ -1305,7 +1415,7 @@ function certSyncEditor(){
  if(ce)ce.style.display=m.tipo==="empresa"?"":"none";
  if(cp)cp.style.display=m.tipo==="padrao"?"":"none";
  var mapa={cdEmpresa:d.empresa,cdTitulo:d.titulo,cdSubtitulo:d.subtitulo,cdIntro:d.intro,
-  cdRodape:d.rodape,cdMoldura:d.moldura,cdLateral:d.lateral,cdCorPrincipal:d.corPrincipal,
+  cdRodape:d.rodape,cdLocal:d.local||"",cdCarga:d.carga||"",cdNumero:d.numero||"",cdInstrutora:d.instrutora||"",cdCargoInstrutora:d.cargoInstrutora||"",cdRegistroInstrutora:d.registroInstrutora||"",cdConteudo:d.conteudo||"",cdMoldura:d.moldura,cdLateral:d.lateral,cdCorPrincipal:d.corPrincipal,
   cdCorSecundaria:d.corSecundaria,cdCorFundo:d.corFundo,cdCorTexto:d.corTexto};
  Object.keys(mapa).forEach(function(id){var el=document.getElementById(id);
   if(el&&document.activeElement!==el)el.value=mapa[id]});
@@ -1324,6 +1434,11 @@ window.ajustarDesenhoCert=function(prop,valor){
 };
 window.aplicarPresetCertificado=function(nome){
  var d=certModelo.desenho;
+ if(nome==="mrrt"){var padrao=certDesenhoPadrao();padrao.logo=d.logo;padrao.logoUrl=d.logoUrl;padrao.logoNome=d.logoNome;
+  padrao.carga=d.carga||"";padrao.conteudo=d.conteudo||"";padrao.numero=d.numero||"";
+  certModelo.desenho=padrao;certModelo.tipo="padrao";certModeloSujo=true;certSyncEditor();certRenderPreview();
+  certMsg("Modelo MRRT colorido aplicado. Confira local, carga horária e conteúdo programático e salve para valer neste curso.");return}
+ d.modelo="livre";
  if(nome==="azul-empresa"){d.moldura="lateral-esquerda";d.corPrincipal="#2563eb";d.corSecundaria="#0f2a5c";d.corFundo="#f8fbff";d.corTexto="#10233f"}
  else if(nome==="verde-seguranca"){d.moldura="lateral-esquerda";d.corPrincipal="#15803d";d.corSecundaria="#14532d";d.corFundo="#f7fff8";d.corTexto="#12261a"}
  else if(nome==="classico"){d.moldura="dupla";d.corPrincipal="#b8860b";d.corSecundaria="#14213d";d.corFundo="#fffdf4";d.corTexto="#111111"}
@@ -1524,7 +1639,78 @@ function certHexRgb(hex){
  var m=/^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(hex||"");
  return m?[parseInt(m[1],16),parseInt(m[2],16),parseInt(m[3],16)]:[17,17,17];
 }
+
+function certMontarPdfMrrt(JsPDF,dados,modelo){
+ var doc=new JsPDF({unit:"mm",format:"a4",orientation:"landscape"});
+ var W=297,H=210,d=(modelo&&modelo.desenho)||{};
+ var cinza=[55,65,81],teal=[14,138,168],navy=[18,58,92],laranja=[245,166,35];
+ function fill(c){doc.setFillColor(c[0],c[1],c[2])}
+ function draw(c){doc.setDrawColor(c[0],c[1],c[2])}
+ function tc(c){doc.setTextColor(c[0],c[1],c[2])}
+ fill([255,255,255]);doc.rect(0,0,W,H,"F");
+ fill(navy);doc.rect(8,6,W-16,3.2,"F");doc.rect(8,H-9.2,W-16,3.2,"F");
+ fill(teal);doc.rect(8,6,3.2,H-12,"F");doc.rect(W-11.2,6,3.2,H-12,"F");
+ tc(cinza);doc.setFont("helvetica","bold");doc.setFontSize(30);doc.text("MRRT",18,24);
+ doc.setFontSize(10);doc.text("SERVIÇOS EM SANEAMENTO",18,30);
+ doc.setFontSize(11);doc.text(String(d.empresa||"MRRT SERVIÇOS EM SANEAMENTO"),W-18,22,{align:"right"});
+ doc.setFont("helvetica","normal");doc.setFontSize(10.5);
+ if(d.cnpj)doc.text("CNPJ: "+d.cnpj,W-18,28,{align:"right"});
+ draw([182,188,196]);doc.setLineWidth(.3);doc.line(18,34,W-18,34);
+ fill(teal);doc.rect(18,36,W-36,2.6,"F");
+ tc(cinza);doc.setFont("helvetica","bold");doc.setFontSize(25);
+ doc.text(certTituloMrrt(d),W/2,50,{align:"center",maxWidth:W-44});
+ doc.setFont("helvetica","normal");doc.setFontSize(13);
+ doc.text(d.intro||"Certificamos que o colaborador",W/2,61,{align:"center"});
+ doc.setFont("helvetica","bold");doc.setFontSize(19);
+ var nomeLinhas=doc.splitTextToSize(String(dados.nome||"").toUpperCase(),W-60);
+ doc.text(nomeLinhas.slice(0,2),W/2,70,{align:"center"});
+ var y=70+nomeLinhas.slice(0,2).length*7;
+ doc.setFont("helvetica","normal");doc.setFontSize(12);
+ if(dados.cpf){doc.text("CPF: "+dados.cpf,W/2,y,{align:"center"});y+=7}
+ doc.text("participou do treinamento:",W/2,y,{align:"center"});y+=9;
+ doc.setFont("helvetica","bold");doc.setFontSize(16.5);
+ var cursoLinhas=doc.splitTextToSize(String(dados.curso||"").toUpperCase(),W-70);
+ doc.text(cursoLinhas.slice(0,3),W/2,y,{align:"center"});
+ var ty=122,th=23,tx=18,tw=W-36,larguras=[.31,.23,.23,.23];
+ fill([226,241,247]);doc.rect(tx,ty,tw,th,"F");
+ draw([182,188,196]);doc.setLineWidth(.3);doc.line(tx,ty,tx+tw,ty);
+ fill(teal);doc.rect(tx,ty+th,tw,1.6,"F");
+ var rotulos=["LOCAL DO TREINAMENTO","CARGA HORÁRIA","DATA DO CURSO","CERTIFICADO Nº"];
+ var valores=[dados.local||"",dados.carga||"A definir",dados.data||"",dados.numero||"A atribuir"];
+ var cx=tx;
+ for(var i=0;i<4;i++){var cw=tw*larguras[i];
+  if(i>0){draw([182,188,196]);doc.line(cx,ty,cx,ty+th)}
+  tc(cinza);doc.setFont("helvetica","bold");doc.setFontSize(9.5);
+  doc.text(rotulos[i],cx+4,ty+7,{maxWidth:cw-7});
+  doc.setFontSize(11.5);
+  doc.text(doc.splitTextToSize(String(valores[i]),cw-7).slice(0,2),cx+4,ty+15);
+  cx+=cw}
+ tc(cinza);doc.setFont("helvetica","bold");doc.setFontSize(12.5);
+ doc.text("CONTEÚDO PROGRAMÁTICO",20,154);
+ doc.setFont("helvetica","normal");doc.setFontSize(10.5);
+ var itens=certConteudoLista(dados),iy=161;
+ itens.forEach(function(item,i){
+  var linhas=doc.splitTextToSize((i+1)+". "+item,118).slice(0,2);
+  doc.text(linhas,20,iy);iy+=linhas.length*4.6+1.2});
+ var assY=178;
+ draw([154,163,173]);doc.setLineWidth(.3);
+ doc.line(158,assY,216,assY);doc.line(224,assY,279,assY);
+ if(dados.assinatura){try{doc.addImage(dados.assinatura,"PNG",232,assY-13,40,12)}catch(e){}}
+ tc(cinza);doc.setFont("helvetica","bold");doc.setFontSize(9.5);
+ doc.text(doc.splitTextToSize(String(d.instrutora||"").toUpperCase(),58).slice(0,2),187,assY+5,{align:"center"});
+ doc.setFont("helvetica","normal");doc.setFontSize(9.5);
+ doc.text(String(d.cargoInstrutora||""),187,assY+10,{align:"center",maxWidth:58});
+ if(d.registroInstrutora)doc.text(String(d.registroInstrutora),187,assY+14.5,{align:"center",maxWidth:58});
+ doc.setFont("helvetica","bold");doc.setFontSize(9.5);
+ doc.text(doc.splitTextToSize(String(dados.nome||"").toUpperCase(),55).slice(0,2),251.5,assY+5,{align:"center"});
+ doc.setFont("helvetica","normal");doc.text("Participante",251.5,assY+10,{align:"center"});
+ fill(laranja);doc.rect(18,194,W-36,1.7,"F");
+ tc([122,130,140]);doc.setFontSize(8);
+ doc.text(String(d.rodape||""),18,199,{maxWidth:170});
+ if(dados.nota)doc.text(String(dados.nota),W-18,199,{align:"right",maxWidth:90});
+ return doc}
 function certMontarPdf(JsPDF,dados,modelo){
+ if(modelo&&modelo.tipo!=="empresa"&&modelo.desenho&&modelo.desenho.modelo==="mrrt")return certMontarPdfMrrt(JsPDF,dados,modelo);
  var doc=new JsPDF({unit:"mm",format:"a4",orientation:"landscape"});
  var W=297,H=210,m=modelo||{},d=m.desenho||{};
  function cor(hex){var r=certHexRgb(hex);return r}
@@ -1633,6 +1819,25 @@ window.baixarCertificadoPdf=function(){
  if(!window.__eadCertDados){alert("Gere o certificado primeiro.");return}
  certBaixar(window.__eadCertDados);
 };
+/* v29 — assinatura GOV.br: só orienta e abre o assinador oficial; nenhuma senha GOV é coletada aqui */
+var GOV_ASSINADOR_URL="https://assinador.iti.br/";
+function abrirAssinadorGov(){
+ var w=window.open(GOV_ASSINADOR_URL,"_blank","noopener");
+ if(!w)alert("O navegador bloqueou a nova aba. Permita pop-ups ou acesse assinador.iti.br no navegador.");
+}
+window.assinarCertificadoGov=function(){
+ if(!window.__eadCertDados){alert("Gere o certificado primeiro.");return}
+ if(confirm("Passo 1: baixar o PDF do certificado agora.\nPasso 2: abrir o assinador oficial GOV.br em nova aba e escolher esse PDF lá.\n\nSua senha GOV.br só é digitada no site oficial. Continuar?")){
+  abrirAssinadorGov();
+  certBaixar(window.__eadCertDados);
+ }
+};
+window.assinarPreviaGov=function(){
+ if(confirm("Passo 1: baixar o PDF da prévia agora.\nPasso 2: abrir o assinador oficial GOV.br em nova aba e escolher esse PDF lá.\n\nSua senha GOV.br só é digitada no site oficial. Continuar?")){
+  abrirAssinadorGov();
+  certBaixar(certDadosExemplo());
+ }
+};
 window.imprimirCertificado=function(){
  if(!window.__eadCertDados){alert("Gere o certificado primeiro.");return}
  certImprimir(window.__eadCertDados);
@@ -1647,7 +1852,9 @@ function gerarCert(manter){
  c.innerHTML=certStageHtml(dados,false);
  document.getElementById("btnPrint").style.display="inline-block";
  document.getElementById("btnPdfCert").style.display="inline-block";
- document.getElementById("certMsg").textContent="Certificado pronto em A4 paisagem, folha toda. Toque em Imprimir certificado ou Baixar PDF paisagem.";
+ document.getElementById("btnGovCert").style.display="inline-block";
+ document.getElementById("govCertHint").style.display="block";
+ document.getElementById("certMsg").textContent="Certificado pronto em A4 paisagem, folha toda. Baixe o PDF e, se quiser assinatura eletrônica oficial, toque em Assinar pelo GOV.br.";
  certPrecarregarPdf();certCarregarRemoto();
  if(!manter)c.scrollIntoView({behavior:"smooth"});
 }
