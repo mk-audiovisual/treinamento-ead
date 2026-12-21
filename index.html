@@ -607,8 +607,14 @@ body.ead-admin .v24-selecao-bar{display:flex}
 .v24-selecao-bar button{border:0;border-radius:14px;padding:14px 18px;font-size:17px;font-weight:800;cursor:pointer;background:#15803d;color:#fff}
 .v24-selecao-bar button.sec{background:#475569}
 #v24ResumoSelecao{font-size:18px;font-weight:800;background:#dcfce7;color:#14532d;border-radius:14px;padding:14px;margin:12px 0}
+/* v25 — pessoas em massa + desativar/apagar */
+.v25-projetos{border:2px solid #15803d;border-radius:16px;padding:14px;margin:12px 0;background:#f0fdf4}
+.v25-projetos label{display:flex;gap:12px;align-items:center;font-size:18px;font-weight:700;padding:10px;border-radius:12px;cursor:pointer}
+.v25-projetos label.marcado{background:#dcfce7}
+.v25-projetos input{width:32px;height:32px;accent-color:#15803d;flex:0 0 auto}
+.v25-acoes-pessoa{display:flex;gap:6px;flex-wrap:wrap}
 </style>
-<header><h1>🎓 Treinamento EAD <span class="badge">v24</span></h1><p>Escolha o treinamento e siga os passos 1, 2 e 3.</p></header>
+<header><h1>🎓 Treinamento EAD <span class="badge">v25</span></h1><p>Escolha o treinamento e siga os passos 1, 2 e 3.</p></header>
 <div class="topbar">
 <span class="quem" id="quemLogado"></span>
 <nav class="abas">
@@ -626,7 +632,6 @@ body.ead-admin .v24-selecao-bar{display:flex}
 <main>
 
 <section class="card" id="v21Home"><h2>Meus treinamentos</h2>
-<div class="v24-selecao-bar" id="v24BarraSelecao"><strong>Selecionar vários treinamentos:</strong><button type="button" onclick="v24SelecionarTodos()">☑ Selecionar todos</button><button type="button" class="sec" onclick="v24LimparSelecao()">Limpar</button><span id="v24Contagem"></span></div>
 <div class="v21-cards" id="v21Cards"></div>
 <div class="v21-passos">
 <button class="v21-passo" onclick="v21Ir('video')">1 · Assistir ao vídeo</button>
@@ -668,14 +673,18 @@ body.ead-admin .v24-selecao-bar{display:flex}
 <button class="btn" onclick="abrirModeloCert()">🏆 Certificado deste curso</button>
 <button class="btn sec" id="btnProjAtivo" onclick="admProjetoAtivo()">Esconder / mostrar projeto</button>
 <p class="hint" id="projMsg"></p>
-<h3>👥 Participantes dos projetos selecionados</h3>
-<p class="hint">Marque <b>vários treinamentos</b> nos cartões acima, cole <b>um nome por linha</b>, defina a <b>senha padrão</b> e adicione uma vez só. As mesmas pessoas entram em todos os projetos selecionados e veem todos eles ao entrar.</p>
-<div id="v24ResumoSelecao">Projetos selecionados: carregando…</div>
-<label>Nomes dos participantes (um por linha)</label><textarea id="admNomes" rows="6" placeholder="Nome completo 1&#10;Nome completo 2" style="width:100%"></textarea>
+<h3>👥 Adicionar pessoas em massa</h3>
+<p class="hint">Cole <b>vários nomes de uma vez</b> (um por linha), defina a <b>senha padrão</b> — ou senha própria de cada um escrevendo <b>Nome;senha</b> na linha —, <b>escolha os projetos aqui mesmo</b> e adicione todos de uma vez. Cada pessoa verá só os vídeos e o quiz dos projetos escolhidos.</p>
+<div class="v25-projetos"><strong>Escolha os projetos destas pessoas:</strong>
+<div id="v25ProjetosMassa">Carregando projetos…</div>
+<button type="button" class="btn small ok" onclick="v24SelecionarTodos()">☑ Selecionar todos</button>
+<button type="button" class="btn small sec" onclick="v24LimparSelecao()">Limpar</button>
+<div id="v24ResumoSelecao">Projetos selecionados: carregando…</div></div>
+<label>Nomes dos participantes (um por linha)</label><textarea id="admNomes" rows="6" placeholder="Nome completo 1&#10;Nome completo 2;senha-da-pessoa" style="width:100%"></textarea>
 <div class="grid2"><div><label>Senha padrão dos participantes</label><input id="admSenhaPadrao" placeholder="Senha padrão definida pelo administrador"></div>
 <div><label>Função padrão (opcional)</label><input id="admFuncaoPadrao" placeholder="Ex.: Ajudante de saneamento"></div></div>
-<button class="btn ok" onclick="admAdicionarParticipantes()">➕ Adicionar participantes aos projetos selecionados</button>
-<button class="btn whats" onclick="enviarLinkProjeto()">🔗 Enviar links dos projetos selecionados (WhatsApp)</button>
+<button class="btn ok" onclick="admAdicionarParticipantes()">➕ Adicionar todos aos projetos escolhidos</button>
+<button class="btn whats" onclick="enviarLinkProjeto()">🔗 Enviar links e quiz dos projetos escolhidos (WhatsApp)</button>
 <button class="btn sec" onclick="copiarLinksSelecionados()">Copiar links dos projetos selecionados</button>
 <p class="hint" id="admPartMsg"></p>
 <h3>➕ Adicionar uma pessoa</h3>
@@ -734,6 +743,8 @@ body.ead-admin .v24-selecao-bar{display:flex}
 <p class="hint" id="qMsg"></p>
 <div id="admPerguntas"><p class="hint">Carregando perguntas…</p></div>
 <h3>👥 Pessoas cadastradas</h3>
+<p class="hint"><b>Desativar</b> bloqueia a entrada e guarda tudo (dá para reativar). <b>Apagar</b> exclui o login de quem já saiu — as notas ficam guardadas no histórico, com aviso antes. Os nomes ficam salvos: só saem apagando um por um ou todos de uma vez.</p>
+<button class="btn small danger" onclick="admApagarTodos()">🗑️ Apagar todos os logins (menos administradores)</button>
 <div id="admPessoas"><p class="hint">Carregando…</p></div>
 <h3>🏅 Notas de cada um</h3>
 <label>Buscar por nome ou login</label><input id="admBuscaNota" placeholder="Digite para filtrar" oninput="admRenderNotas()">
@@ -1699,9 +1710,10 @@ function admRenderPessoas(manterAviso){
  if(!pessoas.length){$("admPessoas").innerHTML=aviso+'<p class="hint">Nenhuma pessoa cadastrada ainda. Adicione acima: nome, login e senha de cada funcionário.</p>';return}
  var h=aviso+'<table class="notas"><tr><th>Nome</th><th>Login</th><th>Função</th><th>Acesso</th><th>Ações</th></tr>';
  pessoas.forEach(function(a){h+="<tr><td><b>"+esc(a.nome)+"</b>"+(a.empresa?"<br><span class='hint'>"+esc(a.empresa)+"</span>":"")+(a.projeto?"<br><span class='hint'>projeto: "+esc(a.projeto)+"</span>":"")+"</td><td>"+esc(a.login)+"</td><td>"+esc(a.funcao||"—")+"</td><td>"+(a.ativo===false?'<span class="pill no">desativado</span>':'<span class="pill ok">ativo</span>')+"</td>"+
-  '<td><button class="btn small sec" onclick="admNovaSenha(\''+esc(a.login)+'\')">Nova senha</button> '+
+  '<td><div class="v25-acoes-pessoa"><button class="btn small sec" onclick="admNovaSenha(\''+esc(a.login)+'\')">Nova senha</button>'+
   (a.ativo===false?'<button class="btn small ok" onclick="admAtivo(\''+esc(a.login)+'\',true)">Reativar</button>'
-                   :'<button class="btn small danger" onclick="admAtivo(\''+esc(a.login)+'\',false)">Desativar</button>')+"</td></tr>"});
+                   :'<button class="btn small danger" onclick="admAtivo(\''+esc(a.login)+'\',false)">Desativar</button>')+
+  '<button class="btn small danger" onclick="admApagarPessoa(\''+esc(a.login)+'\')">🗑️ Apagar</button></div></td></tr>'});
  $("admPessoas").innerHTML=h+"</table>"}
 window.admAdicionar=function(){
  var nome=$("admNome").value.trim(),login=$("admLogin").value.trim().toLowerCase(),senha=$("admSenha").value||($("admSenhaPadrao")?$("admSenhaPadrao").value:"");
@@ -1728,17 +1740,17 @@ function projetosSelecionadosAdmin(){
 function linkProjetoId(id){return baseLink()+"?modo=curso&projeto="+encodeURIComponent(id)}
 window.copiarLinksSelecionados=function(){
  var lista=projetosSelecionadosAdmin();
- if(!lista.length){alert("Marque pelo menos um treinamento nos cartões acima.");return}
- var txt=lista.map(function(p){return p.nome+"\n"+linkProjetoId(p.id)}).join("\n\n");
+ if(!lista.length){alert("Escolha pelo menos um projeto na seção Adicionar pessoas em massa.");return}
+ var txt=lista.map(function(p){return p.nome+"\nVídeos: "+linkProjetoId(p.id)+"\nQuiz/avaliação: "+baseLink()+"?modo=avaliacao&projeto="+encodeURIComponent(p.id)}).join("\n\n");
  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){alert("Links copiados:\n\n"+txt)},function(){prompt("Copie os links:",txt)})}
  else prompt("Copie os links:",txt)};
 window.enviarLinkProjeto=function(){
  var lista=projetosSelecionadosAdmin();
- if(!lista.length){alert("Marque pelo menos um treinamento nos cartões acima.");return}
+ if(!lista.length){alert("Escolha pelo menos um projeto na seção Adicionar pessoas em massa.");return}
  var url=linkProjetoId(lista[0].id);
  var txt=lista.length===1
-  ?"Olá! Você foi incluído(a) no treinamento "+lista[0].nome+". Acesse pelo link, entre com seu login e a senha padrão informada pelo administrador e faça o curso: "+url
-  :"Olá! Você foi incluído(a) nestes treinamentos. Entre com seu login e a senha padrão informada pelo administrador. Ao entrar, você verá todos os treinamentos liberados:\n\n"+lista.map(function(p,i){return (i+1)+". "+p.nome+"\n"+linkProjetoId(p.id)}).join("\n\n");
+  ?"Olá! Você foi incluído(a) no treinamento "+lista[0].nome+". Entre com seu login e a senha informada pelo administrador. Vídeos: "+url+"\nQuiz/avaliação: "+baseLink()+"?modo=avaliacao&projeto="+encodeURIComponent(lista[0].id)
+  :"Olá! Você foi incluído(a) nestes treinamentos. Entre com seu login e a senha informada pelo administrador. Ao entrar, você verá só os treinamentos liberados:\n\n"+lista.map(function(p,i){return (i+1)+". "+p.nome+"\nVídeos: "+linkProjetoId(p.id)+"\nQuiz/avaliação: "+baseLink()+"?modo=avaliacao&projeto="+encodeURIComponent(p.id)}).join("\n\n");
  if(navigator.share){navigator.share({title:"Treinamentos",text:txt,url:url}).catch(function(){})}
  else window.open("https://wa.me/?text="+encodeURIComponent(txt),"_blank")};
 function vincularParticipante(login,projetoId){
@@ -1754,30 +1766,32 @@ function salvarProjetosFallback(login,projetosIds){
   body:JSON.stringify({projeto:(projetosIds||[]).join(",")})})
  .then(function(r){return r.ok}).catch(function(){return false})}
 window.admAdicionarParticipantes=function(){
- var nomes=($("admNomes").value||"").split(/\n+/).map(function(x){return x.trim()}).filter(Boolean);
+ var linhas=($("admNomes").value||"").split(/\n+/).map(function(x){return x.trim()}).filter(Boolean);
+ var nomes=linhas.map(function(l){var p=l.split(";");return{nome:(p[0]||"").trim(),senha:(p.slice(1).join(";")||"").trim()}}).filter(function(x){return x.nome});
  var senha=$("admSenhaPadrao").value;
  if(!nomes.length){$("admPartMsg").textContent="Cole pelo menos um nome, um por linha.";return}
- if(!senha){$("admPartMsg").textContent="Defina a senha padrão dos participantes.";return}
+ if(!senha&&nomes.some(function(x){return !x.senha})){$("admPartMsg").textContent="Defina a senha padrão ou escreva Nome;senha em cada linha.";return}
  var projetosSel=projetosSelecionadosAdmin(),projetosIds=projetosSel.map(function(p){return p.id});
- if(!projetosSel.length){$("admPartMsg").textContent="Marque pelo menos um treinamento nos cartões acima.";return}
+ if(!projetosSel.length){$("admPartMsg").textContent="Escolha pelo menos um projeto aqui na seção de pessoas.";return}
  $("admPartMsg").textContent="Adicionando participantes a "+projetosSel.length+" projeto(s) selecionado(s)…";
  var feitos=[],jaEstavam=[],falhas=[],semJoin=false;
  function proximo(i){
   if(i>=nomes.length){
    $("admPartMsg").innerHTML="✅ Participantes incluídos em <b>"+projetosSel.length+" projeto(s)</b>: "+projetosSel.map(function(p){return esc(p.nome)}).join(" · ")+"<br><b>"+feitos.length+"</b> pessoa(s)"+(jaEstavam.length?" · já cadastrados incluídos: "+jaEstavam.join(", "):"")+(falhas.length?" · falhas: "+falhas.join(", "):"")+(semJoin?"<br>⚠️ Tabela de vínculo ainda não existe; a lista de projetos ficou salva no cadastro principal e o participante verá todos ao entrar. Rode o schema-ead-v20.sql 1 vez no Supabase quando puder.":"")+"<br>Logins: "+feitos.join(", ")+"<br>Agora envie os links dos projetos selecionados.";
    admCarregarPessoas();return}
-  var nome=nomes[i];
+  var nome=nomes[i].nome,senhaPessoa=nomes[i].senha||senha;
   var existente=null;pessoas.forEach(function(a){if(a.nome.trim().toLowerCase()===nome.toLowerCase())existente=a});
   if(existente){
     var antigos=existente.projeto?String(existente.projeto).split(",").map(function(x){return x.trim()}).filter(Boolean):[];
     var todos=antigos.slice();projetosIds.forEach(function(id){if(todos.indexOf(id)<0)todos.push(id)});
     existente.projeto=todos.join(",");
-    Promise.all([vincularParticipanteVarios(existente.login,projetosIds),salvarProjetosFallback(existente.login,todos)])
+    var trocaSenha=nomes[i].senha?sha(existente.login+"|"+nomes[i].senha).then(function(hash){return fetch(SB+"/rest/v1/ead_alunos?login=eq."+encodeURIComponent(existente.login),{method:"PATCH",headers:hdrs({Prefer:"return=minimal"}),body:JSON.stringify({senha_hash:hash,ativo:true})}).then(function(r){return r.ok})}).catch(function(){return false}):Promise.resolve(true);
+    Promise.all([vincularParticipanteVarios(existente.login,projetosIds),salvarProjetosFallback(existente.login,todos),trocaSenha])
      .then(function(res){if(!res[0])semJoin=true;jaEstavam.push(nome+" ("+existente.login+")");feitos.push(existente.login);proximo(i+1)});return}
   var baseLogin=slug(nome).split("-").filter(Boolean).slice(0,2).join(".")||slug(nome);
   var login=baseLogin,n=2;
   while(pessoas.some(function(a){return a.login===login})){login=baseLogin+n;n++}
-  sha(login+"|"+senha).then(function(hash){
+  sha(login+"|"+senhaPessoa).then(function(hash){
    var rec={login:login,nome:nome,funcao:($("admFuncaoPadrao").value||$("admFuncao").value||"").trim(),empresa:$("admEmpresa").value.trim(),senha_hash:hash,ativo:true,projeto:projetosIds.join(",")};
    function salvar(r2){return fetch(SB+"/rest/v1/ead_alunos",{method:"POST",headers:hdrs({Prefer:"return=minimal"}),body:JSON.stringify(r2)})}
    return salvar(rec).then(function(r){if(r.ok)return rec;
@@ -1836,6 +1850,45 @@ window.admAtivo=function(login,ativo){
  .then(function(r){if(!r.ok)throw new Error("http");
   pessoas.forEach(function(a){if(a.login===login)a.ativo=ativo});lsSet("ead-alunos-cache",pessoas);admRenderPessoas()})
  .catch(function(){alert("Não consegui alterar no servidor. Confira a internet.")})};
+window.admApagarPessoa=function(login){
+ var pessoa=null;pessoas.forEach(function(a){if(a.login===login)pessoa=a});
+ if(!pessoa)return;
+ if(ehFuncaoAdmin(pessoa)){alert("Este login é de administrador e não pode ser apagado aqui. Desative outro login ou peça a troca da função antes.");return}
+ if(window.__eadAluno&&window.__eadAluno.login===login){alert("Você não pode apagar o seu próprio login.");return}
+ fetch(SB+"/rest/v1/ead_resultados?login=eq."+encodeURIComponent(login)+"&select=login",{headers:hdrs()})
+ .then(function(r){return r.ok?r.json():[]}).catch(function(){return[]})
+ .then(function(notas){
+  var qtd=(notas||[]).length;
+  var aviso="Apagar o login de "+pessoa.nome+" ("+login+")?\n\nEle(a) não conseguirá mais entrar. "+
+   (qtd?("Há "+qtd+" nota(s) dele(a): as notas CONTINUAM guardadas no histórico, só o login e os vínculos com projetos são apagados.")
+       :"Não há notas registradas dele(a).")+
+   "\n\nSe a pessoa ainda pode voltar, use Desativar em vez de Apagar.";
+  if(!confirm(aviso))return;
+  if(!confirm("Confirma apagar "+pessoa.nome+" de vez?"))return;
+  return fetch(SB+"/rest/v1/ead_projeto_alunos?login=eq."+encodeURIComponent(login),{method:"DELETE",headers:hdrs({Prefer:"return=minimal"})})
+   .catch(function(){return null})
+   .then(function(){return fetch(SB+"/rest/v1/ead_alunos?login=eq."+encodeURIComponent(login),{method:"DELETE",headers:hdrs({Prefer:"return=minimal"})})})
+   .then(function(r){if(!r||!r.ok)throw new Error("http");
+    pessoas=pessoas.filter(function(a){return a.login!==login});
+    lsSet("ead-alunos-cache",pessoas);admRenderPessoas();admCarregarNotas();
+    alert("Login de "+pessoa.nome+" apagado. As notas continuam no histórico.")})})
+ .catch(function(){alert("Não consegui apagar no servidor. Confira a internet e tente de novo.")})};
+window.admApagarTodos=function(){
+ var alvos=pessoas.filter(function(a){return !ehFuncaoAdmin(a)&&!(window.__eadAluno&&window.__eadAluno.login===a.login)});
+ if(!alvos.length){alert("Não há logins comuns para apagar.");return}
+ if(!confirm("Apagar TODOS os "+alvos.length+" logins comuns de uma vez?\n\nAdministradores ficam. As notas continuam guardadas no histórico. Quem for apagado não entra mais."))return;
+ var dig=prompt("Para confirmar, digite APAGAR:");
+ if(dig!=="APAGAR"){alert("Cancelado. Nada foi apagado.");return}
+ var feitos=0,falhas=[];
+ function proximo(i){
+  if(i>=alvos.length){lsSet("ead-alunos-cache",pessoas);admRenderPessoas();admCarregarNotas();
+   alert("Apagados: "+feitos+" login(s)."+(falhas.length?" Falharam: "+falhas.join(", "):"")+" As notas continuam no histórico.");return}
+  var login=alvos[i].login;
+  fetch(SB+"/rest/v1/ead_projeto_alunos?login=eq."+encodeURIComponent(login),{method:"DELETE",headers:hdrs({Prefer:"return=minimal"})}).catch(function(){return null})
+  .then(function(){return fetch(SB+"/rest/v1/ead_alunos?login=eq."+encodeURIComponent(login),{method:"DELETE",headers:hdrs({Prefer:"return=minimal"})})})
+  .then(function(r){if(r&&r.ok){feitos++;pessoas=pessoas.filter(function(a){return a.login!==login})}else falhas.push(login);proximo(i+1)})
+  .catch(function(){falhas.push(login);proximo(i+1)})}
+ proximo(0)};
 window.admNovaSenha=function(login){
  var nova=prompt("Nova senha para "+login+":");if(!nova)return;
  sha(login+"|"+nova).then(function(hash){
@@ -2404,7 +2457,13 @@ function v24AtualizarResumo(){
  var cont=document.getElementById('v24Contagem');
  if(cont)cont.textContent=sel.length+' selecionado(s)';
  var resumo=document.getElementById('v24ResumoSelecao');
- if(resumo)resumo.textContent='Projetos selecionados ('+sel.length+'): '+(sel.length?sel.map(function(p){return p.nome}).join(' · '):'nenhum — marque nos cartões acima');}
+ if(resumo)resumo.textContent='Projetos selecionados ('+sel.length+'): '+(sel.length?sel.map(function(p){return p.nome}).join(' · '):'nenhum — escolha os projetos aqui');
+ var caixa=document.getElementById('v25ProjetosMassa');
+ if(caixa){var idsSel=sel.map(function(p){return p.id});
+  var html=v24Opcoes().map(function(p){var marcado=idsSel.indexOf(p.id)>=0;
+   return '<label class="'+(marcado?'marcado':'')+'"><input type="checkbox" data-v25-projeto="'+p.id.replace(/"/g,'&quot;')+'" '+(marcado?'checked':'')
+    +' onchange="v24AlternarSelecao(this.getAttribute(\'data-v25-projeto\'),this.checked)"> '+p.nome.replace(/</g,'&lt;')+'</label>'}).join('');
+  if(caixa.innerHTML!==html)caixa.innerHTML=html;}}
 window.v24AlternarSelecao=function(id,marcado){
  var ids=v24LerSelecao()||[v24AtualId()];
  if(marcado&&ids.indexOf(id)<0)ids.push(id);
@@ -2421,11 +2480,8 @@ function v21Cards(){
   var ehAtual=p.id===atualId,sel=selecionados.indexOf(p.id)>=0;
   var nome=p.nome.replace(/</g,'&lt;'),idAttr=p.id.replace(/"/g,'&quot;'),idJs=p.id.replace(/'/g,"\\'");
   if(admin){
-   return '<div class="v21-card v24-card'+(ehAtual?' atual':'')+(sel?' selecionado':'')+'">'
-    +'<button type="button" style="all:unset;display:block;width:100%;cursor:pointer;font:inherit;line-height:inherit" onclick="v21Abrir(\''+idJs+'\')">'+nome
-    +'<small>'+(ehAtual?'Aberto agora — siga os passos 1, 2 e 3':'Toque no nome para abrir')+'</small></button>'
-    +'<label class="v24-check"><input type="checkbox" data-v24-projeto="'+idAttr+'" '+(sel?'checked':'')
-    +' onchange="v24AlternarSelecao(this.getAttribute(\'data-v24-projeto\'),this.checked)"> Selecionar este treinamento</label></div>';
+   return '<button class="v21-card'+(ehAtual?' atual':'')+'" onclick="v21Abrir(\''+idJs+'\')">'+nome
+    +'<small>'+(ehAtual?'Aberto agora — siga os passos 1, 2 e 3':'Toque para abrir')+'</small></button>';
   }
   return '<button class="v21-card'+(ehAtual?' atual':'')+'" onclick="v21Abrir(\''+idJs+'\')">'+nome
    +'<small>'+(ehAtual?'Aberto agora — siga os passos 1, 2 e 3':'Liberado para você — toque para abrir')+'</small></button>';
