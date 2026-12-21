@@ -663,7 +663,7 @@ body.ead-admin .v24-selecao-bar{display:flex}
 .v27-tempo-escolha input[type=radio]{width:30px;height:30px;accent-color:#b45309;flex:0 0 auto}
 .v27-tempo-escolha input[type=number]{width:110px;font-size:20px;padding:10px}
 </style>
-<header><h1>🎓 Treinamento EAD <span class="badge">v30</span></h1><p>Escolha o treinamento e siga os passos 1, 2 e 3.</p></header>
+<header><h1>🎓 Treinamento EAD <span class="badge">v31</span></h1><p>Escolha o treinamento e siga os passos 1, 2 e 3.</p></header>
 <div class="topbar">
 <span class="quem" id="quemLogado"></span>
 <nav class="abas">
@@ -2537,11 +2537,11 @@ function aplicarProjeto(){
  var permitidos=(window.__eadAluno&&window.__eadAluno.projetos&&window.__eadAluno.projetos.length)?window.__eadAluno.projetos:null;
  document.body.classList.toggle("aluno-multi",!!(permitidos&&permitidos.length>1&&!document.body.classList.contains("ead-admin")));
  var opcoes=projetos.filter(function(x){return (x.ativo!==false||x.id===PROJ)&&(!permitidos||permitidos.indexOf(x.id)>=0||document.body.classList.contains("ead-admin"))});
- /* v22 — lista limpa de cartões: só treinamentos oficiais/fixos e projetos
-    reais nomeados. Projeto genérico (ex.: "Mk") e duplicado equivalente
-    (ex.: "Treinamento para resgate na vala" = "Resgate na vala") saem da
-    lista do aluno, SEM apagar nada do banco. O seletor do administrador
-    (Configurações) continua mostrando todos para gerenciar. */
+ /* v22/v31 — lista limpa de cartões e do seletor do administrador
+    ("Projeto que estou gerenciando"): só treinamentos oficiais/fixos e
+    projetos reais nomeados. Projeto genérico (ex.: "Mk") e duplicado
+    equivalente (ex.: "Treinamento para resgate na vala" = "Resgate na
+    vala") saem das listas, SEM apagar nada do banco nem cadastros. */
  function normNome(t){return String(t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim()}
  function chaveEquivalente(x){
   var n=normNome(x.nome);
@@ -2571,9 +2571,13 @@ function aplicarProjeto(){
   if(chavesVistas[chave])return;
   idsVistos[x.id]=true;chavesVistas[chave]=true;limpos.push(x)});
  var htmlLimpo=limpos.map(function(x){return '<option value="'+esc(x.id)+'"'+(x.id===PROJ?" selected":"")+">"+esc(x.nome)+"</option>"}).join("");
- var html=opcoes.map(function(x){return '<option value="'+esc(x.id)+'"'+(x.id===PROJ?" selected":"")+">"+esc(x.nome)+(x.ativo===false?" (escondido)":"")+"</option>"}).join("");
+ /* v31: seletor do admin usa a MESMA lista limpa dos cartões (sem "Mk"
+    genérico, um só "Resgate na vala"). Se o projeto aberto for um oculto,
+    mostra "Selecione o projeto" em vez de fingir outro selecionado. */
+ var htmlAdm=limpos.map(function(x){return '<option value="'+esc(x.id)+'"'+(x.id===PROJ?" selected":"")+">"+esc(x.nome)+(x.ativo===false?" (escondido)":"")+"</option>"}).join("");
+ if(!limpos.some(function(x){return x.id===PROJ}))htmlAdm='<option value="" selected disabled>Selecione o projeto</option>'+htmlAdm;
  $("projetoSel").innerHTML=htmlLimpo;
- $("admProjetoSel").innerHTML=html;
+ $("admProjetoSel").innerHTML=htmlAdm;
  $("projetoMsg").textContent=ehLibero?"Projeto com as Aulas 1, 2 e 3 e a avaliação de 20 perguntas do Líbero."
   :(PROJ==="resgate-na-vala"?"Treinamento de resgate na vala com avaliação própria de 10 perguntas."
   :(PROJ==="checklist-obrasoft"?"Treinamento do checklist no Obrasoft com avaliação própria de 10 perguntas."
