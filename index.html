@@ -615,7 +615,8 @@ body.modo-datashow .topbar{display:none}
 </style>
 
 <style id="v21-simples">
-.abas{display:none!important}.topbar .btn.whats,.topbar .btn[onclick*="irDatashow"]{display:none!important}
+.abas{display:none!important}.topbar .btn.whats{display:none!important}
+#dsPosicao{font-size:20px;font-weight:800;margin:10px 0}#dsLista{display:grid;gap:8px;margin:12px 0}.ds-item{text-align:left;border:2px solid var(--gold);background:var(--surface);color:var(--text);border-radius:14px;padding:14px;font-size:18px;font-weight:700;cursor:pointer}.ds-item.atual{background:#15803d;color:#fff;border-color:#15803d}
 #secProjetos{display:none!important}.hint{font-size:15px}
 #v21Home h2{font-size:26px;margin:4px 0 12px}
 .v21-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
@@ -663,7 +664,7 @@ body.ead-admin .v24-selecao-bar{display:flex}
 .v27-tempo-escolha input[type=radio]{width:30px;height:30px;accent-color:#b45309;flex:0 0 auto}
 .v27-tempo-escolha input[type=number]{width:110px;font-size:20px;padding:10px}
 </style>
-<header><h1>🎓 Treinamento EAD <span class="badge">v33</span></h1><p>Escolha o treinamento e siga os passos 1, 2 e 3.</p></header>
+<header><h1>🎓 Treinamento EAD <span class="badge">v34</span></h1><p>Escolha o treinamento e siga os passos 1, 2 e 3.</p></header>
 <div class="topbar">
 <span class="quem" id="quemLogado"></span>
 <nav class="abas">
@@ -673,7 +674,7 @@ body.ead-admin .v24-selecao-bar{display:flex}
 <button class="aba so-admin" data-aba="modelo" onclick="abrirModeloCert()">🏆 Certificado do curso</button>
 <button class="aba so-admin" data-aba="config" onclick="abrirConfig()">⚙️ Configuração</button>
 </nav>
-<button class="btn small sec so-admin" onclick="irDatashow()">📽️ Datashow</button>
+<button class="btn small sec so-admin" onclick="irDatashow()">📽️ Apresentação</button>
 <button class="btn small whats so-admin" onclick="enviarLinkTeste()">🔗 Link da avaliação</button>
 <button class="btn small danger" onclick="sairSistema()">🚪 Sair</button>
 <button class="btn small sec" type="button" id="mkTutorialBtn" aria-haspopup="dialog" title="Tutorial em vídeo">▶ Aprenda comigo</button>
@@ -692,21 +693,22 @@ body.ead-admin .v24-selecao-bar{display:flex}
 <div class="v21-admin-grid">
 <button onclick="v21AdminIr('admNomes')">👥 Adicionar pessoas</button>
 <button onclick="enviarLinkProjeto()">🔗 Enviar link</button>
+<button onclick="irDatashow()">📽️ Apresentação — vídeos em sequência</button>
 <button onclick="v21AdminIr('vidTitulo')">🎬 Adicionar vídeo</button>
 <button onclick="v21AdminIr('anxTitulo')">📎 Adicionar PDF</button>
 <button onclick="v21AdminIr('admNotas')">🏅 Ver notas</button>
 <button onclick="abrirConfig()">⚙️ Configurações</button>
 </div></section>
 <section class="card" id="secDatashow"><h2 id="dsTitulo">📽️ Apresentação — Líbero de Segurança</h2>
-<video id="dsVideo" controls preload="metadata" src="https://pxgseazqbdsiqinrosio.supabase.co/storage/v1/object/public/ead-videos/libero-seguranca/aula1-libero.mp4?v=33"></video>
-<p>
+<p id="dsPosicao">Vídeos em sequência: do primeiro ao último.</p><video playsinline id="dsVideo" controls preload="metadata" src="https://pxgseazqbdsiqinrosio.supabase.co/storage/v1/object/public/ead-videos/libero-seguranca/aula1-libero.mp4?v=34"></video>
+<p><button class="btn ok" style="font-size:20px;padding:16px 22px" onclick="dsComecar()">▶️ Começar do primeiro vídeo</button> <button class="btn sec" onclick="dsAnterior()">⏮️ Anterior</button> <button class="btn sec" onclick="dsProximo()">⏭️ Próximo</button></p><div id="dsLista"></div><p>
 <button class="btn" onclick="dsAula(1)">▶️ Aula 1 — Treinamento do Líbero</button>
 <button class="btn" onclick="dsAula(2)">▶️ Aula 2 — Checklist no Obrasoft</button>
 <button class="btn" onclick="dsAula(3)">▶️ Aula 3 — Resgate na vala</button>
 <button class="btn" id="dsBtnNR" onclick="dsAula(1)" style="display:none">▶️ Vídeo do treinamento</button><span id="dsExtras"></span>
 <button class="btn ok" onclick="dsTelaCheia()">⛶ Tela cheia (Datashow)</button>
 <a class="btn sec" href="?modo=curso">Sair do modo Datashow</a></p>
-<p class="hint">Espelhe este aparelho no Datashow/TV ou abra este link direto no computador ligado ao projetor. Ao terminar uma aula, a próxima entra sozinha (incluindo os vídeos adicionados pelo administrador, que ficam guardados no servidor). No fim da apresentação, envie o link da avaliação para cada funcionário fazer no próprio celular.</p></section>
+<p class="hint">Espelhe este aparelho no Datashow/TV ou abra este link direto no computador ligado ao projetor. Toque em <b>Começar do primeiro vídeo</b>: os vídeos tocam <b>em sequência, do primeiro ao último</b>, um entrando sozinho ao terminar o anterior (incluindo os vídeos adicionados pelo administrador). Se um vídeo falhar, o sistema tenta de novo e, se não abrir, pula para o próximo sem travar a apresentação. No fim da apresentação, envie o link da avaliação para cada funcionário fazer no próprio celular.</p></section>
 
 <section class="card" id="adminPanel"><h2>⚙️ Configuração — administrador / técnico de segurança</h2>
 <p class="hint">Aqui o administrador cadastra as pessoas que vão fazer a avaliação (cada uma com seu <b>login e senha</b>), envia o link da avaliação e acompanha a <b>nota de cada um</b>.</p>
@@ -758,7 +760,8 @@ body.ead-admin .v24-selecao-bar{display:flex}
 <p class="hint"><b>Link do curso</b> (assistir às aulas em qualquer aparelho) e <b>link do Datashow</b> (apresentação em tela cheia):</p>
 <div class="linkbox" id="linkCursoBox"></div>
 <button class="btn sec" onclick="copiarLink('curso')">Copiar link do curso</button>
-<button class="btn sec" onclick="copiarLink('datashow')">Copiar link do Datashow</button>
+<button class="btn ok" onclick="irDatashow()">📽️ Abrir apresentação (vídeos em sequência)</button>
+<button class="btn sec" onclick="copiarLink('datashow')">Copiar link da apresentação</button>
 <h3>🎬 Vídeos do curso (guardados no servidor)</h3>
 <p class="hint">O administrador pode adicionar mais vídeos quando quiser. O arquivo sobe para o <b>servidor (Supabase)</b> e o vídeo passa a reproduzir aqui no sistema — no celular, em qualquer aparelho e no Datashow — sem precisar publicar de novo.</p>
 <div class="grid2">
@@ -836,19 +839,19 @@ body.ead-admin .v24-selecao-bar{display:flex}
 <div class="bar"><i id="prog"></i></div><p class="hint" id="progTxt"></p></section>
 
 <section class="card so-curso" id="secAula1"><h2>▶️ Aula 1 — Treinamento do Líbero de Segurança (13min46s)</h2>
-<video id="v1" controls preload="metadata" src="https://pxgseazqbdsiqinrosio.supabase.co/storage/v1/object/public/ead-videos/libero-seguranca/aula1-libero.mp4?v=33"></video>
+<video playsinline id="v1" controls preload="metadata" src="https://pxgseazqbdsiqinrosio.supabase.co/storage/v1/object/public/ead-videos/libero-seguranca/aula1-libero.mp4?v=34"></video>
 <button class="btn ok" onclick="marcar('aula1')">✅ Marcar aula 1 como assistida</button></section>
 
 <section class="card so-curso" id="secAula2"><h2>▶️ Aula 2 — Como preencher o checklist no Obrasoft (5min04s)</h2>
-<video id="v2" controls preload="metadata" src="https://pxgseazqbdsiqinrosio.supabase.co/storage/v1/object/public/ead-videos/checklist-obrasoft/aula2-checklist.mp4?v=33"></video>
+<video playsinline id="v2" controls preload="metadata" src="https://pxgseazqbdsiqinrosio.supabase.co/storage/v1/object/public/ead-videos/checklist-obrasoft/aula2-checklist.mp4?v=34"></video>
 <button class="btn ok" onclick="marcar('aula2')">✅ Marcar aula 2 como assistida</button></section>
 
 <section class="card so-curso" id="secAula3"><h2>▶️ Aula 3 — Resgate na vala (4min22s)</h2>
-<video id="v3" controls preload="metadata" src="https://pxgseazqbdsiqinrosio.supabase.co/storage/v1/object/public/ead-videos/resgate-na-vala/aula3-resgate-vala.mp4?v=33"></video>
+<video playsinline id="v3" controls preload="metadata" src="https://pxgseazqbdsiqinrosio.supabase.co/storage/v1/object/public/ead-videos/resgate-na-vala/aula3-resgate-vala.mp4?v=34"></video>
 <button class="btn ok" onclick="marcar('aula3')">✅ Marcar aula 3 como assistida</button></section>
 
 <section class="card so-curso" id="secAulaNR" style="display:none"><h2 id="aulaNRTitulo">▶️ Vídeo do treinamento</h2>
-<video id="vNR" controls preload="metadata"></video>
+<video playsinline id="vNR" controls preload="metadata"></video>
 <button class="btn ok" onclick="marcar('aulaNR')">✅ Marcar como assistida</button>
 <p class="hint">A avaliação deste vídeo está logo abaixo. O PDF/anexo fica abaixo da avaliação.</p></section>
 <div id="aulasExtras"></div>
@@ -990,7 +993,7 @@ var PERGUNTAS_CHECKLIST=[
 ["Sem içamento no dia, na PT de içamento marca-se:",["Atende sem foto","Não se Aplica e comenta N/A","Deixa em branco","Atende com foto antiga"],1,"Havendo içamento: Atende com as fotos da PT."],
 ["Havendo rede de gás na identificação de interferências:",["Ignorar","Anexar o chamado da concessionária (obrigatório) e foto das demarcações","Só comentar","Marcar Não se Aplica"],1,"Com gás, o chamado da concessionária é obrigatório."],
 ["Para finalizar o checklist, o correto é:",["Só salvar","Assinar com o dedo, digitar nome completo, salvar, Salvar novamente e Sincronizar Agora","Enviar sem assinar","Fechar sem sincronizar"],1,"Depois, solicitar aprovação com número da frente, nome do Líbero e ID da frente."]];
-var PROJETOS_NR={"nrs-saneamento-fundamentos": {"nome": "NRs Saneamento 1 — Fundamentos, NR-01, NR-06, NR-18 e escavações", "descricao": "Objetivos, riscos comuns, gerenciamento de riscos, EPI, segurança na construção e cuidados em escavações e valas (slides 1 a 7). Avaliação própria de 10 perguntas logo abaixo do vídeo e PDF abaixo da avaliação.", "video": "https://pxgseazqbdsiqinrosio.supabase.co/storage/v1/object/public/ead-videos/nrs-saneamento/nrs-saneamento-fundamentos.mp4?v=33"}, "nrs-saneamento-maquinas-eletricidade": {"nome": "NRs Saneamento 2 — NR-12, NR-10, soldagem e eletrofusão", "descricao": "Máquinas e equipamentos, segurança em eletricidade, soldagem e eletrofusão (slides 8 a 10). Avaliação própria de 10 perguntas logo abaixo do vídeo e PDF abaixo da avaliação.", "video": "https://pxgseazqbdsiqinrosio.supabase.co/storage/v1/object/public/ead-videos/nrs-saneamento/nrs-saneamento-maquinas-eletricidade.mp4?v=33"}, "nrs-saneamento-confinado-altura": {"nome": "NRs Saneamento 3 — NR-33 e NR-35", "descricao": "Espaços confinados e trabalho em altura (slides 11 e 12). Avaliação própria de 10 perguntas logo abaixo do vídeo e PDF abaixo da avaliação.", "video": "https://pxgseazqbdsiqinrosio.supabase.co/storage/v1/object/public/ead-videos/nrs-saneamento/nrs-saneamento-confinado-altura.mp4?v=33"}, "nrs-saneamento-higiene-via-clima": {"nome": "NRs Saneamento 4 — Higiene, via pública, parada e responsabilidades", "descricao": "Higiene ocupacional com esgoto e produtos químicos, via pública e clima, quando parar, responsabilidades e verificação de aprendizagem (slides 13 a 18). Avaliação própria de 10 perguntas logo abaixo do vídeo e PDF abaixo da avaliação.", "video": "https://pxgseazqbdsiqinrosio.supabase.co/storage/v1/object/public/ead-videos/nrs-saneamento/nrs-saneamento-higiene-via-clima.mp4?v=33"}};
+var PROJETOS_NR={"nrs-saneamento-fundamentos": {"nome": "NRs Saneamento 1 — Fundamentos, NR-01, NR-06, NR-18 e escavações", "descricao": "Objetivos, riscos comuns, gerenciamento de riscos, EPI, segurança na construção e cuidados em escavações e valas (slides 1 a 7). Avaliação própria de 10 perguntas logo abaixo do vídeo e PDF abaixo da avaliação.", "video": "https://pxgseazqbdsiqinrosio.supabase.co/storage/v1/object/public/ead-videos/nrs-saneamento/nrs-saneamento-fundamentos.mp4?v=34"}, "nrs-saneamento-maquinas-eletricidade": {"nome": "NRs Saneamento 2 — NR-12, NR-10, soldagem e eletrofusão", "descricao": "Máquinas e equipamentos, segurança em eletricidade, soldagem e eletrofusão (slides 8 a 10). Avaliação própria de 10 perguntas logo abaixo do vídeo e PDF abaixo da avaliação.", "video": "https://pxgseazqbdsiqinrosio.supabase.co/storage/v1/object/public/ead-videos/nrs-saneamento/nrs-saneamento-maquinas-eletricidade.mp4?v=34"}, "nrs-saneamento-confinado-altura": {"nome": "NRs Saneamento 3 — NR-33 e NR-35", "descricao": "Espaços confinados e trabalho em altura (slides 11 e 12). Avaliação própria de 10 perguntas logo abaixo do vídeo e PDF abaixo da avaliação.", "video": "https://pxgseazqbdsiqinrosio.supabase.co/storage/v1/object/public/ead-videos/nrs-saneamento/nrs-saneamento-confinado-altura.mp4?v=34"}, "nrs-saneamento-higiene-via-clima": {"nome": "NRs Saneamento 4 — Higiene, via pública, parada e responsabilidades", "descricao": "Higiene ocupacional com esgoto e produtos químicos, via pública e clima, quando parar, responsabilidades e verificação de aprendizagem (slides 13 a 18). Avaliação própria de 10 perguntas logo abaixo do vídeo e PDF abaixo da avaliação.", "video": "https://pxgseazqbdsiqinrosio.supabase.co/storage/v1/object/public/ead-videos/nrs-saneamento/nrs-saneamento-higiene-via-clima.mp4?v=34"}};
 var PERGUNTAS_NR={"nrs-saneamento-confinado-altura": [["Todo poço de visita é automaticamente espaço confinado?", ["Sim, sempre", "Não; é preciso avaliar os critérios da NR-33", "Só à noite", "Só se tiver água"], 1, "Avaliar os critérios da NR-33."], ["Caracterizado espaço confinado, a entrada depende de:", ["Vontade da equipe", "Avaliação, cadastro, PET e medidas previstas", "Somente capacete", "Apenas uma escada"], 1, "Entrada condicionada a avaliação, cadastro, PET e medidas."], ["Quais funções devem ser definidas na NR-33?", ["Supervisor de entrada, vigia e trabalhador autorizado", "Somente vigia", "Somente encarregado", "Nenhuma"], 0, "As três funções constam no slide."], ["A atmosfera do espaço confinado deve ter:", ["Avaliação e monitoramento conforme procedimento", "Apenas teste pelo cheiro", "Nenhuma verificação", "Ventilação com oxigênio puro"], 0, "Avaliação e monitoramento atmosférico conforme procedimento."], ["Antes da entrada em espaço confinado, manter:", ["Comunicação, meios de resgate e equipe preparada", "Somente uma corda comum", "A área aberta ao público", "Nenhum vigia"], 0, "Comunicação, resgate e equipe preparada antes da entrada."], ["Entrar para resgatar alguém sem procedimento, equipe e proteção é:", ["Permitido se for rápido", "Proibido", "Obrigatório", "Permitido sem vigia"], 1, "É proibido entrar para resgatar sem procedimento, equipe e proteção adequados."], ["A NR-35 se aplica ao trabalho:", ["Em qualquer altura sem risco", "Acima de 2 m do nível inferior quando houver risco de queda", "Somente em telhado", "Abaixo do solo"], 1, "Critério apresentado: acima de 2 m com risco de queda."], ["No trabalho em altura, priorizar:", ["Improviso", "Proteção coletiva e prevenção de quedas", "Trabalhar sem ancoragem", "Pressa"], 1, "Planejar e priorizar proteção coletiva e prevenção."], ["Antes de usar sistema de proteção em altura, inspecionar:", ["Sistema, ancoragens, cinturão e conectores", "Somente as botas", "Nada", "Apenas o capacete"], 0, "Inspeção completa antes do uso."], ["Em condição climática que comprometa a segurança em altura:", ["Continuar normalmente", "Não trabalhar", "Retirar o cinturão", "Trabalhar sozinho"], 1, "Não trabalhar nessa condição e prever emergência/resgate."]], "nrs-saneamento-fundamentos": [["Qual é um objetivo do treinamento de NRs em obras de saneamento?", ["Acelerar a obra sem parar", "Reconhecer riscos e saber quando parar e comunicar à liderança", "Substituir a APR", "Eliminar o uso de EPI"], 1, "O material orienta reconhecer riscos, EPIs, sinalização, parada e APR/PGR/PT."], ["Qual risco está ligado a escavações e valas?", ["Soterramento, queda e instabilidade do solo", "Somente ruído", "Somente insolação", "Nenhum risco"], 0, "Escavações envolvem soterramento, queda, solo instável e interferências enterradas."], ["Segundo a NR-01 apresentada, o PGR deve:", ["Ser apenas arquivado", "Identificar perigos, avaliar riscos e definir medidas de prevenção", "Substituir a liderança", "Valer só para escritório"], 1, "Essa é a função do PGR no slide da NR-01."], ["Antes de iniciar a atividade, o trabalhador deve conhecer:", ["Somente o horário", "Atividade, APR, riscos e controles previstos", "Somente o nome do encarregado", "Apenas o caminho da obra"], 1, "Conhecer atividade, APR, riscos e controles antes de iniciar."], ["Sobre EPI na NR-06, o correto é:", ["Usar qualquer EPI disponível", "Usar EPI adequado ao risco e com CA, quando aplicável", "EPI dispensa proteção coletiva", "EPI danificado pode ser usado"], 1, "EPI adequado, com CA quando aplicável, inspecionado e conservado."], ["O EPI substitui proteção coletiva, isolamento, procedimento ou treinamento?", ["Sim, sempre", "Só em vala", "Não substitui", "Só com colete refletivo"], 2, "O slide afirma expressamente que não substitui."], ["Na NR-18, a frente de serviço deve estar:", ["Aberta ao público", "Organizada, sinalizada, isolada e com circulação segura", "Sem sinalização para fluir", "Com materiais obstruindo a passagem"], 1, "Organização, sinalização, isolamento e circulação segura."], ["Quando interromper e reavaliar o serviço em escavação?", ["Chuva, erosão, trincas, desmoronamento ou alteração do solo", "Somente no fim do turno", "Quando a máquina estiver nova", "Nunca"], 0, "Essas condições exigem interrupção e reavaliação."], ["Antes de escavar, é essencial identificar:", ["Interferências subterrâneas", "Apenas o clima do dia seguinte", "Somente o material de reposição", "Nada, se conhecer a rua"], 0, "Identificar interferências subterrâneas antes de escavar."], ["Quem pode entrar em vala?", ["Qualquer pessoa da equipe", "Somente com liberação, avaliação e medidas de proteção definidas", "Quem tiver pressa", "Somente sem EPI"], 1, "Ninguém entra sem liberação, avaliação e proteção definidas."]], "nrs-saneamento-higiene-via-clima": [["Com esgoto e águas contaminadas, deve-se:", ["Ter contato direto", "Evitar contato direto e usar luvas/vestimentas adequadas", "Comer na área contaminada", "Levar EPI sujo para casa"], 1, "Evitar contato, proteger ferimentos e higienizar as mãos."], ["Em área contaminada, é proibido pelo material:", ["Higienizar as mãos", "Comer, beber ou fumar", "Usar luvas", "Cobrir ferimentos"], 1, "Não comer, beber ou fumar em áreas contaminadas."], ["Sobre produtos químicos, conhecer e seguir:", ["Somente a cor da embalagem", "FDS, rótulo, armazenamento e orientação", "Apenas o preço", "Nada"], 1, "Conhecer a FDS e seguir rótulo/armazenamento/orientação."], ["Em respingo nos olhos/pele ou exposição acidental:", ["Ignorar", "Seguir procedimento de emergência e comunicar imediatamente", "Continuar até o fim do turno", "Esconder do encarregado"], 1, "Emergência e comunicação imediata."], ["Em via pública, a sinalização e o isolamento devem seguir:", ["Plano aprovado e condições do local", "Improviso da equipe", "Somente um cone", "Nenhum plano"], 0, "Conforme plano aprovado e condições locais, com alta visibilidade e pedestres protegidos."], ["Chuva, alagamento, raios ou baixa visibilidade criando risco exigem:", ["Continuar igual", "Suspender ou reavaliar as atividades", "Retirar sinalização", "Liberar escavação sem avaliação"], 1, "Suspender ou reavaliar quando criarem risco."], ["Qual situação exige parar imediatamente?", ["Água entrando na vala, trincas ou rede não identificada", "Frente sinalizada e liberada", "Equipe com EPI completo", "Comunicação funcionando"], 0, "São exemplos expressos de parada imediata."], ["Ao identificar condição insegura, o correto é:", ["Continuar e avisar depois", "Parar, afastar-se da zona de perigo e comunicar encarregado/Segurança", "Entrar na área isolada", "Retomar sem liberação"], 1, "Parar, afastar-se sem se expor, avisar e só retomar após reavaliação/liberação."], ["Responsabilidade de cada trabalhador inclui:", ["Operar sem autorização", "Cumprir procedimentos/APR/PT, usar e conservar EPI e comunicar perigos", "Ignorar desvios", "Não sinalizar a área"], 1, "Procedimentos, EPI, organização e comunicação de perigos/incidentes."], ["Diante de risco grave e iminente, o trabalhador pode:", ["Continuar por urgência", "Interromper a atividade e comunicar a liderança", "Esconder o risco", "Trabalhar sozinho"], 1, "Direito de interromper diante de risco grave e iminente, comunicando a liderança."]], "nrs-saneamento-maquinas-eletricidade": [["Quem pode operar máquina ou equipamento?", ["Qualquer colaborador experiente", "Somente trabalhador capacitado, autorizado e designado", "Quem estiver perto", "Somente o ajudante"], 1, "Capacitação, autorização e designação são exigidas."], ["Na inspeção pré-uso da máquina, verificar:", ["Freios, buzina, alarmes, pneus/esteiras, comandos e vazamentos", "Somente a pintura", "Somente o combustível", "Nada"], 0, "Esses itens constam no slide da NR-12."], ["Durante a operação, as pessoas devem ficar:", ["No raio de giro", "Nos pontos cegos", "Fora do raio de giro e dos pontos cegos", "Atrás da máquina"], 2, "Manter pessoas fora do raio de giro e pontos cegos."], ["Se operador e sinaleiro perderem contato visual:", ["Continuar devagar", "Parar", "Acelerar para terminar", "Trocar de operador em movimento"], 1, "Comunicação combinada e parada ao perder contato visual."], ["É permitido retirar proteções ou neutralizar dispositivos da máquina?", ["Sim, para ganhar tempo", "Não", "Só na limpeza", "Só com a máquina ligada"], 1, "Não retirar proteções nem neutralizar dispositivos; limpeza/manutenção sem energia ativa."], ["Serviços elétricos devem ser feitos por:", ["Qualquer trabalhador", "Trabalhadores qualificados/capacitados e autorizados conforme a NR-10", "Somente visitantes", "Quem tiver luva comum"], 1, "Qualificação/capacitação e autorização conforme NR-10."], ["Antes de intervir em eletricidade, priorizar:", ["Improvisar emenda", "Desenergização e medidas formais de controle", "Usar cabo molhado", "Trabalhar mais rápido"], 1, "Priorizar desenergização e controle formal."], ["Cabos, plugues e equipamentos elétricos devem ser:", ["Usados mesmo danificados", "Inspecionados, incluindo aterramento e proteção", "Molhados para resfriar", "Emendados de qualquer forma"], 1, "Inspecionar cabos, plugues, conexões, aterramento e proteção."], ["Antes de soldar ou fazer eletrofusão, verificar:", ["Autorização, APR e condições do local", "Somente a cor do tubo", "Nada", "Apenas o horário"], 0, "Autorização, APR e condições do local antes de iniciar."], ["Após a soldagem, deve-se:", ["Ir embora imediatamente", "Verificar a área para focos de aquecimento ou princípio de incêndio", "Cobrir com material combustível", "Desligar a sinalização"], 1, "Verificação final da área é exigida no material."]]};
 var PDF_NR="https://pxgseazqbdsiqinrosio.supabase.co/storage/v1/object/public/ead-videos/nrs-saneamento/treinamento-nrs-saneamento-mrrt.pdf";
 if(PERGUNTAS_NR[CURSO])PERGUNTAS=PERGUNTAS_NR[CURSO];
@@ -1931,16 +1934,33 @@ var dsAtual=1;
 var __projBase=window.__eadProjetoId||"libero-seguranca-nts0392";
 var BASE_AULAS=(__projBase==="libero-seguranca-nts0392")?3:((__projBase==="resgate-na-vala"||__projBase==="checklist-obrasoft"||__projBase.indexOf("nrs-saneamento-")===0)?1:0);
 var dsPlaylist=(typeof PROJETOS_NR!=="undefined"&&PROJETOS_NR[__projBase])?[{titulo:"📽️ "+PROJETOS_NR[__projBase].nome,src:PROJETOS_NR[__projBase].video}]
- :(__projBase==="resgate-na-vala")?[{titulo:"📽️ Aula 3 — Resgate na vala",src:"https://pxgseazqbdsiqinrosio.supabase.co/storage/v1/object/public/ead-videos/resgate-na-vala/aula3-resgate-vala.mp4?v=33"}]
- :(__projBase==="checklist-obrasoft")?[{titulo:"📽️ Aula 2 — Como preencher o checklist no Obrasoft",src:"https://pxgseazqbdsiqinrosio.supabase.co/storage/v1/object/public/ead-videos/checklist-obrasoft/aula2-checklist.mp4?v=33"}]
- :BASE_AULAS?[{titulo:"📽️ Aula 1 — Treinamento do Líbero de Segurança",src:"https://pxgseazqbdsiqinrosio.supabase.co/storage/v1/object/public/ead-videos/libero-seguranca/aula1-libero.mp4?v=33"},
- {titulo:"📽️ Aula 2 — Como preencher o checklist no Obrasoft",src:"https://pxgseazqbdsiqinrosio.supabase.co/storage/v1/object/public/ead-videos/checklist-obrasoft/aula2-checklist.mp4?v=33"},
- {titulo:"📽️ Aula 3 — Resgate na vala",src:"https://pxgseazqbdsiqinrosio.supabase.co/storage/v1/object/public/ead-videos/resgate-na-vala/aula3-resgate-vala.mp4?v=33"}]:[];
-window.dsAula=function(n){dsAtual=n;var item=dsPlaylist[n-1]||dsPlaylist[0];if(!item){$("dsTitulo").textContent="📽️ Este projeto ainda não tem vídeos selecionados.";return}var v=$("dsVideo");v.src=item.src;
- $("dsTitulo").textContent=item.titulo;
+ :(__projBase==="resgate-na-vala")?[{titulo:"📽️ Aula 3 — Resgate na vala",src:"https://pxgseazqbdsiqinrosio.supabase.co/storage/v1/object/public/ead-videos/resgate-na-vala/aula3-resgate-vala.mp4?v=34"}]
+ :(__projBase==="checklist-obrasoft")?[{titulo:"📽️ Aula 2 — Como preencher o checklist no Obrasoft",src:"https://pxgseazqbdsiqinrosio.supabase.co/storage/v1/object/public/ead-videos/checklist-obrasoft/aula2-checklist.mp4?v=34"}]
+ :BASE_AULAS?[{titulo:"📽️ Aula 1 — Treinamento do Líbero de Segurança",src:"https://pxgseazqbdsiqinrosio.supabase.co/storage/v1/object/public/ead-videos/libero-seguranca/aula1-libero.mp4?v=34"},
+ {titulo:"📽️ Aula 2 — Como preencher o checklist no Obrasoft",src:"https://pxgseazqbdsiqinrosio.supabase.co/storage/v1/object/public/ead-videos/checklist-obrasoft/aula2-checklist.mp4?v=34"},
+ {titulo:"📽️ Aula 3 — Resgate na vala",src:"https://pxgseazqbdsiqinrosio.supabase.co/storage/v1/object/public/ead-videos/resgate-na-vala/aula3-resgate-vala.mp4?v=34"}]:[];
+var dsTentativas=0;
+window.dsAtualizarLista=function(){var box=$("dsLista");if(!box)return;
+ box.innerHTML=dsPlaylist.map(function(item,i){return '<button class="ds-item'+(i+1===dsAtual?" atual":"")+'" onclick="dsAula('+(i+1)+')">'+(i+1)+'. '+item.titulo.replace(/^📽️ /,"")+'</button>'}).join("");
+ var pos=$("dsPosicao");if(pos)pos.textContent=dsPlaylist.length?("Vídeo "+Math.min(dsAtual,dsPlaylist.length)+" de "+dsPlaylist.length+" — sequência do primeiro ao último."):"Este projeto ainda não tem vídeos selecionados."};
+window.dsAula=function(n){if(!dsPlaylist.length){$("dsTitulo").textContent="📽️ Este projeto ainda não tem vídeos selecionados.";dsAtualizarLista();return}
+ dsAtual=Math.max(1,Math.min(n,dsPlaylist.length));dsTentativas=0;var item=dsPlaylist[dsAtual-1];var v=$("dsVideo");
+ if(v.getAttribute("src")!==item.src)v.src=item.src; else v.currentTime=0;
+ $("dsTitulo").textContent=item.titulo;dsAtualizarLista();
  v.play().catch(function(){})};
+window.dsComecar=function(){dsAula(1)};
+window.dsAnterior=function(){if(dsAtual>1)dsAula(dsAtual-1)};
+window.dsProximo=function(){if(dsAtual<dsPlaylist.length)dsAula(dsAtual+1)};
 window.dsTelaCheia=function(){var v=$("dsVideo");if(v.requestFullscreen)v.requestFullscreen();v.play().catch(function(){})};
-var dsv=$("dsVideo");if(dsv)dsv.addEventListener("ended",function(){if(dsAtual<dsPlaylist.length)dsAula(dsAtual+1)});
+var dsv=$("dsVideo");
+if(dsv){dsv.addEventListener("ended",function(){
+  if(dsAtual<dsPlaylist.length)dsAula(dsAtual+1);
+  else{$("dsTitulo").textContent="✅ Apresentação concluída — todos os vídeos foram exibidos.";var pos=$("dsPosicao");if(pos)pos.textContent="Fim da sequência ("+dsPlaylist.length+" vídeo(s)). Envie o link da avaliação para cada funcionário."}});
+ dsv.addEventListener("error",function(){
+  if(!dsPlaylist.length)return;
+  if(dsTentativas<1){dsTentativas++;var item=dsPlaylist[dsAtual-1];setTimeout(function(){dsv.src=item.src+(item.src.indexOf("?")>=0?"&":"?")+"tentativa="+Date.now();dsv.play().catch(function(){})},800)}
+  else if(dsAtual<dsPlaylist.length){$("dsTitulo").textContent="⚠️ Um vídeo não abriu; seguindo para o próximo da sequência.";setTimeout(function(){dsAula(dsAtual+1)},1200)}})}
+dsAtualizarLista();
 /* ===== v5 — login primeiro, sessao persistente ate clicar em Sair,
    mesma aba ao reabrir, tela limpa (titulos + quadrado do video) ===== */
 window.__eadAluno=null;window.__eadExigeLogin=true;
@@ -2314,7 +2334,7 @@ window.admNovaSenha=function(login){
    Aulas 1 e 2, como na v2 — nada quebra. ===== */
 var BUCKET="ead-videos";
 var videosServidor=[];
-function urlVideo(v){return v.url||(SB+"/storage/v1/object/public/"+BUCKET+"/"+v.arquivo)}
+function urlVideo(v){var u=v.url||(SB+"/storage/v1/object/public/"+BUCKET+"/"+v.arquivo);return u+(u.indexOf("?")>=0?"&":"?")+"v=34"}
 function carregarVideosServidor(){
  var proj=window.__eadProjetoId||"libero-seguranca-nts0392";
  var todos=fetch(SB+"/rest/v1/ead_videos?select=id,curso,titulo,descricao,arquivo,url,ordem,ativo,criado_em&order=ordem.asc,criado_em.asc",{headers:hdrs()})
@@ -2357,14 +2377,20 @@ function renderAulasExtras(){
   box.innerHTML=ativos.map(function(v,i){
    return '<section class="card so-curso"><h2>▶️ '+esc(v.titulo)+'</h2>'+
     (v.descricao?'<p class="hint">'+esc(v.descricao)+'</p>':'')+
-    '<video controls preload="metadata" src="'+esc(urlVideo(v))+'" data-ead-video="'+esc(v.id)+'"></video>'+
+    '<video playsinline controls preload="metadata" src="'+esc(urlVideo(v))+'" data-ead-video="'+esc(v.id)+'"></video>'+
     '<button class="btn ok" onclick="marcar(\'video-'+esc(v.id)+'\')">✅ Marcar como assistida</button><p class="hint">A avaliação deste treinamento está logo abaixo dos vídeos; o PDF/anexo fica abaixo da avaliação.</p></section>'}).join("");
   box.querySelectorAll("video[data-ead-video]").forEach(function(el){
    el.addEventListener("ended",function(){if(window.__eadMarcar)window.__eadMarcar("video-"+el.getAttribute("data-ead-video"))})});}
  /* Datashow: playlist = Aulas 1 e 2 + vídeos do servidor */
- dsPlaylist=dsPlaylist.slice(0,BASE_AULAS).concat(ativos.map(function(v){return{titulo:"📽️ "+v.titulo,src:urlVideo(v)}}));
- var dsx=$("dsExtras");if(dsx)dsx.innerHTML=ativos.map(function(v,i){
-  return ' <button class="btn" onclick="dsAula('+(i+1+BASE_AULAS)+')">▶️ '+esc(v.titulo)+'</button>'}).join("");
+ var baseDs=dsPlaylist.slice(0,BASE_AULAS);
+ function chaveVideo(u){return String(u||"").split("?")[0]}
+ var vistos={};baseDs.forEach(function(x){vistos[chaveVideo(x.src)]=true});
+ var extrasDs=[];
+ ativos.forEach(function(v){var src=urlVideo(v);if(vistos[chaveVideo(src)])return;vistos[chaveVideo(src)]=true;extrasDs.push({titulo:"📽️ "+v.titulo,src:src})});
+ dsPlaylist=baseDs.concat(extrasDs);
+ var dsx=$("dsExtras");if(dsx)dsx.innerHTML=extrasDs.map(function(v,i){
+  return ' <button class="btn" onclick="dsAula('+(i+1+baseDs.length)+')">▶️ '+esc(v.titulo.replace(/^📽️ /,""))+'</button>'}).join("");
+ if(window.dsAtualizarLista)window.dsAtualizarLista();
  if(window.__eadProgresso)window.__eadProgresso()}
 function admCarregarVideos(){
  carregarVideosServidor().then(function(){admRenderVideos()})}
@@ -2821,7 +2847,7 @@ document.addEventListener("visibilitychange",function(){if(!document.hidden)eadP
 <div id="mkTutorialModal" role="dialog" aria-modal="true" aria-labelledby="mkTutorialTitulo">
   <div class="mk-tutorial-box">
     <div class="mk-tutorial-head"><h2 id="mkTutorialTitulo">Aprenda comigo — Tutorial em vídeo</h2><button id="mkTutorialClose" type="button">Fechar</button></div>
-    <video id="mkTutorialVideo" controls playsinline preload="metadata" src="tutorial-ead.mp4"></video>
+    <video playsinline id="mkTutorialVideo" controls playsinline preload="metadata" src="tutorial-ead.mp4"></video>
     <ol class="mk-tutorial-steps">
       <li>Ao abrir, entre primeiro com o login e a senha cadastrados pelo administrador. A sessão fica salva até tocar em Sair.</li>
       <li>Depois de entrar, a tela fica limpa: só os títulos das aulas e o quadro do vídeo do seu projeto, com o progresso.</li>
