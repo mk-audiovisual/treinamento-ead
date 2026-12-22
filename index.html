@@ -671,7 +671,7 @@ body.ead-admin .v24-selecao-bar{display:flex}
 .v27-tempo-escolha input[type=radio]{width:30px;height:30px;accent-color:#b45309;flex:0 0 auto}
 .v27-tempo-escolha input[type=number]{width:110px;font-size:20px;padding:10px}
 </style>
-<header><h1>🎓 Treinamento EAD <span class="badge">v35</span></h1><p>Escolha o treinamento e siga os passos 1, 2 e 3.</p></header>
+<header><h1>🎓 Treinamento EAD <span class="badge">v36</span></h1><p>Escolha o treinamento e siga os passos 1, 2 e 3.</p></header>
 <div class="topbar">
 <span class="quem" id="quemLogado"></span>
 <nav class="abas">
@@ -704,10 +704,11 @@ body.ead-admin .v24-selecao-bar{display:flex}
 <button onclick="v21AdminIr('vidTitulo')">🎬 Adicionar vídeo</button>
 <button onclick="v21AdminIr('anxTitulo')">📎 Adicionar PDF</button>
 <button onclick="v21AdminIr('admNotas')">🏅 Ver notas</button>
+<button onclick="admBaixarNotas()">📊 Relatório Excel — todas as notas</button>
 <button onclick="abrirConfig()">⚙️ Configurações</button>
 </div></section>
 <section class="card" id="secDatashow"><h2 id="dsTitulo">📽️ Apresentação — Líbero de Segurança</h2>
-<p id="dsPosicao">Vídeos em sequência: do primeiro ao último.</p><video playsinline id="dsVideo" controls preload="metadata" src="https://pxgseazqbdsiqinrosio.supabase.co/storage/v1/object/public/ead-videos/libero-seguranca/aula1-libero.mp4?v=35"></video>
+<p id="dsPosicao">Vídeos em sequência: do primeiro ao último.</p><video playsinline id="dsVideo" controls preload="metadata" src="https://pxgseazqbdsiqinrosio.supabase.co/storage/v1/object/public/ead-videos/libero-seguranca/aula1-libero.mp4?v=36"></video>
 <p><button class="btn ok" style="font-size:20px;padding:16px 22px" onclick="dsComecar()">▶️ Começar do primeiro vídeo</button> <button class="btn sec" onclick="dsAnterior()">⏮️ Anterior</button> <button class="btn sec" onclick="dsProximo()">⏭️ Próximo</button></p><div id="dsLista"></div><p>
 <button class="btn" onclick="dsAula(1)">▶️ Aula 1 — Treinamento do Líbero</button>
 <button class="btn" onclick="dsAula(2)">▶️ Aula 2 — Checklist no Obrasoft</button>
@@ -810,10 +811,11 @@ body.ead-admin .v24-selecao-bar{display:flex}
 <button class="btn small ok" onclick="admReaproveitarSelecionados()">♻️ Incluir os marcados nos projetos escolhidos (curso novo)</button>
 <button class="btn small danger" onclick="admApagarTodos()">🗑️ Apagar todos os logins (menos administradores)</button>
 <div id="admPessoas"><p class="hint">Carregando…</p></div>
-<h3>🏅 Notas de cada um</h3>
-<label>Buscar por nome ou login</label><input id="admBuscaNota" placeholder="Digite para filtrar" oninput="admRenderNotas()">
+<h3>🏅 Relatório de notas — todos os treinamentos</h3>
+<p class="hint">O administrador vê aqui <b>todas as notas de todos os treinamentos</b>. O botão verde baixa o <b>arquivo Excel (.xlsx)</b> completo, com nome, login, função, empresa, treinamento, nota, acertos, aproveitamento, resultado, data e hora.</p>
+<label>Buscar por nome, login ou treinamento</label><input id="admBuscaNota" placeholder="Digite para filtrar" oninput="admRenderNotas()">
 <button class="btn sec" onclick="admCarregarNotas()">🔄 Atualizar notas</button>
-<button class="btn sec" onclick="admBaixarNotas()">⬇️ Baixar notas (planilha CSV)</button>
+<button class="btn ok" style="font-size:18px;padding:14px 20px" onclick="admBaixarNotas()">📊 Baixar relatório Excel (.xlsx) — todas as notas</button> <span id="admNotasStatus" class="hint"></span>
 <div id="admNotas"><p class="hint">Carregando…</p></div>
 <button class="btn danger" onclick="fecharConfig()">Fechar configuração</button></section>
 
@@ -846,15 +848,15 @@ body.ead-admin .v24-selecao-bar{display:flex}
 <div class="bar"><i id="prog"></i></div><p class="hint" id="progTxt"></p></section>
 
 <section class="card so-curso" id="secAula1"><h2>▶️ Aula 1 — Treinamento do Líbero de Segurança (13min46s)</h2>
-<video playsinline id="v1" controls preload="metadata" src="https://pxgseazqbdsiqinrosio.supabase.co/storage/v1/object/public/ead-videos/libero-seguranca/aula1-libero.mp4?v=35"></video>
+<video playsinline id="v1" controls preload="metadata" src="https://pxgseazqbdsiqinrosio.supabase.co/storage/v1/object/public/ead-videos/libero-seguranca/aula1-libero.mp4?v=36"></video>
 <button class="btn ok" onclick="marcar('aula1')">✅ Marcar aula 1 como assistida</button></section>
 
 <section class="card so-curso" id="secAula2"><h2>▶️ Aula 2 — Como preencher o checklist no Obrasoft (5min04s)</h2>
-<video playsinline id="v2" controls preload="metadata" src="https://pxgseazqbdsiqinrosio.supabase.co/storage/v1/object/public/ead-videos/checklist-obrasoft/aula2-checklist.mp4?v=35"></video>
+<video playsinline id="v2" controls preload="metadata" src="https://pxgseazqbdsiqinrosio.supabase.co/storage/v1/object/public/ead-videos/checklist-obrasoft/aula2-checklist.mp4?v=36"></video>
 <button class="btn ok" onclick="marcar('aula2')">✅ Marcar aula 2 como assistida</button></section>
 
 <section class="card so-curso" id="secAula3"><h2>▶️ Aula 3 — Resgate na vala (4min22s)</h2>
-<video playsinline id="v3" controls preload="metadata" src="https://pxgseazqbdsiqinrosio.supabase.co/storage/v1/object/public/ead-videos/resgate-na-vala/aula3-resgate-vala.mp4?v=35"></video>
+<video playsinline id="v3" controls preload="metadata" src="https://pxgseazqbdsiqinrosio.supabase.co/storage/v1/object/public/ead-videos/resgate-na-vala/aula3-resgate-vala.mp4?v=36"></video>
 <button class="btn ok" onclick="marcar('aula3')">✅ Marcar aula 3 como assistida</button></section>
 
 <section class="card so-curso" id="secAulaNR" style="display:none"><h2 id="aulaNRTitulo">▶️ Vídeo do treinamento</h2>
@@ -1000,7 +1002,7 @@ var PERGUNTAS_CHECKLIST=[
 ["Sem içamento no dia, na PT de içamento marca-se:",["Atende sem foto","Não se Aplica e comenta N/A","Deixa em branco","Atende com foto antiga"],1,"Havendo içamento: Atende com as fotos da PT."],
 ["Havendo rede de gás na identificação de interferências:",["Ignorar","Anexar o chamado da concessionária (obrigatório) e foto das demarcações","Só comentar","Marcar Não se Aplica"],1,"Com gás, o chamado da concessionária é obrigatório."],
 ["Para finalizar o checklist, o correto é:",["Só salvar","Assinar com o dedo, digitar nome completo, salvar, Salvar novamente e Sincronizar Agora","Enviar sem assinar","Fechar sem sincronizar"],1,"Depois, solicitar aprovação com número da frente, nome do Líbero e ID da frente."]];
-var PROJETOS_NR={"nrs-saneamento-fundamentos": {"nome": "NRs Saneamento 1 — Fundamentos, NR-01, NR-06, NR-18 e escavações", "descricao": "Objetivos, riscos comuns, gerenciamento de riscos, EPI, segurança na construção e cuidados em escavações e valas (slides 1 a 7). Avaliação própria de 10 perguntas logo abaixo do vídeo e PDF abaixo da avaliação.", "video": "https://pxgseazqbdsiqinrosio.supabase.co/storage/v1/object/public/ead-videos/nrs-saneamento/nrs-saneamento-fundamentos.mp4?v=35"}, "nrs-saneamento-maquinas-eletricidade": {"nome": "NRs Saneamento 2 — NR-12, NR-10, soldagem e eletrofusão", "descricao": "Máquinas e equipamentos, segurança em eletricidade, soldagem e eletrofusão (slides 8 a 10). Avaliação própria de 10 perguntas logo abaixo do vídeo e PDF abaixo da avaliação.", "video": "https://pxgseazqbdsiqinrosio.supabase.co/storage/v1/object/public/ead-videos/nrs-saneamento/nrs-saneamento-maquinas-eletricidade.mp4?v=35"}, "nrs-saneamento-confinado-altura": {"nome": "NRs Saneamento 3 — NR-33 e NR-35", "descricao": "Espaços confinados e trabalho em altura (slides 11 e 12). Avaliação própria de 10 perguntas logo abaixo do vídeo e PDF abaixo da avaliação.", "video": "https://pxgseazqbdsiqinrosio.supabase.co/storage/v1/object/public/ead-videos/nrs-saneamento/nrs-saneamento-confinado-altura.mp4?v=35"}, "nrs-saneamento-higiene-via-clima": {"nome": "NRs Saneamento 4 — Higiene, via pública, parada e responsabilidades", "descricao": "Higiene ocupacional com esgoto e produtos químicos, via pública e clima, quando parar, responsabilidades e verificação de aprendizagem (slides 13 a 18). Avaliação própria de 10 perguntas logo abaixo do vídeo e PDF abaixo da avaliação.", "video": "https://pxgseazqbdsiqinrosio.supabase.co/storage/v1/object/public/ead-videos/nrs-saneamento/nrs-saneamento-higiene-via-clima.mp4?v=35"}};
+var PROJETOS_NR={"nrs-saneamento-fundamentos": {"nome": "NRs Saneamento 1 — Fundamentos, NR-01, NR-06, NR-18 e escavações", "descricao": "Objetivos, riscos comuns, gerenciamento de riscos, EPI, segurança na construção e cuidados em escavações e valas (slides 1 a 7). Avaliação própria de 10 perguntas logo abaixo do vídeo e PDF abaixo da avaliação.", "video": "https://pxgseazqbdsiqinrosio.supabase.co/storage/v1/object/public/ead-videos/nrs-saneamento/nrs-saneamento-fundamentos.mp4?v=36"}, "nrs-saneamento-maquinas-eletricidade": {"nome": "NRs Saneamento 2 — NR-12, NR-10, soldagem e eletrofusão", "descricao": "Máquinas e equipamentos, segurança em eletricidade, soldagem e eletrofusão (slides 8 a 10). Avaliação própria de 10 perguntas logo abaixo do vídeo e PDF abaixo da avaliação.", "video": "https://pxgseazqbdsiqinrosio.supabase.co/storage/v1/object/public/ead-videos/nrs-saneamento/nrs-saneamento-maquinas-eletricidade.mp4?v=36"}, "nrs-saneamento-confinado-altura": {"nome": "NRs Saneamento 3 — NR-33 e NR-35", "descricao": "Espaços confinados e trabalho em altura (slides 11 e 12). Avaliação própria de 10 perguntas logo abaixo do vídeo e PDF abaixo da avaliação.", "video": "https://pxgseazqbdsiqinrosio.supabase.co/storage/v1/object/public/ead-videos/nrs-saneamento/nrs-saneamento-confinado-altura.mp4?v=36"}, "nrs-saneamento-higiene-via-clima": {"nome": "NRs Saneamento 4 — Higiene, via pública, parada e responsabilidades", "descricao": "Higiene ocupacional com esgoto e produtos químicos, via pública e clima, quando parar, responsabilidades e verificação de aprendizagem (slides 13 a 18). Avaliação própria de 10 perguntas logo abaixo do vídeo e PDF abaixo da avaliação.", "video": "https://pxgseazqbdsiqinrosio.supabase.co/storage/v1/object/public/ead-videos/nrs-saneamento/nrs-saneamento-higiene-via-clima.mp4?v=36"}};
 var PERGUNTAS_NR={"nrs-saneamento-confinado-altura": [["Todo poço de visita é automaticamente espaço confinado?", ["Sim, sempre", "Não; é preciso avaliar os critérios da NR-33", "Só à noite", "Só se tiver água"], 1, "Avaliar os critérios da NR-33."], ["Caracterizado espaço confinado, a entrada depende de:", ["Vontade da equipe", "Avaliação, cadastro, PET e medidas previstas", "Somente capacete", "Apenas uma escada"], 1, "Entrada condicionada a avaliação, cadastro, PET e medidas."], ["Quais funções devem ser definidas na NR-33?", ["Supervisor de entrada, vigia e trabalhador autorizado", "Somente vigia", "Somente encarregado", "Nenhuma"], 0, "As três funções constam no slide."], ["A atmosfera do espaço confinado deve ter:", ["Avaliação e monitoramento conforme procedimento", "Apenas teste pelo cheiro", "Nenhuma verificação", "Ventilação com oxigênio puro"], 0, "Avaliação e monitoramento atmosférico conforme procedimento."], ["Antes da entrada em espaço confinado, manter:", ["Comunicação, meios de resgate e equipe preparada", "Somente uma corda comum", "A área aberta ao público", "Nenhum vigia"], 0, "Comunicação, resgate e equipe preparada antes da entrada."], ["Entrar para resgatar alguém sem procedimento, equipe e proteção é:", ["Permitido se for rápido", "Proibido", "Obrigatório", "Permitido sem vigia"], 1, "É proibido entrar para resgatar sem procedimento, equipe e proteção adequados."], ["A NR-35 se aplica ao trabalho:", ["Em qualquer altura sem risco", "Acima de 2 m do nível inferior quando houver risco de queda", "Somente em telhado", "Abaixo do solo"], 1, "Critério apresentado: acima de 2 m com risco de queda."], ["No trabalho em altura, priorizar:", ["Improviso", "Proteção coletiva e prevenção de quedas", "Trabalhar sem ancoragem", "Pressa"], 1, "Planejar e priorizar proteção coletiva e prevenção."], ["Antes de usar sistema de proteção em altura, inspecionar:", ["Sistema, ancoragens, cinturão e conectores", "Somente as botas", "Nada", "Apenas o capacete"], 0, "Inspeção completa antes do uso."], ["Em condição climática que comprometa a segurança em altura:", ["Continuar normalmente", "Não trabalhar", "Retirar o cinturão", "Trabalhar sozinho"], 1, "Não trabalhar nessa condição e prever emergência/resgate."]], "nrs-saneamento-fundamentos": [["Qual é um objetivo do treinamento de NRs em obras de saneamento?", ["Acelerar a obra sem parar", "Reconhecer riscos e saber quando parar e comunicar à liderança", "Substituir a APR", "Eliminar o uso de EPI"], 1, "O material orienta reconhecer riscos, EPIs, sinalização, parada e APR/PGR/PT."], ["Qual risco está ligado a escavações e valas?", ["Soterramento, queda e instabilidade do solo", "Somente ruído", "Somente insolação", "Nenhum risco"], 0, "Escavações envolvem soterramento, queda, solo instável e interferências enterradas."], ["Segundo a NR-01 apresentada, o PGR deve:", ["Ser apenas arquivado", "Identificar perigos, avaliar riscos e definir medidas de prevenção", "Substituir a liderança", "Valer só para escritório"], 1, "Essa é a função do PGR no slide da NR-01."], ["Antes de iniciar a atividade, o trabalhador deve conhecer:", ["Somente o horário", "Atividade, APR, riscos e controles previstos", "Somente o nome do encarregado", "Apenas o caminho da obra"], 1, "Conhecer atividade, APR, riscos e controles antes de iniciar."], ["Sobre EPI na NR-06, o correto é:", ["Usar qualquer EPI disponível", "Usar EPI adequado ao risco e com CA, quando aplicável", "EPI dispensa proteção coletiva", "EPI danificado pode ser usado"], 1, "EPI adequado, com CA quando aplicável, inspecionado e conservado."], ["O EPI substitui proteção coletiva, isolamento, procedimento ou treinamento?", ["Sim, sempre", "Só em vala", "Não substitui", "Só com colete refletivo"], 2, "O slide afirma expressamente que não substitui."], ["Na NR-18, a frente de serviço deve estar:", ["Aberta ao público", "Organizada, sinalizada, isolada e com circulação segura", "Sem sinalização para fluir", "Com materiais obstruindo a passagem"], 1, "Organização, sinalização, isolamento e circulação segura."], ["Quando interromper e reavaliar o serviço em escavação?", ["Chuva, erosão, trincas, desmoronamento ou alteração do solo", "Somente no fim do turno", "Quando a máquina estiver nova", "Nunca"], 0, "Essas condições exigem interrupção e reavaliação."], ["Antes de escavar, é essencial identificar:", ["Interferências subterrâneas", "Apenas o clima do dia seguinte", "Somente o material de reposição", "Nada, se conhecer a rua"], 0, "Identificar interferências subterrâneas antes de escavar."], ["Quem pode entrar em vala?", ["Qualquer pessoa da equipe", "Somente com liberação, avaliação e medidas de proteção definidas", "Quem tiver pressa", "Somente sem EPI"], 1, "Ninguém entra sem liberação, avaliação e proteção definidas."]], "nrs-saneamento-higiene-via-clima": [["Com esgoto e águas contaminadas, deve-se:", ["Ter contato direto", "Evitar contato direto e usar luvas/vestimentas adequadas", "Comer na área contaminada", "Levar EPI sujo para casa"], 1, "Evitar contato, proteger ferimentos e higienizar as mãos."], ["Em área contaminada, é proibido pelo material:", ["Higienizar as mãos", "Comer, beber ou fumar", "Usar luvas", "Cobrir ferimentos"], 1, "Não comer, beber ou fumar em áreas contaminadas."], ["Sobre produtos químicos, conhecer e seguir:", ["Somente a cor da embalagem", "FDS, rótulo, armazenamento e orientação", "Apenas o preço", "Nada"], 1, "Conhecer a FDS e seguir rótulo/armazenamento/orientação."], ["Em respingo nos olhos/pele ou exposição acidental:", ["Ignorar", "Seguir procedimento de emergência e comunicar imediatamente", "Continuar até o fim do turno", "Esconder do encarregado"], 1, "Emergência e comunicação imediata."], ["Em via pública, a sinalização e o isolamento devem seguir:", ["Plano aprovado e condições do local", "Improviso da equipe", "Somente um cone", "Nenhum plano"], 0, "Conforme plano aprovado e condições locais, com alta visibilidade e pedestres protegidos."], ["Chuva, alagamento, raios ou baixa visibilidade criando risco exigem:", ["Continuar igual", "Suspender ou reavaliar as atividades", "Retirar sinalização", "Liberar escavação sem avaliação"], 1, "Suspender ou reavaliar quando criarem risco."], ["Qual situação exige parar imediatamente?", ["Água entrando na vala, trincas ou rede não identificada", "Frente sinalizada e liberada", "Equipe com EPI completo", "Comunicação funcionando"], 0, "São exemplos expressos de parada imediata."], ["Ao identificar condição insegura, o correto é:", ["Continuar e avisar depois", "Parar, afastar-se da zona de perigo e comunicar encarregado/Segurança", "Entrar na área isolada", "Retomar sem liberação"], 1, "Parar, afastar-se sem se expor, avisar e só retomar após reavaliação/liberação."], ["Responsabilidade de cada trabalhador inclui:", ["Operar sem autorização", "Cumprir procedimentos/APR/PT, usar e conservar EPI e comunicar perigos", "Ignorar desvios", "Não sinalizar a área"], 1, "Procedimentos, EPI, organização e comunicação de perigos/incidentes."], ["Diante de risco grave e iminente, o trabalhador pode:", ["Continuar por urgência", "Interromper a atividade e comunicar a liderança", "Esconder o risco", "Trabalhar sozinho"], 1, "Direito de interromper diante de risco grave e iminente, comunicando a liderança."]], "nrs-saneamento-maquinas-eletricidade": [["Quem pode operar máquina ou equipamento?", ["Qualquer colaborador experiente", "Somente trabalhador capacitado, autorizado e designado", "Quem estiver perto", "Somente o ajudante"], 1, "Capacitação, autorização e designação são exigidas."], ["Na inspeção pré-uso da máquina, verificar:", ["Freios, buzina, alarmes, pneus/esteiras, comandos e vazamentos", "Somente a pintura", "Somente o combustível", "Nada"], 0, "Esses itens constam no slide da NR-12."], ["Durante a operação, as pessoas devem ficar:", ["No raio de giro", "Nos pontos cegos", "Fora do raio de giro e dos pontos cegos", "Atrás da máquina"], 2, "Manter pessoas fora do raio de giro e pontos cegos."], ["Se operador e sinaleiro perderem contato visual:", ["Continuar devagar", "Parar", "Acelerar para terminar", "Trocar de operador em movimento"], 1, "Comunicação combinada e parada ao perder contato visual."], ["É permitido retirar proteções ou neutralizar dispositivos da máquina?", ["Sim, para ganhar tempo", "Não", "Só na limpeza", "Só com a máquina ligada"], 1, "Não retirar proteções nem neutralizar dispositivos; limpeza/manutenção sem energia ativa."], ["Serviços elétricos devem ser feitos por:", ["Qualquer trabalhador", "Trabalhadores qualificados/capacitados e autorizados conforme a NR-10", "Somente visitantes", "Quem tiver luva comum"], 1, "Qualificação/capacitação e autorização conforme NR-10."], ["Antes de intervir em eletricidade, priorizar:", ["Improvisar emenda", "Desenergização e medidas formais de controle", "Usar cabo molhado", "Trabalhar mais rápido"], 1, "Priorizar desenergização e controle formal."], ["Cabos, plugues e equipamentos elétricos devem ser:", ["Usados mesmo danificados", "Inspecionados, incluindo aterramento e proteção", "Molhados para resfriar", "Emendados de qualquer forma"], 1, "Inspecionar cabos, plugues, conexões, aterramento e proteção."], ["Antes de soldar ou fazer eletrofusão, verificar:", ["Autorização, APR e condições do local", "Somente a cor do tubo", "Nada", "Apenas o horário"], 0, "Autorização, APR e condições do local antes de iniciar."], ["Após a soldagem, deve-se:", ["Ir embora imediatamente", "Verificar a área para focos de aquecimento ou princípio de incêndio", "Cobrir com material combustível", "Desligar a sinalização"], 1, "Verificação final da área é exigida no material."]]};
 var PDF_NR="https://pxgseazqbdsiqinrosio.supabase.co/storage/v1/object/public/ead-videos/nrs-saneamento/treinamento-nrs-saneamento-mrrt.pdf";
 if(PERGUNTAS_NR[CURSO])PERGUNTAS=PERGUNTAS_NR[CURSO];
@@ -1955,9 +1957,9 @@ var BASE_AULAS=(__projBase==="libero-seguranca-nts0392")?3:((__projBase==="resga
    em sequência, sem repetir o mesmo treinamento enviado pelo administrador. */
 var DS_ORDEM_NR=["nrs-saneamento-fundamentos","nrs-saneamento-maquinas-eletricidade","nrs-saneamento-confinado-altura","nrs-saneamento-higiene-via-clima"];
 var dsPlaylist=[
- {titulo:"📽️ Aula 1 — Treinamento do Líbero de Segurança",src:"https://pxgseazqbdsiqinrosio.supabase.co/storage/v1/object/public/ead-videos/libero-seguranca/aula1-libero.mp4?v=35"},
- {titulo:"📽️ Aula 2 — Como preencher o checklist no Obrasoft",src:"https://pxgseazqbdsiqinrosio.supabase.co/storage/v1/object/public/ead-videos/checklist-obrasoft/aula2-checklist.mp4?v=35"},
- {titulo:"📽️ Aula 3 — Resgate na vala",src:"https://pxgseazqbdsiqinrosio.supabase.co/storage/v1/object/public/ead-videos/resgate-na-vala/aula3-resgate-vala.mp4?v=35"}
+ {titulo:"📽️ Aula 1 — Treinamento do Líbero de Segurança",src:"https://pxgseazqbdsiqinrosio.supabase.co/storage/v1/object/public/ead-videos/libero-seguranca/aula1-libero.mp4?v=36"},
+ {titulo:"📽️ Aula 2 — Como preencher o checklist no Obrasoft",src:"https://pxgseazqbdsiqinrosio.supabase.co/storage/v1/object/public/ead-videos/checklist-obrasoft/aula2-checklist.mp4?v=36"},
+ {titulo:"📽️ Aula 3 — Resgate na vala",src:"https://pxgseazqbdsiqinrosio.supabase.co/storage/v1/object/public/ead-videos/resgate-na-vala/aula3-resgate-vala.mp4?v=36"}
 ].concat((typeof PROJETOS_NR!=="undefined")?DS_ORDEM_NR.filter(function(id){return PROJETOS_NR[id]}).map(function(id){return {titulo:"📽️ "+PROJETOS_NR[id].nome,src:PROJETOS_NR[id].video}}):[]);
 var DS_BASE_QTD=dsPlaylist.length;
 var dsTentativas=0;
@@ -2495,32 +2497,196 @@ window.admVideoExcluir=function(id){
  .catch(function(){alert("Não consegui excluir no servidor. Confira a internet.")})};
 /* Ao abrir (curso, celular ou Datashow), busca os vídeos do servidor */
 carregarVideosServidor();
-/* Notas */
+/* Notas — v36: relatório do administrador com TODAS as notas, de TODOS
+   os treinamentos, em Excel (.xlsx) de verdade. Antes a lista e o CSV
+   eram só do treinamento aberto; por isso notas de outros cursos não
+   apareciam no relatório. */
 var notas=[];
+var notasProjetosServidor={};
+var NOMES_TREINAMENTOS={
+ "libero-seguranca-nts0392":"Líbero de Segurança — NTS 0392",
+ "resgate-na-vala":"Resgate na vala",
+ "treinamento-para-resgate-na-vala":"Resgate na vala",
+ "checklist-obrasoft":"Checklist no Obrasoft",
+ "nrs-saneamento-fundamentos":"NRs Saneamento 1 — Fundamentos, NR-01, NR-06, NR-18 e escavações",
+ "nrs-saneamento-maquinas-eletricidade":"NRs Saneamento 2 — NR-12, NR-10, soldagem e eletrofusão",
+ "nrs-saneamento-confinado-altura":"NRs Saneamento 3 — NR-33 e NR-35",
+ "nrs-saneamento-higiene-via-clima":"NRs Saneamento 4 — Higiene, via pública, parada e responsabilidades"
+};
+function nomeTreinamento(codigo){
+ if(!codigo)return "Treinamento não informado";
+ if(NOMES_TREINAMENTOS[codigo])return NOMES_TREINAMENTOS[codigo];
+ if(notasProjetosServidor[codigo])return notasProjetosServidor[codigo];
+ if(typeof PROJETOS_NR!=="undefined"&&PROJETOS_NR[codigo])return PROJETOS_NR[codigo].nome;
+ return String(codigo).replace(/-/g," ").replace(/\b\w/g,function(c){return c.toUpperCase()});
+}
+function pessoaDaNota(n){
+ var login=String(n.login||"").toLowerCase(),achou=null;
+ (typeof pessoas!=="undefined"?pessoas:[]).forEach(function(a){if(String(a.login||"").toLowerCase()===login)achou=a});
+ return achou;
+}
+function notaEnriquecida(n){
+ var p=pessoaDaNota(n),total=Number(n.total)||0,acertos=Number(n.acertos)||0;
+ var nota=(n.nota!=null&&n.nota!=="")?Number(n.nota):(total?Math.round(acertos/total*100)/10:0);
+ return {
+  nome:(p&&p.nome)||n.aluno||"",login:n.login||"",funcao:n.funcao||(p&&p.funcao)||"",
+  empresa:n.empresa||(p&&p.empresa)||"",curso:n.curso||"",treinamento:nomeTreinamento(n.curso),
+  nota:nota,acertos:acertos,total:total,aproveitamento:total?acertos/total:0,
+  aprovado:!!n.aprovado,criado_em:n.criado_em||"",
+  cadastro:p?(p.ativo===false?"Desativado":"Ativo"):"Não localizado no cadastro"
+ };
+}
+function notasComTentativas(lista){
+ var ordenadas=lista.slice().sort(function(a,b){return String(a.criado_em).localeCompare(String(b.criado_em))});
+ var cont={},ultima={};
+ ordenadas.forEach(function(n){var k=(n.login||n.nome)+"|"+n.curso;cont[k]=(cont[k]||0)+1;n.tentativa=cont[k];ultima[k]=n});
+ ordenadas.forEach(function(n){n.maisRecente=(ultima[(n.login||n.nome)+"|"+n.curso]===n)});
+ return lista;
+}
+function buscarPaginaNotas(offset,acumulado){
+ var sel="id,curso,login,aluno,funcao,empresa,acertos,total,nota,aprovado,criado_em";
+ var url=SB+"/rest/v1/ead_resultados?select="+sel+"&order=criado_em.desc&limit=1000&offset="+offset;
+ return fetch(url,{headers:hdrs(),cache:"no-store"}).then(function(r){
+  if(r.ok)return r.json();
+  /* Banco antigo sem id/login/nota: busca sem essas colunas, sem perder o relatório. */
+  return fetch(SB+"/rest/v1/ead_resultados?select=curso,aluno,funcao,empresa,acertos,total,aprovado,criado_em&order=criado_em.desc&limit=1000&offset="+offset,{headers:hdrs(),cache:"no-store"})
+   .then(function(r2){if(!r2.ok)throw new Error("http "+r2.status);return r2.json()});
+ }).then(function(rows){
+  var todas=acumulado.concat(rows||[]);
+  return (rows&&rows.length===1000)?buscarPaginaNotas(offset+1000,todas):todas;
+ });
+}
+function buscarTodasNotas(){
+ return Promise.all([
+  buscarPaginaNotas(0,[]),
+  fetch(SB+"/rest/v1/ead_projetos?select=id,nome&limit=1000",{headers:hdrs(),cache:"no-store"})
+   .then(function(r){return r.ok?r.json():[]}).catch(function(){return []}),
+  fetch(SB+"/rest/v1/ead_alunos?select=login,nome,funcao,empresa,ativo&order=nome.asc&limit=1000",{headers:hdrs(),cache:"no-store"})
+   .then(function(r){return r.ok?r.json():null}).catch(function(){return null})
+ ]).then(function(partes){
+  (partes[1]||[]).forEach(function(pr){if(pr.id&&pr.nome)notasProjetosServidor[pr.id]=pr.nome});
+  if(partes[2]&&partes[2].length&&typeof pessoas!=="undefined")pessoas=partes[2];
+  return notasComTentativas((partes[0]||[]).map(notaEnriquecida));
+ });
+}
 window.admCarregarNotas=function(){
- var q="?curso=eq."+encodeURIComponent(window.CURSO||"libero-seguranca-nts0392")+"&order=criado_em.desc&limit=500";
- fetch(SB+"/rest/v1/ead_resultados"+q+"&select=login,aluno,funcao,empresa,acertos,total,nota,aprovado,criado_em",{headers:hdrs()})
- .then(function(r){if(r.ok)return r.json();
-  return fetch(SB+"/rest/v1/ead_resultados"+q+"&select=aluno,funcao,empresa,acertos,total,aprovado,criado_em",{headers:hdrs()})
-   .then(function(r2){if(!r2.ok)throw new Error("http");return r2.json()})})
- .then(function(rows){var novas=rows||[];var h=window.__eadHash(novas);notas=novas;if(h!==window.__eadHashNotas){window.__eadHashNotas=h;admRenderNotas()}})
- .catch(function(){if(!notas.length)$("admNotas").innerHTML='<p class="hint">⚠️ Não consegui ler as notas do servidor (sem internet ou tabela ainda não criada).</p>'})};
-function notaDe(n){return (n.nota!=null?n.nota:Math.round(n.acertos/n.total*100)/10)}
+ return buscarTodasNotas().then(function(rows){
+  var h=window.__eadHash(rows);notas=rows;
+  if(h!==window.__eadHashNotas){window.__eadHashNotas=h;admRenderNotas()}
+  return rows;
+ }).catch(function(){
+  if(!notas.length&&$("admNotas"))$("admNotas").innerHTML='<p class="hint">⚠️ Não consegui ler as notas do servidor. Confira a internet e toque em Atualizar notas.</p>';
+  throw new Error("notas");
+ });
+};
+function notaDe(n){return Number(n.nota)||0}
 window.admRenderNotas=function(){
  var busca=($("admBuscaNota").value||"").trim().toLowerCase();
- var lista=notas.filter(function(n){return !busca||(n.aluno+" "+(n.login||"")).toLowerCase().indexOf(busca)>=0});
- if(!lista.length){$("admNotas").innerHTML='<p class="hint">Nenhuma nota ainda. Quando o funcionário enviar a avaliação pelo link, a nota dele aparece aqui.</p>';return}
- var h='<table class="notas"><tr><th>Funcionário</th><th>Nota</th><th>Acertos</th><th>Resultado</th><th>Data</th></tr>';
+ var lista=notas.filter(function(n){return !busca||(n.nome+" "+n.login+" "+n.treinamento+" "+n.curso).toLowerCase().indexOf(busca)>=0});
+ if(!lista.length){$("admNotas").innerHTML='<p class="hint">Nenhuma nota encontrada. Quando o funcionário enviar a avaliação, a nota aparece aqui, em qualquer treinamento.</p>';return}
+ var h='<div style="overflow:auto"><table class="notas"><tr><th>Funcionário</th><th>Treinamento</th><th>Nota</th><th>Acertos</th><th>Resultado</th><th>Data</th></tr>';
  lista.forEach(function(n){var d=n.criado_em?new Date(n.criado_em).toLocaleString("pt-BR"):"—";
-  h+="<tr><td><b>"+esc(n.aluno)+"</b>"+(n.login?"<br><span class='hint'>login: "+esc(n.login)+"</span>":"")+"</td><td><b>"+notaDe(n).toFixed(1).replace(".",",")+"</b></td><td>"+n.acertos+"/"+n.total+"</td><td>"+(n.aprovado?'<span class="pill ok">aprovado</span>':'<span class="pill no">não aprovado</span>')+"</td><td>"+esc(d)+"</td></tr>"});
- $("admNotas").innerHTML=h+"</table><p class='hint'>"+lista.length+" resultado(s). A nota mais recente de cada pessoa é a que está no topo da lista dela.</p>"};
+  h+="<tr><td><b>"+esc(n.nome)+"</b>"+(n.login?"<br><span class='hint'>login: "+esc(n.login)+"</span>":"")+"</td><td>"+esc(n.treinamento)+"</td><td><b>"+notaDe(n).toFixed(1).replace(".",",")+"</b></td><td>"+n.acertos+"/"+n.total+"</td><td>"+(n.aprovado?'<span class="pill ok">aprovado</span>':'<span class="pill no">não aprovado</span>')+"</td><td>"+esc(d)+"</td></tr>"});
+ $("admNotas").innerHTML=h+"</table></div><p class='hint'>"+lista.length+" resultado(s), de todos os treinamentos. O Excel baixa todas as notas, mesmo com a busca filtrando a tela.</p>"};
+/* Gerador .xlsx sem biblioteca externa: OpenXML + ZIP (STORE) no aparelho. */
+function xmlEsc(t){return String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function colLetra(n){var s="";n++;while(n>0){var m=(n-1)%26;s=String.fromCharCode(65+m)+s;n=Math.floor((n-1)/26)}return s}
+var CRC_TABELA=null;
+function crc32(bytes){
+ if(!CRC_TABELA){CRC_TABELA=[];for(var n=0;n<256;n++){var c=n;for(var k=0;k<8;k++)c=(c&1)?(0xEDB88320^(c>>>1)):(c>>>1);CRC_TABELA[n]=c>>>0}}
+ var crc=0xFFFFFFFF;for(var i=0;i<bytes.length;i++)crc=CRC_TABELA[(crc^bytes[i])&255]^(crc>>>8);
+ return (crc^0xFFFFFFFF)>>>0;
+}
+function zipStore(arquivos){
+ var enc=new TextEncoder(),partes=[],central=[],offset=0;
+ function u16(v){return [v&255,(v>>>8)&255]}function u32(v){return [v&255,(v>>>8)&255,(v>>>16)&255,(v>>>24)&255]}
+ arquivos.forEach(function(a){
+  var nome=enc.encode(a.nome),dados=(typeof a.dados==="string")?enc.encode(a.dados):a.dados,crc=crc32(dados);
+  var local=new Uint8Array([].concat(u32(0x04034b50),u16(20),u16(0x0800),u16(0),u16(0),u16(0),u32(crc),u32(dados.length),u32(dados.length),u16(nome.length),u16(0)));
+  partes.push(local,nome,dados);
+  central.push(new Uint8Array([].concat(u32(0x02014b50),u16(20),u16(20),u16(0x0800),u16(0),u16(0),u16(0),u32(crc),u32(dados.length),u32(dados.length),u16(nome.length),u16(0),u16(0),u16(0),u16(0),u32(0),u32(offset))),nome);
+  offset+=local.length+nome.length+dados.length;
+ });
+ var tamCentral=central.reduce(function(t,x){return t+x.length},0);
+ var fim=new Uint8Array([].concat(u32(0x06054b50),u16(0),u16(0),u16(arquivos.length),u16(arquivos.length),u32(tamCentral),u32(offset),u16(0)));
+ var tudo=partes.concat(central,[fim]),total=tudo.reduce(function(t,x){return t+x.length},0),saida=new Uint8Array(total),pos=0;
+ tudo.forEach(function(x){saida.set(x,pos);pos+=x.length});return saida;
+}
+function planilhaXml(linhas,larguras){
+ var cols=larguras.map(function(w,i){return '<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+w+'" customWidth="1"/>'}).join("");
+ var rows=linhas.map(function(linha,ri){
+  var celulas=linha.map(function(v,ci){
+   var ref=colLetra(ci)+(ri+1),estilo=ri===0?' s="1"':"";
+   if(v&&typeof v==="object"&&v.numero!=null)return '<c r="'+ref+'"'+(v.estilo?' s="'+v.estilo+'"':estilo)+'><v>'+v.numero+'</v></c>';
+   return '<c r="'+ref+'" t="inlineStr"'+estilo+'><is><t xml:space="preserve">'+xmlEsc(v)+'</t></is></c>';
+  }).join("");
+  return '<row r="'+(ri+1)+'"'+(ri===0?' ht="30" customHeight="1"':"")+'>'+celulas+'</row>';
+ }).join("");
+ var ultima=colLetra(Math.max(0,larguras.length-1))+Math.max(1,linhas.length);
+ return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+
+ '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'+
+ '<sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>'+
+ '<cols>'+cols+'</cols><sheetData>'+rows+'</sheetData><autoFilter ref="A1:'+ultima+'"/></worksheet>';
+}
+window.__eadCriarXlsx=function(abas){
+ var arquivos=[
+  {nome:"[Content_Types].xml",dados:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>'+abas.map(function(a,i){return '<Override PartName="/xl/worksheets/sheet'+(i+1)+'.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'}).join("")+'<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>'},
+  {nome:"_rels/.rels",dados:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'},
+  {nome:"xl/workbook.xml",dados:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>'+abas.map(function(a,i){return '<sheet name="'+xmlEsc(a.nome)+'" sheetId="'+(i+1)+'" r:id="rId'+(i+1)+'"/>'}).join("")+'</sheets></workbook>'},
+  {nome:"xl/_rels/workbook.xml.rels",dados:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+abas.map(function(a,i){return '<Relationship Id="rId'+(i+1)+'" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet'+(i+1)+'.xml"/>'}).join("")+'<Relationship Id="rId'+(abas.length+1)+'" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'},
+  {nome:"xl/styles.xml",dados:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="2"><numFmt numFmtId="164" formatCode="0.0"/><numFmt numFmtId="165" formatCode="0%"/></numFmts><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><color rgb="FFFFFFFF"/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF14532D"/><bgColor rgb="FF14532D"/></patternFill></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="4"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf><xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="165" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>'}
+ ];
+ abas.forEach(function(a,i){arquivos.push({nome:"xl/worksheets/sheet"+(i+1)+".xml",dados:planilhaXml(a.linhas,a.larguras)})});
+ return zipStore(arquivos);
+};
+function abasRelatorioNotas(lista){
+ var cab=["Nº","Nome completo","Login","Função","Empresa","Treinamento","Código do treinamento","Nota (0 a 10)","Acertos","Total de questões","Aproveitamento","Resultado","Tentativa","É a nota mais recente?","Data","Hora","Data e hora do registro","Situação do cadastro"];
+ var linhas=[cab];
+ lista.forEach(function(n,i){
+  var d=n.criado_em?new Date(n.criado_em):null,valida=d&&!isNaN(d);
+  linhas.push([{numero:i+1},n.nome,n.login,n.funcao,n.empresa,n.treinamento,n.curso,
+   {numero:Number(n.nota.toFixed(1)),estilo:2},{numero:n.acertos},{numero:n.total},
+   {numero:n.aproveitamento,estilo:3},n.aprovado?"Aprovado":"Não aprovado",{numero:n.tentativa||1},
+   n.maisRecente?"Sim":"Não",valida?d.toLocaleDateString("pt-BR"):"",valida?d.toLocaleTimeString("pt-BR"):"",
+   valida?d.toLocaleString("pt-BR"):"",n.cadastro]);
+ });
+ var porCurso={},porPessoa={};
+ lista.forEach(function(n){
+  var c=porCurso[n.treinamento]||(porCurso[n.treinamento]={treinamento:n.treinamento,total:0,aprovados:0,soma:0,pessoas:{}});
+  c.total++;c.soma+=n.nota;if(n.aprovado)c.aprovados++;c.pessoas[n.login||n.nome]=true;
+  var k=(n.login||n.nome),p=porPessoa[k]||(porPessoa[k]={nome:n.nome,login:n.login,funcao:n.funcao,empresa:n.empresa,total:0,ultimas:0,aprovadas:0,somaUltimas:0});
+  p.total++;if(n.maisRecente){p.ultimas++;p.somaUltimas+=n.nota;if(n.aprovado)p.aprovadas++}
+ });
+ var resumoCurso=[["Treinamento","Funcionários que fizeram","Avaliações enviadas","Aprovados","Não aprovados","Média das notas"]];
+ Object.keys(porCurso).sort().forEach(function(k){var c=porCurso[k];resumoCurso.push([c.treinamento,{numero:Object.keys(c.pessoas).length},{numero:c.total},{numero:c.aprovados},{numero:c.total-c.aprovados},{numero:Number((c.soma/c.total).toFixed(1)),estilo:2}])});
+ var resumoPessoa=[["Nome completo","Login","Função","Empresa","Avaliações enviadas","Treinamentos com nota","Aprovados na nota mais recente","Média da nota mais recente"]];
+ Object.keys(porPessoa).sort(function(a,b){return porPessoa[a].nome.localeCompare(porPessoa[b].nome,"pt-BR")}).forEach(function(k){var p=porPessoa[k];resumoPessoa.push([p.nome,p.login,p.funcao,p.empresa,{numero:p.total},{numero:p.ultimas},{numero:p.aprovadas},{numero:p.ultimas?Number((p.somaUltimas/p.ultimas).toFixed(1)):0,estilo:2}])});
+ return [
+  {nome:"Todas as notas",linhas:linhas,larguras:[6,34,16,24,24,48,30,13,10,16,15,15,11,20,13,11,22,24]},
+  {nome:"Resumo por treinamento",linhas:resumoCurso,larguras:[52,24,22,13,16,17]},
+  {nome:"Resumo por funcionário",linhas:resumoPessoa,larguras:[36,16,24,24,22,24,34,28]}
+ ];
+}
+window.__eadAbasRelatorioNotas=abasRelatorioNotas;
 window.admBaixarNotas=function(){
- if(!notas.length){alert("Nenhuma nota para baixar ainda.");return}
- var linhas=[["Nome","Login","Funcao","Empresa","Nota","Acertos","Total","Resultado","Data"]];
- notas.forEach(function(n){linhas.push([n.aluno,n.login||"",n.funcao||"",n.empresa||"",notaDe(n).toFixed(1).replace(".",","),n.acertos,n.total,n.aprovado?"Aprovado":"Nao aprovado",n.criado_em?new Date(n.criado_em).toLocaleString("pt-BR"):""])});
- var csv="\ufeff"+linhas.map(function(l){return l.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"'}).join(";")}).join("\r\n");
- var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
- a.download="notas-"+(window.__eadProjetoId||"treinamento")+".csv";a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},2000)};
+ var status=$("admNotasStatus");
+ if(status)status.textContent="Buscando todas as notas no servidor…";
+ return buscarTodasNotas().then(function(lista){
+  notas=lista;window.__eadHashNotas=window.__eadHash(lista);admRenderNotas();
+  if(!lista.length){if(status)status.textContent="";alert("Ainda não há nenhuma nota registrada para baixar.");return}
+  var bytes=window.__eadCriarXlsx(abasRelatorioNotas(lista));
+  var blob=new Blob([bytes],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});
+  var agora=new Date(),pad=function(v){return String(v).padStart(2,"0")};
+  var nome="relatorio-notas-ead-"+agora.getFullYear()+"-"+pad(agora.getMonth()+1)+"-"+pad(agora.getDate())+"-"+pad(agora.getHours())+pad(agora.getMinutes())+".xlsx";
+  var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=nome;a.style.display="none";
+  document.body.appendChild(a);a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},4000);
+  if(status)status.textContent="Excel gerado com "+lista.length+" nota(s), de todos os treinamentos.";
+ }).catch(function(){
+  if(status)status.textContent="Não consegui buscar as notas. Confira a internet e tente de novo.";
+  alert("Não consegui gerar o Excel porque as notas não foram lidas do servidor. Confira a internet e tente de novo. Nenhum relatório incompleto foi baixado.");
+ });
+};
 /* Tempo real v12: poll 4s visível + focus/pageshow/visibility/online.
    Admin: pessoas, notas e vídeos de outro aparelho aparecem sozinhos.
    Aluno/Datashow: vídeos novos aparecem sem recarregar (sem resetar o
