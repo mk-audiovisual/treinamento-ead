@@ -671,7 +671,7 @@ body.ead-admin .v24-selecao-bar{display:flex}
 .v27-tempo-escolha input[type=radio]{width:30px;height:30px;accent-color:#b45309;flex:0 0 auto}
 .v27-tempo-escolha input[type=number]{width:110px;font-size:20px;padding:10px}
 </style>
-<header><h1>🎓 Treinamento EAD <span class="badge">v37</span></h1><p>Escolha o treinamento e siga os passos 1, 2 e 3.</p></header>
+<header><h1>🎓 Treinamento EAD <span class="badge">v38</span></h1><p>Escolha o treinamento e siga os passos 1, 2 e 3.</p></header>
 <div class="topbar">
 <span class="quem" id="quemLogado"></span>
 <nav class="abas">
@@ -1956,7 +1956,7 @@ var __projBase=window.__eadProjetoId||"libero-seguranca-nts0392";
 var BASE_AULAS=(__projBase==="libero-seguranca-nts0392")?3:((__projBase==="resgate-na-vala"||__projBase==="checklist-obrasoft"||(__projBase.indexOf("nrs-saneamento-")===0||__projBase==="pae-mantiqueira-cacapava"))?1:0);
 /* v35 — apresentação completa: Líbero + Checklist + Resgate + NRs 1 a 4,
    em sequência, sem repetir o mesmo treinamento enviado pelo administrador. */
-var DS_ORDEM_NR=["nrs-saneamento-fundamentos","nrs-saneamento-maquinas-eletricidade","nrs-saneamento-confinado-altura","nrs-saneamento-higiene-via-clima"];
+var DS_ORDEM_NR=["nrs-saneamento-fundamentos","nrs-saneamento-maquinas-eletricidade","nrs-saneamento-confinado-altura","nrs-saneamento-higiene-via-clima","pae-mantiqueira-cacapava"];
 var dsPlaylist=[
  {titulo:"📽️ Aula 1 — Treinamento do Líbero de Segurança",src:"https://pxgseazqbdsiqinrosio.supabase.co/storage/v1/object/public/ead-videos/libero-seguranca/aula1-libero.mp4?v=36"},
  {titulo:"📽️ Aula 2 — Como preencher o checklist no Obrasoft",src:"https://pxgseazqbdsiqinrosio.supabase.co/storage/v1/object/public/ead-videos/checklist-obrasoft/aula2-checklist.mp4?v=36"},
@@ -2417,6 +2417,7 @@ function renderAulasExtras(){
   if(/checklist/.test(n)&&/obrasoft/.test(n))return "oficial:checklist-obrasoft";
   if(/resgate/.test(n)&&/vala/.test(n))return "oficial:resgate-na-vala";
   var m=n.match(/nrs? saneamento ([1-4])/);if(m)return "oficial:nrs-"+m[1];
+  if(/pae/.test(n)||/plano de atendimento emergencial/.test(n))return "oficial:pae";
   n=n.replace(/^(aula [0-9]+ )?(treinamento|curso)( (para|de|do|da|dos|das))? /,"").replace(/^(aula [0-9]+ )/, "").trim();
   return "titulo:"+n}
  var vistos={},titulosVistos={};
@@ -2786,6 +2787,7 @@ function aplicarProjeto(){
   if(/resgate/.test(n)&&/vala/.test(n))return "oficial:resgate-na-vala";
   if(/checklist/.test(n)&&/obrasoft/.test(n))return "oficial:checklist-obrasoft";
   var m=n.match(/nrs? saneamento ([1-4])/);if(m)return "oficial:nrs-"+m[1];
+  if(/pae/.test(n)||/plano de atendimento emergencial/.test(n))return "oficial:pae";
   n=n.replace(/^(treinamento|curso|aula)( (para|de|do|da|dos|das))? /,"").replace(/ (treinamento|curso)$/,"");
   return "nome:"+n}
  function nomeGenerico(x){
