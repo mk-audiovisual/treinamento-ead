@@ -671,7 +671,7 @@ body.ead-admin .v24-selecao-bar{display:flex}
 .v27-tempo-escolha input[type=radio]{width:30px;height:30px;accent-color:#b45309;flex:0 0 auto}
 .v27-tempo-escolha input[type=number]{width:110px;font-size:20px;padding:10px}
 </style>
-<header><h1>🎓 Treinamento EAD <span class="badge">v41</span></h1><p>Escolha o treinamento e siga os passos 1, 2 e 3.</p></header>
+<header><h1>🎓 Treinamento EAD <span class="badge">v42</span></h1><p>Escolha o treinamento e siga os passos 1, 2 e 3.</p></header>
 <div class="topbar">
 <span class="quem" id="quemLogado"></span>
 <nav class="abas">
@@ -731,6 +731,7 @@ body.ead-admin .v24-selecao-bar{display:flex}
 <button class="btn ok" onclick="admCriarProjeto()">➕ Criar projeto novo</button>
 <button class="btn" onclick="abrirModeloCert()">🏆 Certificado deste curso</button>
 <button class="btn sec" id="btnProjAtivo" onclick="admProjetoAtivo()">Esconder / mostrar projeto</button>
+<button class="btn danger" onclick="admApagarProjeto()">🗑️ Apagar este treinamento</button>
 <p class="hint" id="projMsg"></p>
 <h3>👥 Adicionar pessoas em massa</h3>
 <p class="hint">Cole <b>vários nomes de uma vez</b> (um por linha). O <b>login de cada um é o primeiro nome</b> (se repetir, o sistema diferencia com número: ex.: francisco, francisco2). Defina a <b>senha padrão</b> — vale para todos, inclusive quem já estava cadastrado — — ou senha própria de cada um escrevendo <b>Nome;senha</b> na linha —, <b>escolha os projetos aqui mesmo</b> e adicione todos de uma vez. Cada pessoa verá só os vídeos e o quiz dos projetos escolhidos.</p>
@@ -2871,6 +2872,22 @@ window.admProjetoAtivo=function(){
  .then(function(r){if(!r.ok)throw new Error("http");atual.ativo=novo;aplicarProjeto();
   $("projMsg").textContent=novo?"Projeto visível na lista de novo.":"Projeto escondido da lista (nada foi apagado)."})
  .catch(function(){alert("Não consegui alterar no servidor. Rode o schema-ead-v4.sql e confira a internet.")})};
+
+/* v42: administradora (ex.: Dani) apaga treinamento de verdade, igual ao mestre.
+   So aparece no painel admin (adminOk); aluno comum nao ve nem executa. */
+window.admApagarProjeto=function(){
+ if(!adminOk()){alert("Só administrador pode apagar treinamento.");return}
+ var atual=null;projetos.forEach(function(x){if(x.id===PROJ)atual=x});
+ if(!atual)return;
+ var conf=prompt("Apagar de vez o treinamento \u201c"+atual.nome+"\u201d?\n\nIsso apaga o projeto do servidor. Para confirmar, digite EXCLUIR:");
+ if(conf!=="EXCLUIR")return;
+ fetch(SB+"/rest/v1/ead_projetos?id=eq."+encodeURIComponent(PROJ),{method:"DELETE",headers:hdrs({Prefer:"return=minimal"})})
+ .then(function(r){if(!r.ok)throw new Error("http "+r.status);
+  projetos=projetos.filter(function(x){return x.id!==PROJ});
+  $("projMsg").textContent="🗑️ Treinamento \u201c"+atual.nome+"\u201d apagado.";
+  var prox=projetos.length?projetos[0].id:"libero-seguranca-nts0392";
+  setTimeout(function(){trocarProjeto(prox,"admin")},600)})
+ .catch(function(){alert("Não consegui apagar no servidor. Confira a internet e tente de novo. Se continuar, use Esconder projeto.")})};
 
 /* ----- Perguntas da avaliação deste projeto ----- */
 var perguntasHash="",perguntasPendentes=null;
