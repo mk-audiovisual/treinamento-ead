@@ -73,6 +73,31 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
+<script>
+/* v43 — ponte Servidor MK (pasta ead): principal; apoio só na falha.
+   Bucket ead-videos NÃO é apagado. Chave só do aparelho do administrador
+   (mk-casa-cfg-v1, uma vez); aluno nunca vê nem digita chave. */
+window.MK_EAD_BASE="https://servidor.mkaudiovisualoficial.com.br";
+window.mkEadCfg=function(){try{var c=JSON.parse(localStorage.getItem("mk-casa-cfg-v1")||"{}");return{url:String(c.url||window.MK_EAD_BASE).replace(/\/+$/,""),chave:c.chave||""}}catch(e){return{url:window.MK_EAD_BASE,chave:""}}};
+window.mkEadUrl=function(caminho){return window.mkEadCfg().url+"/midia/ead/"+String(caminho||"").replace(/^\/+/, "")};
+window.mkEadApoio=function(url){var m=String(url||"").match(/\/midia\/ead\/(.+)$/);return m?("https://pxgseazqbdsiqinrosio.supabase.co/storage/v1/object/public/ead-videos/"+m[1]):url};
+window.mkEadReescrever=function(url){var m=String(url||"").match(/\/storage\/v1\/object\/public\/ead-videos\/(.+)$/);return m?window.mkEadUrl(m[1].split("?")[0]):url};
+window.mkEadSubir=function(caminho,corpo,tipo){
+  var c=window.mkEadCfg();
+  if(!c.chave)return Promise.reject(new Error("sem-chave-servidor"));
+  return fetch(c.url+"/api/midia/ead?nome="+encodeURIComponent(caminho)+"&publico=1&sufixo=nao",
+    {method:"POST",headers:{"X-MK-Chave":c.chave,"Content-Type":tipo||"application/octet-stream"},body:corpo})
+   .then(function(r){if(!r.ok)throw new Error("servidor-mk "+r.status);return r.json().catch(function(){return{}})})
+   .then(function(j){return (j&&j.url)?j.url:window.mkEadUrl(caminho)});
+};
+/* leitura: servidor primeiro; se falhar, apoio antigo (nada apagado) */
+document.addEventListener("error",function(e){
+  var el=e.target;if(!el||!el.src)return;
+  if(el.dataset&&el.dataset.mkApoio)return;
+  var apoio=window.mkEadApoio(el.src);
+  if(apoio&&apoio!==el.src){el.dataset.mkApoio="1";el.src=apoio;if(el.load)try{el.load()}catch(_){}}
+},true);
+</script>
 </head>
 <body>
 <script>
@@ -671,7 +696,7 @@ body.ead-admin .v24-selecao-bar{display:flex}
 .v27-tempo-escolha input[type=radio]{width:30px;height:30px;accent-color:#b45309;flex:0 0 auto}
 .v27-tempo-escolha input[type=number]{width:110px;font-size:20px;padding:10px}
 </style>
-<header><h1>🎓 Treinamento EAD <span class="badge">v42</span></h1><p>Escolha o treinamento e siga os passos 1, 2 e 3.</p></header>
+<header><h1>🎓 Treinamento EAD <span class="badge">v43</span></h1><p>Escolha o treinamento e siga os passos 1, 2 e 3.</p></header>
 <div class="topbar">
 <span class="quem" id="quemLogado"></span>
 <nav class="abas">
@@ -708,7 +733,7 @@ body.ead-admin .v24-selecao-bar{display:flex}
 <button onclick="abrirConfig()">⚙️ Configurações</button>
 </div></section>
 <section class="card" id="secDatashow"><h2 id="dsTitulo">📽️ Apresentação — Líbero de Segurança</h2>
-<p id="dsPosicao">Vídeos em sequência: do primeiro ao último.</p><video playsinline id="dsVideo" controls preload="metadata" src="https://pxgseazqbdsiqinrosio.supabase.co/storage/v1/object/public/ead-videos/libero-seguranca/aula1-libero.mp4?v=36"></video>
+<p id="dsPosicao">Vídeos em sequência: do primeiro ao último.</p><video playsinline id="dsVideo" controls preload="metadata" src="https://servidor.mkaudiovisualoficial.com.br/midia/ead/libero-seguranca/aula1-libero.mp4?v=36"></video>
 <p><button class="btn ok" style="font-size:20px;padding:16px 22px" onclick="dsComecar()">▶️ Começar do primeiro vídeo</button> <button class="btn sec" onclick="dsAnterior()">⏮️ Anterior</button> <button class="btn sec" onclick="dsProximo()">⏭️ Próximo</button></p><div id="dsLista"></div><p>
 <button class="btn" onclick="dsAula(1)">▶️ Aula 1 — Treinamento do Líbero</button>
 <button class="btn" onclick="dsAula(2)">▶️ Aula 2 — Checklist no Obrasoft</button>
@@ -772,7 +797,7 @@ body.ead-admin .v24-selecao-bar{display:flex}
 <button class="btn ok" onclick="irDatashow()">📽️ Abrir apresentação (vídeos em sequência)</button>
 <button class="btn sec" onclick="copiarLink('datashow')">Copiar link da apresentação</button>
 <h3>🎬 Vídeos do curso (guardados no servidor)</h3>
-<p class="hint">O administrador pode adicionar mais vídeos quando quiser. O arquivo sobe para o <b>servidor (Supabase)</b> e o vídeo passa a reproduzir aqui no sistema — no celular, em qualquer aparelho e no Datashow — sem precisar publicar de novo.</p>
+<p class="hint">O administrador pode adicionar mais vídeos quando quiser. O arquivo sobe para o <b>Servidor MK</b> (pasta do EAD) e o vídeo passa a reproduzir aqui no sistema — no celular, em qualquer aparelho e no Datashow — sem precisar publicar de novo.</p>
 <div class="grid2">
 <div><label>Título do vídeo</label><input id="vidTitulo" placeholder="Ex.: Aula 3 — Sinais manuais"></div>
 <div><label>Descrição (opcional)</label><input id="vidDesc" placeholder="Sobre o que é este vídeo"></div>
@@ -781,7 +806,30 @@ body.ead-admin .v24-selecao-bar{display:flex}
 <input id="vidArquivo" type="file" accept="video/*">
 <button class="btn ok" id="btnAddVideo" onclick="admAdicionarVideo()">⬆️ Adicionar vídeo ao curso</button>
 <p class="hint" id="vidMsg"></p>
+<div class="card" style="margin:10px 0"><h3>🖥️ Servidor MK — vídeos e arquivos do EAD</h3>
+<p class="hint" id="eadSrvEstado">Conferindo ligação…</p>
+<p class="hint">Vídeo, foto e arquivo novos sobem primeiro para a pasta do EAD no Servidor MK e ficam hospedados lá. Se ele não responder, sobe pelo apoio antigo — nada é apagado de lá. A chave fica guardada só neste aparelho do administrador, uma vez; o aluno nunca vê.</p>
+<input type="password" id="eadSrvChave" placeholder="Chave do Servidor MK (só neste aparelho)" autocomplete="off" style="width:100%;padding:10px;margin:6px 0">
+<button class="btn ok" onclick="eadLigarServidor()">Ligar este aparelho ao Servidor MK</button></div>
 <div id="admVideos"><p class="hint">Carregando vídeos do servidor…</p></div>
+<script>
+window.eadLigarServidor=function(){
+ var chave=(document.getElementById("eadSrvChave").value||"").trim();
+ if(!chave){alert("Cole a chave do Servidor MK.");return}
+ fetch(window.MK_EAD_BASE+"/api/saude",{headers:{"X-MK-Chave":chave},cache:"no-store"})
+ .then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.json()})
+ .then(function(){localStorage.setItem("mk-casa-cfg-v1",JSON.stringify({url:window.MK_EAD_BASE,chave:chave}));
+  document.getElementById("eadSrvChave").value="";eadSrvMostrar();
+  alert("✅ Aparelho ligado ao Servidor MK. Os próximos vídeos sobem para lá.")})
+ .catch(function(){alert("Não ligou: confira a chave e se o Servidor MK está no ar.")})};
+window.eadSrvMostrar=function(){
+ var el=document.getElementById("eadSrvEstado");if(!el)return;
+ var c=window.mkEadCfg();
+ el.textContent=c.chave?"✅ Este aparelho está ligado: upload novo vai para o Servidor MK (pasta do EAD).":"⚠️ Este aparelho ainda não está ligado: upload novo vai pelo apoio antigo até ligar aqui uma vez.";
+ fetch(c.url+"/api/saude",{cache:"no-store"}).then(function(r){return r.ok?r.json():null})
+ .then(function(j){if(j)el.textContent+=(j.ok?" Servidor MK no ar.":"")}).catch(function(){el.textContent+=" Servidor MK não respondeu agora; o apoio segura."})};
+eadSrvMostrar();
+</script>
 <h4>✅ Selecionar vídeos já no servidor para este projeto</h4>
 <p class="hint">Marque os vídeos que fazem parte <b>deste projeto</b>. O mesmo vídeo pode estar em mais de um projeto; desmarcar tira só deste projeto, sem apagar do servidor.</p>
 <div id="admVideosSelecionar"><p class="hint">Carregando…</p></div>
@@ -849,15 +897,15 @@ body.ead-admin .v24-selecao-bar{display:flex}
 <div class="bar"><i id="prog"></i></div><p class="hint" id="progTxt"></p></section>
 
 <section class="card so-curso" id="secAula1"><h2>▶️ Aula 1 — Treinamento do Líbero de Segurança (13min46s)</h2>
-<video playsinline id="v1" controls preload="metadata" src="https://pxgseazqbdsiqinrosio.supabase.co/storage/v1/object/public/ead-videos/libero-seguranca/aula1-libero.mp4?v=36"></video>
+<video playsinline id="v1" controls preload="metadata" src="https://servidor.mkaudiovisualoficial.com.br/midia/ead/libero-seguranca/aula1-libero.mp4?v=36"></video>
 <button class="btn ok" onclick="marcar('aula1')">✅ Marcar aula 1 como assistida</button></section>
 
 <section class="card so-curso" id="secAula2"><h2>▶️ Aula 2 — Como preencher o checklist no Obrasoft (5min04s)</h2>
-<video playsinline id="v2" controls preload="metadata" src="https://pxgseazqbdsiqinrosio.supabase.co/storage/v1/object/public/ead-videos/checklist-obrasoft/aula2-checklist.mp4?v=36"></video>
+<video playsinline id="v2" controls preload="metadata" src="https://servidor.mkaudiovisualoficial.com.br/midia/ead/checklist-obrasoft/aula2-checklist.mp4?v=36"></video>
 <button class="btn ok" onclick="marcar('aula2')">✅ Marcar aula 2 como assistida</button></section>
 
 <section class="card so-curso" id="secAula3"><h2>▶️ Aula 3 — Resgate na vala (4min22s)</h2>
-<video playsinline id="v3" controls preload="metadata" src="https://pxgseazqbdsiqinrosio.supabase.co/storage/v1/object/public/ead-videos/resgate-na-vala/aula3-resgate-vala.mp4?v=36"></video>
+<video playsinline id="v3" controls preload="metadata" src="https://servidor.mkaudiovisualoficial.com.br/midia/ead/resgate-na-vala/aula3-resgate-vala.mp4?v=36"></video>
 <button class="btn ok" onclick="marcar('aula3')">✅ Marcar aula 3 como assistida</button></section>
 
 <section class="card so-curso" id="secAulaNR" style="display:none"><h2 id="aulaNRTitulo">▶️ Vídeo do treinamento</h2>
@@ -1003,9 +1051,9 @@ var PERGUNTAS_CHECKLIST=[
 ["Sem içamento no dia, na PT de içamento marca-se:",["Atende sem foto","Não se Aplica e comenta N/A","Deixa em branco","Atende com foto antiga"],1,"Havendo içamento: Atende com as fotos da PT."],
 ["Havendo rede de gás na identificação de interferências:",["Ignorar","Anexar o chamado da concessionária (obrigatório) e foto das demarcações","Só comentar","Marcar Não se Aplica"],1,"Com gás, o chamado da concessionária é obrigatório."],
 ["Para finalizar o checklist, o correto é:",["Só salvar","Assinar com o dedo, digitar nome completo, salvar, Salvar novamente e Sincronizar Agora","Enviar sem assinar","Fechar sem sincronizar"],1,"Depois, solicitar aprovação com número da frente, nome do Líbero e ID da frente."]];
-var PROJETOS_NR={"sabesp-anexo3-orientacoes-emergencia": {"nome": "Sabesp — Anexo III: Orientações de Emergência", "descricao": "Orientações de Emergência da Sabesp (Anexo III, PE-PESSOAS0013 V.1): os 5 passos gerais — comunicação e alerta, abandono seguro, primeiros socorros, equipamentos de emergência e retorno à normalidade — e as atenções de Manutenção Eletromecânica, Laboratório e Estação de Tratamento de Água com cloro gás, com telefones úteis. Avaliação própria de 10 perguntas logo abaixo do vídeo e PDF abaixo da avaliação.", "video": "https://pxgseazqbdsiqinrosio.supabase.co/storage/v1/object/public/ead-videos/sabesp-anexo3/sabesp-anexo3-orientacoes-emergencia.mp4?v=41"}, "pae-mantiqueira-cacapava": {"nome": "PAE — Plano de Atendimento Emergencial Mantiqueira Caçapava", "descricao": "Plano de Atendimento Emergencial da obra Mantiqueira, Caçapava (REP Engenharia): situações críticas, responsabilidades, abandono de área, níveis de emergência, cenários, primeiros socorros, telefones e Pronto Socorro FUSAM. Avaliação própria de 10 perguntas logo abaixo do vídeo e PDF do plano abaixo da avaliação.", "video": "https://pxgseazqbdsiqinrosio.supabase.co/storage/v1/object/public/ead-videos/pae-mantiqueira/pae-mantiqueira-cacapava.mp4?v=40"}, "nrs-saneamento-fundamentos": {"nome": "NRs Saneamento 1 — Fundamentos, NR-01, NR-06, NR-18 e escavações", "descricao": "Objetivos, riscos comuns, gerenciamento de riscos, EPI, segurança na construção e cuidados em escavações e valas (slides 1 a 7). Avaliação própria de 10 perguntas logo abaixo do vídeo e PDF abaixo da avaliação.", "video": "https://pxgseazqbdsiqinrosio.supabase.co/storage/v1/object/public/ead-videos/nrs-saneamento/nrs-saneamento-fundamentos.mp4?v=36"}, "nrs-saneamento-maquinas-eletricidade": {"nome": "NRs Saneamento 2 — NR-12, NR-10, soldagem e eletrofusão", "descricao": "Máquinas e equipamentos, segurança em eletricidade, soldagem e eletrofusão (slides 8 a 10). Avaliação própria de 10 perguntas logo abaixo do vídeo e PDF abaixo da avaliação.", "video": "https://pxgseazqbdsiqinrosio.supabase.co/storage/v1/object/public/ead-videos/nrs-saneamento/nrs-saneamento-maquinas-eletricidade.mp4?v=36"}, "nrs-saneamento-confinado-altura": {"nome": "NRs Saneamento 3 — NR-33 e NR-35", "descricao": "Espaços confinados e trabalho em altura (slides 11 e 12). Avaliação própria de 10 perguntas logo abaixo do vídeo e PDF abaixo da avaliação.", "video": "https://pxgseazqbdsiqinrosio.supabase.co/storage/v1/object/public/ead-videos/nrs-saneamento/nrs-saneamento-confinado-altura.mp4?v=36"}, "nrs-saneamento-higiene-via-clima": {"nome": "NRs Saneamento 4 — Higiene, via pública, parada e responsabilidades", "descricao": "Higiene ocupacional com esgoto e produtos químicos, via pública e clima, quando parar, responsabilidades e verificação de aprendizagem (slides 13 a 18). Avaliação própria de 10 perguntas logo abaixo do vídeo e PDF abaixo da avaliação.", "video": "https://pxgseazqbdsiqinrosio.supabase.co/storage/v1/object/public/ead-videos/nrs-saneamento/nrs-saneamento-higiene-via-clima.mp4?v=36"}};
+var PROJETOS_NR={"sabesp-anexo3-orientacoes-emergencia": {"nome": "Sabesp — Anexo III: Orientações de Emergência", "descricao": "Orientações de Emergência da Sabesp (Anexo III, PE-PESSOAS0013 V.1): os 5 passos gerais — comunicação e alerta, abandono seguro, primeiros socorros, equipamentos de emergência e retorno à normalidade — e as atenções de Manutenção Eletromecânica, Laboratório e Estação de Tratamento de Água com cloro gás, com telefones úteis. Avaliação própria de 10 perguntas logo abaixo do vídeo e PDF abaixo da avaliação.", "video": "https://servidor.mkaudiovisualoficial.com.br/midia/ead/sabesp-anexo3/sabesp-anexo3-orientacoes-emergencia.mp4?v=41"}, "pae-mantiqueira-cacapava": {"nome": "PAE — Plano de Atendimento Emergencial Mantiqueira Caçapava", "descricao": "Plano de Atendimento Emergencial da obra Mantiqueira, Caçapava (REP Engenharia): situações críticas, responsabilidades, abandono de área, níveis de emergência, cenários, primeiros socorros, telefones e Pronto Socorro FUSAM. Avaliação própria de 10 perguntas logo abaixo do vídeo e PDF do plano abaixo da avaliação.", "video": "https://servidor.mkaudiovisualoficial.com.br/midia/ead/pae-mantiqueira/pae-mantiqueira-cacapava.mp4?v=40"}, "nrs-saneamento-fundamentos": {"nome": "NRs Saneamento 1 — Fundamentos, NR-01, NR-06, NR-18 e escavações", "descricao": "Objetivos, riscos comuns, gerenciamento de riscos, EPI, segurança na construção e cuidados em escavações e valas (slides 1 a 7). Avaliação própria de 10 perguntas logo abaixo do vídeo e PDF abaixo da avaliação.", "video": "https://servidor.mkaudiovisualoficial.com.br/midia/ead/nrs-saneamento/nrs-saneamento-fundamentos.mp4?v=36"}, "nrs-saneamento-maquinas-eletricidade": {"nome": "NRs Saneamento 2 — NR-12, NR-10, soldagem e eletrofusão", "descricao": "Máquinas e equipamentos, segurança em eletricidade, soldagem e eletrofusão (slides 8 a 10). Avaliação própria de 10 perguntas logo abaixo do vídeo e PDF abaixo da avaliação.", "video": "https://servidor.mkaudiovisualoficial.com.br/midia/ead/nrs-saneamento/nrs-saneamento-maquinas-eletricidade.mp4?v=36"}, "nrs-saneamento-confinado-altura": {"nome": "NRs Saneamento 3 — NR-33 e NR-35", "descricao": "Espaços confinados e trabalho em altura (slides 11 e 12). Avaliação própria de 10 perguntas logo abaixo do vídeo e PDF abaixo da avaliação.", "video": "https://servidor.mkaudiovisualoficial.com.br/midia/ead/nrs-saneamento/nrs-saneamento-confinado-altura.mp4?v=36"}, "nrs-saneamento-higiene-via-clima": {"nome": "NRs Saneamento 4 — Higiene, via pública, parada e responsabilidades", "descricao": "Higiene ocupacional com esgoto e produtos químicos, via pública e clima, quando parar, responsabilidades e verificação de aprendizagem (slides 13 a 18). Avaliação própria de 10 perguntas logo abaixo do vídeo e PDF abaixo da avaliação.", "video": "https://servidor.mkaudiovisualoficial.com.br/midia/ead/nrs-saneamento/nrs-saneamento-higiene-via-clima.mp4?v=36"}};
 var PERGUNTAS_NR={"sabesp-anexo3-orientacoes-emergencia": [["Qual é o primeiro passo das Orientações de Emergência?", ["Abandono seguro", "Comunicação e alerta: informar os responsáveis pelo local e, se necessário, ligar para os serviços de emergência", "Retorno à normalidade", "Uso de extintor"], 1, "Passo 1: comunicação e alerta."], ["No abandono seguro, o correto é:", ["Usar o elevador para sair mais rápido", "Seguir as rotas de fuga sinalizadas até o ponto de encontro e não usar elevadores em incêndio ou falha elétrica", "Cada um sair por onde quiser", "Voltar para buscar objetos pessoais"], 1, "Rotas sinalizadas, ponto de encontro e nada de elevador."], ["Havendo vítimas, nos primeiros socorros deve-se:", ["Movimentar os feridos imediatamente", "Acionar imediatamente o atendimento médico e não movimentar feridos, salvo perigo iminente", "Esperar o fim do turno", "Dar água e mandar voltar ao trabalho"], 1, "Acionar atendimento médico e não movimentar, salvo perigo iminente."], ["O extintor em princípio de incêndio deve ser usado:", ["Por qualquer pessoa, sempre", "Apenas por quem tem conhecimento e treinamento; caso contrário, afastar-se e aguardar brigadistas ou bombeiros", "Somente pelo visitante", "Nunca, em nenhuma situação"], 1, "Só com conhecimento e treinamento para operá-lo."], ["Quando é permitido retornar à edificação?", ["Assim que a fumaça diminuir", "Somente após a liberação oficial das autoridades competentes", "Para buscar objetos pessoais, rapidamente", "Quando o brigadista sair do local"], 1, "Retorno só com liberação oficial; nunca voltar por objetos pessoais."], ["Em acidente em espaço confinado, o correto é:", ["Entrar imediatamente para socorrer", "Não entrar, acionar a brigada, informar o local exato e deixar atuar só equipes treinadas e autorizadas", "Entrar com uma corda comum", "Desligar a ventilação e entrar"], 1, "Não entrar; brigada e equipes treinadas e autorizadas."], ["Em acidente com eletricidade, deve-se:", ["Tocar na vítima para afastá-la", "Não tocar na vítima, afastar as pessoas, desligar a fonte de energia se possível, acionar o socorro e sinalizar", "Jogar água no local", "Continuar o serviço normalmente"], 1, "Não tocar na vítima e desligar a fonte, se possível."], ["Em acidente com animal peçonhento, o correto é:", ["Cortar e sugar o local da picada", "Manter a vítima calma, não cortar nem sugar a picada, levá-la ao hospital e informar o animal, se possível", "Fazer torniquete apertado", "Passar pó de café na picada"], 1, "Calma, sem cortar/sugar, hospital e informar o animal."], ["Em vazamento de cloro gás na ETA, deve-se:", ["Ir no sentido do vento inalando vapores", "Afastar-se no sentido contrário ao vento, evitar inalar vapores, faíscas, chamas e celulares, isolar e aguardar a liberação", "Usar o celular ao lado do vazamento para filmar", "Tocar nos resíduos contaminados"], 1, "Sentido contrário ao vento, sem faíscas/celulares, isolar e aguardar."], ["Quais são os telefones do SAMU e dos Bombeiros no documento?", ["SAMU 190 e Bombeiros 192", "SAMU 192 e Bombeiros 193", "SAMU 193 e Bombeiros 199", "SAMU 199 e Bombeiros 190"], 1, "SAMU 192 e Bombeiros 193."]], "pae-mantiqueira-cacapava": [["Qual é a finalidade do Plano de Atendimento Emergencial (PAE)?",["Aumentar a produção da obra","Atender qualquer situação anormal com vítimas, danos materiais ou ao meio ambiente, interrompendo ou minimizando os danos","Substituir o DDS diário","Dispensar o uso de EPI"],1,"O PAE atende situações anormais e busca interromper ou minimizar os danos."],["Quais são situações críticas previstas no PAE?",["Apenas chuva leve","Incêndios e explosões, vazamento de GLP, fenômenos naturais e acidentes graves","Somente falta de material","Atraso de fornecedor"],1,"Incêndio/explosão, GLP, fenômenos naturais e acidentes graves são situações críticas."],["Qual é a sequência geral de emergência?",["Correr sem avisar ninguém","Detecção, isolamento e comunicação com líderes, identificação do cenário, primeiros socorros ou abandono e verificação da eficácia","Esperar o fim do turno","Fotografar e ir embora"],1,"Detecção, isolamento/comunicação, cenário, socorro/abandono e verificação."],["Em incêndio, desmoronamento ou curto-circuito, qual telefone deve ser acionado imediatamente?",["190","192","193 - Corpo de Bombeiros","199"],2,"Incêndio, desmoronamento e curto-circuito: Corpo de Bombeiros, 193."],["Na evacuação da área, como todos devem sair e quando podem retornar?",["Correndo e gritando; retornar quando quiser","Sem pânico, de forma ordenada até o ponto de encontro; retorno somente após liberação da brigada","Cada um para sua casa; sem conferência","De carro pela vala"],1,"Saída ordenada ao ponto de encontro e retorno só com liberação da brigada."],["Uma emergência que exige Bombeiros, Defesa Civil ou hospital, mas restrita ao nível local, é de qual nível?",["Nível 1 - controlada internamente","Nível 2 - utilizar recursos externos","Nível 3 - excede o empreendimento","Não é emergência"],1,"Nível 2 requer recursos externos locais."],["Em acidente em trabalho em altura, o que deve ser feito com a vítima?",["Mover a vítima rapidamente de qualquer jeito","Não mover a vítima, controlar hemorragias e monitorar respiração e pulso até o resgate","Levantar a vítima para caminhar","Dar água e mandar voltar ao trabalho"],1,"Não mover, controlar hemorragia e monitorar até a chegada do resgate."],["No ataque de animal peçonhento, qual conduta é correta?",["Fazer torniquete e cortar o local","Passar pó de café na picada","Lavar com água e sabão, manter a pessoa deitada com o membro picado elevado e buscar atendimento","Mandar a pessoa correr para o hospital"],2,"Lavar, deitar com membro elevado; torniquete, incisão e substâncias são proibidos."],["Para combater um princípio de incêndio com extintor, como atacar o fogo?",["Contra o vento, no topo das chamas","No sentido do vento, atacando a base do fogo com jato em leque e conferindo se não houve reignição","De costas para o fogo","Jogando água em qualquer incêndio elétrico"],1,"Sentido do vento, base do fogo, jato em leque e verificar reignição."],["Qual é o pronto socorro de urgência e emergência indicado no PAE e o telefone do SAMU?",["Pronto Socorro FUSAM, em Caçapava; SAMU 192","Qualquer farmácia; SAMU 190","Hospital em outro estado; SAMU 193","Não há hospital indicado"],0,"Pronto Socorro FUSAM, Av. Cel. Manoel Inocêncio, 55, Caçapava; SAMU 192."]], "nrs-saneamento-confinado-altura": [["Todo poço de visita é automaticamente espaço confinado?", ["Sim, sempre", "Não; é preciso avaliar os critérios da NR-33", "Só à noite", "Só se tiver água"], 1, "Avaliar os critérios da NR-33."], ["Caracterizado espaço confinado, a entrada depende de:", ["Vontade da equipe", "Avaliação, cadastro, PET e medidas previstas", "Somente capacete", "Apenas uma escada"], 1, "Entrada condicionada a avaliação, cadastro, PET e medidas."], ["Quais funções devem ser definidas na NR-33?", ["Supervisor de entrada, vigia e trabalhador autorizado", "Somente vigia", "Somente encarregado", "Nenhuma"], 0, "As três funções constam no slide."], ["A atmosfera do espaço confinado deve ter:", ["Avaliação e monitoramento conforme procedimento", "Apenas teste pelo cheiro", "Nenhuma verificação", "Ventilação com oxigênio puro"], 0, "Avaliação e monitoramento atmosférico conforme procedimento."], ["Antes da entrada em espaço confinado, manter:", ["Comunicação, meios de resgate e equipe preparada", "Somente uma corda comum", "A área aberta ao público", "Nenhum vigia"], 0, "Comunicação, resgate e equipe preparada antes da entrada."], ["Entrar para resgatar alguém sem procedimento, equipe e proteção é:", ["Permitido se for rápido", "Proibido", "Obrigatório", "Permitido sem vigia"], 1, "É proibido entrar para resgatar sem procedimento, equipe e proteção adequados."], ["A NR-35 se aplica ao trabalho:", ["Em qualquer altura sem risco", "Acima de 2 m do nível inferior quando houver risco de queda", "Somente em telhado", "Abaixo do solo"], 1, "Critério apresentado: acima de 2 m com risco de queda."], ["No trabalho em altura, priorizar:", ["Improviso", "Proteção coletiva e prevenção de quedas", "Trabalhar sem ancoragem", "Pressa"], 1, "Planejar e priorizar proteção coletiva e prevenção."], ["Antes de usar sistema de proteção em altura, inspecionar:", ["Sistema, ancoragens, cinturão e conectores", "Somente as botas", "Nada", "Apenas o capacete"], 0, "Inspeção completa antes do uso."], ["Em condição climática que comprometa a segurança em altura:", ["Continuar normalmente", "Não trabalhar", "Retirar o cinturão", "Trabalhar sozinho"], 1, "Não trabalhar nessa condição e prever emergência/resgate."]], "nrs-saneamento-fundamentos": [["Qual é um objetivo do treinamento de NRs em obras de saneamento?", ["Acelerar a obra sem parar", "Reconhecer riscos e saber quando parar e comunicar à liderança", "Substituir a APR", "Eliminar o uso de EPI"], 1, "O material orienta reconhecer riscos, EPIs, sinalização, parada e APR/PGR/PT."], ["Qual risco está ligado a escavações e valas?", ["Soterramento, queda e instabilidade do solo", "Somente ruído", "Somente insolação", "Nenhum risco"], 0, "Escavações envolvem soterramento, queda, solo instável e interferências enterradas."], ["Segundo a NR-01 apresentada, o PGR deve:", ["Ser apenas arquivado", "Identificar perigos, avaliar riscos e definir medidas de prevenção", "Substituir a liderança", "Valer só para escritório"], 1, "Essa é a função do PGR no slide da NR-01."], ["Antes de iniciar a atividade, o trabalhador deve conhecer:", ["Somente o horário", "Atividade, APR, riscos e controles previstos", "Somente o nome do encarregado", "Apenas o caminho da obra"], 1, "Conhecer atividade, APR, riscos e controles antes de iniciar."], ["Sobre EPI na NR-06, o correto é:", ["Usar qualquer EPI disponível", "Usar EPI adequado ao risco e com CA, quando aplicável", "EPI dispensa proteção coletiva", "EPI danificado pode ser usado"], 1, "EPI adequado, com CA quando aplicável, inspecionado e conservado."], ["O EPI substitui proteção coletiva, isolamento, procedimento ou treinamento?", ["Sim, sempre", "Só em vala", "Não substitui", "Só com colete refletivo"], 2, "O slide afirma expressamente que não substitui."], ["Na NR-18, a frente de serviço deve estar:", ["Aberta ao público", "Organizada, sinalizada, isolada e com circulação segura", "Sem sinalização para fluir", "Com materiais obstruindo a passagem"], 1, "Organização, sinalização, isolamento e circulação segura."], ["Quando interromper e reavaliar o serviço em escavação?", ["Chuva, erosão, trincas, desmoronamento ou alteração do solo", "Somente no fim do turno", "Quando a máquina estiver nova", "Nunca"], 0, "Essas condições exigem interrupção e reavaliação."], ["Antes de escavar, é essencial identificar:", ["Interferências subterrâneas", "Apenas o clima do dia seguinte", "Somente o material de reposição", "Nada, se conhecer a rua"], 0, "Identificar interferências subterrâneas antes de escavar."], ["Quem pode entrar em vala?", ["Qualquer pessoa da equipe", "Somente com liberação, avaliação e medidas de proteção definidas", "Quem tiver pressa", "Somente sem EPI"], 1, "Ninguém entra sem liberação, avaliação e proteção definidas."]], "nrs-saneamento-higiene-via-clima": [["Com esgoto e águas contaminadas, deve-se:", ["Ter contato direto", "Evitar contato direto e usar luvas/vestimentas adequadas", "Comer na área contaminada", "Levar EPI sujo para casa"], 1, "Evitar contato, proteger ferimentos e higienizar as mãos."], ["Em área contaminada, é proibido pelo material:", ["Higienizar as mãos", "Comer, beber ou fumar", "Usar luvas", "Cobrir ferimentos"], 1, "Não comer, beber ou fumar em áreas contaminadas."], ["Sobre produtos químicos, conhecer e seguir:", ["Somente a cor da embalagem", "FDS, rótulo, armazenamento e orientação", "Apenas o preço", "Nada"], 1, "Conhecer a FDS e seguir rótulo/armazenamento/orientação."], ["Em respingo nos olhos/pele ou exposição acidental:", ["Ignorar", "Seguir procedimento de emergência e comunicar imediatamente", "Continuar até o fim do turno", "Esconder do encarregado"], 1, "Emergência e comunicação imediata."], ["Em via pública, a sinalização e o isolamento devem seguir:", ["Plano aprovado e condições do local", "Improviso da equipe", "Somente um cone", "Nenhum plano"], 0, "Conforme plano aprovado e condições locais, com alta visibilidade e pedestres protegidos."], ["Chuva, alagamento, raios ou baixa visibilidade criando risco exigem:", ["Continuar igual", "Suspender ou reavaliar as atividades", "Retirar sinalização", "Liberar escavação sem avaliação"], 1, "Suspender ou reavaliar quando criarem risco."], ["Qual situação exige parar imediatamente?", ["Água entrando na vala, trincas ou rede não identificada", "Frente sinalizada e liberada", "Equipe com EPI completo", "Comunicação funcionando"], 0, "São exemplos expressos de parada imediata."], ["Ao identificar condição insegura, o correto é:", ["Continuar e avisar depois", "Parar, afastar-se da zona de perigo e comunicar encarregado/Segurança", "Entrar na área isolada", "Retomar sem liberação"], 1, "Parar, afastar-se sem se expor, avisar e só retomar após reavaliação/liberação."], ["Responsabilidade de cada trabalhador inclui:", ["Operar sem autorização", "Cumprir procedimentos/APR/PT, usar e conservar EPI e comunicar perigos", "Ignorar desvios", "Não sinalizar a área"], 1, "Procedimentos, EPI, organização e comunicação de perigos/incidentes."], ["Diante de risco grave e iminente, o trabalhador pode:", ["Continuar por urgência", "Interromper a atividade e comunicar a liderança", "Esconder o risco", "Trabalhar sozinho"], 1, "Direito de interromper diante de risco grave e iminente, comunicando a liderança."]], "nrs-saneamento-maquinas-eletricidade": [["Quem pode operar máquina ou equipamento?", ["Qualquer colaborador experiente", "Somente trabalhador capacitado, autorizado e designado", "Quem estiver perto", "Somente o ajudante"], 1, "Capacitação, autorização e designação são exigidas."], ["Na inspeção pré-uso da máquina, verificar:", ["Freios, buzina, alarmes, pneus/esteiras, comandos e vazamentos", "Somente a pintura", "Somente o combustível", "Nada"], 0, "Esses itens constam no slide da NR-12."], ["Durante a operação, as pessoas devem ficar:", ["No raio de giro", "Nos pontos cegos", "Fora do raio de giro e dos pontos cegos", "Atrás da máquina"], 2, "Manter pessoas fora do raio de giro e pontos cegos."], ["Se operador e sinaleiro perderem contato visual:", ["Continuar devagar", "Parar", "Acelerar para terminar", "Trocar de operador em movimento"], 1, "Comunicação combinada e parada ao perder contato visual."], ["É permitido retirar proteções ou neutralizar dispositivos da máquina?", ["Sim, para ganhar tempo", "Não", "Só na limpeza", "Só com a máquina ligada"], 1, "Não retirar proteções nem neutralizar dispositivos; limpeza/manutenção sem energia ativa."], ["Serviços elétricos devem ser feitos por:", ["Qualquer trabalhador", "Trabalhadores qualificados/capacitados e autorizados conforme a NR-10", "Somente visitantes", "Quem tiver luva comum"], 1, "Qualificação/capacitação e autorização conforme NR-10."], ["Antes de intervir em eletricidade, priorizar:", ["Improvisar emenda", "Desenergização e medidas formais de controle", "Usar cabo molhado", "Trabalhar mais rápido"], 1, "Priorizar desenergização e controle formal."], ["Cabos, plugues e equipamentos elétricos devem ser:", ["Usados mesmo danificados", "Inspecionados, incluindo aterramento e proteção", "Molhados para resfriar", "Emendados de qualquer forma"], 1, "Inspecionar cabos, plugues, conexões, aterramento e proteção."], ["Antes de soldar ou fazer eletrofusão, verificar:", ["Autorização, APR e condições do local", "Somente a cor do tubo", "Nada", "Apenas o horário"], 0, "Autorização, APR e condições do local antes de iniciar."], ["Após a soldagem, deve-se:", ["Ir embora imediatamente", "Verificar a área para focos de aquecimento ou princípio de incêndio", "Cobrir com material combustível", "Desligar a sinalização"], 1, "Verificação final da área é exigida no material."]]};
-var PDF_NR="https://pxgseazqbdsiqinrosio.supabase.co/storage/v1/object/public/ead-videos/nrs-saneamento/treinamento-nrs-saneamento-mrrt.pdf";
+var PDF_NR="https://servidor.mkaudiovisualoficial.com.br/midia/ead/nrs-saneamento/treinamento-nrs-saneamento-mrrt.pdf";
 if(PERGUNTAS_NR[CURSO])PERGUNTAS=PERGUNTAS_NR[CURSO];
 if(CURSO==="resgate-na-vala")PERGUNTAS=PERGUNTAS_RESGATE;
 if(CURSO==="checklist-obrasoft")PERGUNTAS=PERGUNTAS_CHECKLIST;
@@ -1589,30 +1637,23 @@ function certDataUrlParaBlob(dataUrl){
  return new Blob([arr],{type:mime});
 }
 function certCaminhoRemoto(ext){return "certificados/"+CURSO+"/modelo."+ext}
+async function certSubir(caminho,corpo,tipo){
+ try{return await window.mkEadSubir(caminho,corpo,tipo)}catch(e){
+  var r=await fetch(SB_URL+"/storage/v1/object/ead-videos/"+caminho,{method:"POST",
+   headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"x-upsert":"true","Content-Type":tipo},body:corpo});
+  if(!r.ok)throw new Error("upload "+caminho+" "+r.status);
+  return SB_URL+"/storage/v1/object/public/ead-videos/"+caminho}}
 async function certEnviarRemoto(){
- var base=SB_URL+"/storage/v1/object/ead-videos/";
- var headers={apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"x-upsert":"true"};
  if(certModelo.imagem){
-  var r1=await fetch(base+certCaminhoRemoto("jpg"),{method:"POST",
-   headers:Object.assign({},headers,{"Content-Type":"image/jpeg"}),
-   body:certDataUrlParaBlob(certModelo.imagem)});
-  if(!r1.ok)throw new Error("upload imagem "+r1.status);
-  certModelo.imagemUrl=SB_URL+"/storage/v1/object/public/ead-videos/"+certCaminhoRemoto("jpg");
+  certModelo.imagemUrl=await certSubir(certCaminhoRemoto("jpg"),certDataUrlParaBlob(certModelo.imagem),"image/jpeg");
  }
  if(certModelo.desenho.logo){
-  var rl=await fetch(base+"certificados/"+CURSO+"/logo.png",{method:"POST",
-   headers:Object.assign({},headers,{"Content-Type":"image/png"}),
-   body:certDataUrlParaBlob(certModelo.desenho.logo)});
-  if(!rl.ok)throw new Error("upload logo "+rl.status);
-  certModelo.desenho.logoUrl=SB_URL+"/storage/v1/object/public/ead-videos/certificados/"+CURSO+"/logo.png";
+  certModelo.desenho.logoUrl=await certSubir("certificados/"+CURSO+"/logo.png",certDataUrlParaBlob(certModelo.desenho.logo),"image/png");
  }
  var desenhoSync=Object.assign({},certModelo.desenho);delete desenhoSync.logo;
  var payload={tipo:certModelo.tipo,imagemUrl:certModelo.imagemUrl,nomeArquivo:certModelo.nomeArquivo,
   desenho:desenhoSync,campos:certModelo.campos,atualizadoEm:certModelo.atualizadoEm,projeto:CURSO};
- var r2=await fetch(base+certCaminhoRemoto("json"),{method:"POST",
-  headers:Object.assign({},headers,{"Content-Type":"application/json"}),
-  body:JSON.stringify(payload)});
- if(!r2.ok)throw new Error("upload json "+r2.status);
+ await certSubir(certCaminhoRemoto("json"),JSON.stringify(payload),"application/json");
 }
 window.salvarModeloCertificado=async function(){
  certModelo.atualizadoEm=Date.now();
@@ -1638,8 +1679,9 @@ async function certImagemUrlParaDataUrl(url){
 async function certCarregarRemoto(){
  if(certModeloSujo||certArrastando||navigator.onLine===false)return;
  try{
-  var url=SB_URL+"/storage/v1/object/public/ead-videos/"+certCaminhoRemoto("json")+"?t="+Date.now();
-  var r=await fetch(url,{cache:"no-store"});if(!r.ok)return;
+  var r=await fetch(window.mkEadUrl(certCaminhoRemoto("json"))+"?t="+Date.now(),{cache:"no-store"});
+  if(!r.ok)r=await fetch(SB_URL+"/storage/v1/object/public/ead-videos/"+certCaminhoRemoto("json")+"?t="+Date.now(),{cache:"no-store"});
+  if(!r.ok)return;
   var remoto=certNormalizarModelo(await r.json());
   if(remoto.atualizadoEm<=(certModelo.atualizadoEm||0))return;
   if(remoto.imagemUrl){try{remoto.imagem=await certImagemUrlParaDataUrl(remoto.imagemUrl)}catch(e){}}
@@ -1960,9 +2002,9 @@ var BASE_AULAS=(__projBase==="libero-seguranca-nts0392")?3:((__projBase==="resga
    em sequência, sem repetir o mesmo treinamento enviado pelo administrador. */
 var DS_ORDEM_NR=["nrs-saneamento-fundamentos","nrs-saneamento-maquinas-eletricidade","nrs-saneamento-confinado-altura","nrs-saneamento-higiene-via-clima","pae-mantiqueira-cacapava","sabesp-anexo3-orientacoes-emergencia"];
 var dsPlaylist=[
- {titulo:"📽️ Aula 1 — Treinamento do Líbero de Segurança",src:"https://pxgseazqbdsiqinrosio.supabase.co/storage/v1/object/public/ead-videos/libero-seguranca/aula1-libero.mp4?v=36"},
- {titulo:"📽️ Aula 2 — Como preencher o checklist no Obrasoft",src:"https://pxgseazqbdsiqinrosio.supabase.co/storage/v1/object/public/ead-videos/checklist-obrasoft/aula2-checklist.mp4?v=36"},
- {titulo:"📽️ Aula 3 — Resgate na vala",src:"https://pxgseazqbdsiqinrosio.supabase.co/storage/v1/object/public/ead-videos/resgate-na-vala/aula3-resgate-vala.mp4?v=36"}
+ {titulo:"📽️ Aula 1 — Treinamento do Líbero de Segurança",src:"https://servidor.mkaudiovisualoficial.com.br/midia/ead/libero-seguranca/aula1-libero.mp4?v=36"},
+ {titulo:"📽️ Aula 2 — Como preencher o checklist no Obrasoft",src:"https://servidor.mkaudiovisualoficial.com.br/midia/ead/checklist-obrasoft/aula2-checklist.mp4?v=36"},
+ {titulo:"📽️ Aula 3 — Resgate na vala",src:"https://servidor.mkaudiovisualoficial.com.br/midia/ead/resgate-na-vala/aula3-resgate-vala.mp4?v=36"}
 ].concat((typeof PROJETOS_NR!=="undefined")?DS_ORDEM_NR.filter(function(id){return PROJETOS_NR[id]}).map(function(id){return {titulo:"📽️ "+PROJETOS_NR[id].nome,src:PROJETOS_NR[id].video}}):[]);
 var DS_BASE_QTD=dsPlaylist.length;
 var dsTentativas=0;
@@ -2244,7 +2286,7 @@ window.admAdicionarParticipantes=function(){
 /* Anexos PDF por projeto */
 var anexosProjeto=[];
 window.carregarAnexos=function(){
- var fixos=(PROJ_ATUAL==="sabesp-anexo3-orientacoes-emergencia")?[{"titulo": "🖼️ Figura do documento — Setores Administrativos", "descricao": "Cartaz de Orientações de Emergência dos Setores Administrativos. Toque para abrir e ampliar.", "url": "https://pxgseazqbdsiqinrosio.supabase.co/storage/v1/object/public/ead-videos/sabesp-anexo3/figura-setores-administrativos.png?v=41"}, {"titulo": "🖼️ Figura do documento — Manutenção Eletromecânica", "descricao": "Cartaz com espaço confinado, eletricidade, animais peçonhentos e vasos de pressão. Toque para ampliar.", "url": "https://pxgseazqbdsiqinrosio.supabase.co/storage/v1/object/public/ead-videos/sabesp-anexo3/figura-manutencao-eletromecanica.png?v=41"}, {"titulo": "🖼️ Figura do documento — Laboratório", "descricao": "Cartaz com derramamento e vazamento de produtos químicos. Toque para ampliar.", "url": "https://pxgseazqbdsiqinrosio.supabase.co/storage/v1/object/public/ead-videos/sabesp-anexo3/figura-laboratorio.png?v=41"}, {"titulo": "🖼️ Figura do documento — ETA com cloro gás", "descricao": "Cartaz da Estação de Tratamento de Água com cloro gás. Toque para ampliar.", "url": "https://pxgseazqbdsiqinrosio.supabase.co/storage/v1/object/public/ead-videos/sabesp-anexo3/figura-eta-cloro-gas.png?v=41"}, {"titulo": "🖼️ Figura do documento — Telefones úteis", "descricao": "SAMU 192, Bombeiros 193, Instituto Butantan, CETESB e COC. Toque para ampliar.", "url": "https://pxgseazqbdsiqinrosio.supabase.co/storage/v1/object/public/ead-videos/sabesp-anexo3/figura-telefones-uteis.png?v=41"}, {"titulo": "Anexo III — Orientações de Emergência Sabesp (PDF)", "descricao": "Documento completo PE-PESSOAS0013 V.1.", "url": "https://pxgseazqbdsiqinrosio.supabase.co/storage/v1/object/public/ead-videos/sabesp-anexo3/anexo-iii-orientacoes-emergencia-sabesp.pdf"}]:((PROJ_ATUAL==="pae-mantiqueira-cacapava")?[{titulo:"🗺️ Mapa da rota de emergência — Mantiqueira até o Pronto Socorro FUSAM (imagem do documento)",descricao:"Imagem do mapa que consta no PAE oficial. Toque para abrir e ampliar.",url:"https://pxgseazqbdsiqinrosio.supabase.co/storage/v1/object/public/ead-videos/pae-mantiqueira/mapa-rota-fusam.jpg?v=40"},{titulo:"🖼️ Figura do documento — Ponto de encontro",descricao:"Placa do ponto de encontro que consta no PAE oficial. Toque para abrir e ampliar.",url:"https://pxgseazqbdsiqinrosio.supabase.co/storage/v1/object/public/ead-videos/pae-mantiqueira/figura-ponto-encontro.jpg?v=40"},{titulo:"🖼️ Figura do documento — Fluxograma de emergência",descricao:"Fluxo geral de emergência do PAE oficial. Toque para abrir e ampliar.",url:"https://pxgseazqbdsiqinrosio.supabase.co/storage/v1/object/public/ead-videos/pae-mantiqueira/figura-fluxograma-emergencia.png?v=40"},{titulo:"🖼️ Figura do documento — Extintor de incêndio",descricao:"Figura do extintor que consta no PAE oficial. Toque para abrir e ampliar.",url:"https://pxgseazqbdsiqinrosio.supabase.co/storage/v1/object/public/ead-videos/pae-mantiqueira/figura-extintor.png?v=40"},{titulo:"🖼️ Figura do documento — Logo REP Engenharia",descricao:"Logo da REP Engenharia que consta no PAE oficial. Toque para abrir e ampliar.",url:"https://pxgseazqbdsiqinrosio.supabase.co/storage/v1/object/public/ead-videos/pae-mantiqueira/figura-logo-rep.png?v=40"},{titulo:"PAE — Plano de Atendimento Emergencial Mantiqueira Caçapava (PDF)",descricao:"Documento completo do plano (REP Engenharia), com o mapa na página da rota.",url:"https://pxgseazqbdsiqinrosio.supabase.co/storage/v1/object/public/ead-videos/pae-mantiqueira/pae-mantiqueira-cacapava.pdf"}]:((typeof PROJETOS_NR!=="undefined"&&PROJETOS_NR[PROJ_ATUAL])?[{titulo:"Apostila — Principais NRs aplicáveis às obras de saneamento (PDF)",descricao:"Material completo da apresentação MRRT.",url:PDF_NR}]:[]));
+ var fixos=(PROJ_ATUAL==="sabesp-anexo3-orientacoes-emergencia")?[{"titulo": "🖼️ Figura do documento — Setores Administrativos", "descricao": "Cartaz de Orientações de Emergência dos Setores Administrativos. Toque para abrir e ampliar.", "url": "https://servidor.mkaudiovisualoficial.com.br/midia/ead/sabesp-anexo3/figura-setores-administrativos.png?v=41"}, {"titulo": "🖼️ Figura do documento — Manutenção Eletromecânica", "descricao": "Cartaz com espaço confinado, eletricidade, animais peçonhentos e vasos de pressão. Toque para ampliar.", "url": "https://servidor.mkaudiovisualoficial.com.br/midia/ead/sabesp-anexo3/figura-manutencao-eletromecanica.png?v=41"}, {"titulo": "🖼️ Figura do documento — Laboratório", "descricao": "Cartaz com derramamento e vazamento de produtos químicos. Toque para ampliar.", "url": "https://servidor.mkaudiovisualoficial.com.br/midia/ead/sabesp-anexo3/figura-laboratorio.png?v=41"}, {"titulo": "🖼️ Figura do documento — ETA com cloro gás", "descricao": "Cartaz da Estação de Tratamento de Água com cloro gás. Toque para ampliar.", "url": "https://servidor.mkaudiovisualoficial.com.br/midia/ead/sabesp-anexo3/figura-eta-cloro-gas.png?v=41"}, {"titulo": "🖼️ Figura do documento — Telefones úteis", "descricao": "SAMU 192, Bombeiros 193, Instituto Butantan, CETESB e COC. Toque para ampliar.", "url": "https://servidor.mkaudiovisualoficial.com.br/midia/ead/sabesp-anexo3/figura-telefones-uteis.png?v=41"}, {"titulo": "Anexo III — Orientações de Emergência Sabesp (PDF)", "descricao": "Documento completo PE-PESSOAS0013 V.1.", "url": "https://servidor.mkaudiovisualoficial.com.br/midia/ead/sabesp-anexo3/anexo-iii-orientacoes-emergencia-sabesp.pdf"}]:((PROJ_ATUAL==="pae-mantiqueira-cacapava")?[{titulo:"🗺️ Mapa da rota de emergência — Mantiqueira até o Pronto Socorro FUSAM (imagem do documento)",descricao:"Imagem do mapa que consta no PAE oficial. Toque para abrir e ampliar.",url:"https://servidor.mkaudiovisualoficial.com.br/midia/ead/pae-mantiqueira/mapa-rota-fusam.jpg?v=40"},{titulo:"🖼️ Figura do documento — Ponto de encontro",descricao:"Placa do ponto de encontro que consta no PAE oficial. Toque para abrir e ampliar.",url:"https://servidor.mkaudiovisualoficial.com.br/midia/ead/pae-mantiqueira/figura-ponto-encontro.jpg?v=40"},{titulo:"🖼️ Figura do documento — Fluxograma de emergência",descricao:"Fluxo geral de emergência do PAE oficial. Toque para abrir e ampliar.",url:"https://servidor.mkaudiovisualoficial.com.br/midia/ead/pae-mantiqueira/figura-fluxograma-emergencia.png?v=40"},{titulo:"🖼️ Figura do documento — Extintor de incêndio",descricao:"Figura do extintor que consta no PAE oficial. Toque para abrir e ampliar.",url:"https://servidor.mkaudiovisualoficial.com.br/midia/ead/pae-mantiqueira/figura-extintor.png?v=40"},{titulo:"🖼️ Figura do documento — Logo REP Engenharia",descricao:"Logo da REP Engenharia que consta no PAE oficial. Toque para abrir e ampliar.",url:"https://servidor.mkaudiovisualoficial.com.br/midia/ead/pae-mantiqueira/figura-logo-rep.png?v=40"},{titulo:"PAE — Plano de Atendimento Emergencial Mantiqueira Caçapava (PDF)",descricao:"Documento completo do plano (REP Engenharia), com o mapa na página da rota.",url:"https://servidor.mkaudiovisualoficial.com.br/midia/ead/pae-mantiqueira/pae-mantiqueira-cacapava.pdf"}]:((typeof PROJETOS_NR!=="undefined"&&PROJETOS_NR[PROJ_ATUAL])?[{titulo:"Apostila — Principais NRs aplicáveis às obras de saneamento (PDF)",descricao:"Material completo da apresentação MRRT.",url:PDF_NR}]:[]));
  fetch(SB+"/rest/v1/ead_anexos?projeto=eq."+encodeURIComponent(PROJ_ATUAL)+"&select=id,titulo,descricao,arquivo,url,tipo,ordem,ativo&order=ordem.asc,criado_em.asc",{headers:hdrs()})
  .then(function(r){return r.ok?r.json():[]}).catch(function(){return[]})
  .then(function(rows){
@@ -2252,7 +2294,7 @@ window.carregarAnexos=function(){
   var todos=fixos.concat(anexosProjeto);
   var box=$("listaAnexos");
   if(box)box.innerHTML=todos.length?todos.map(function(a){
-   var url=a.url||(SB+"/storage/v1/object/public/"+BUCKET+"/"+a.arquivo);
+   var url=a.arquivo?window.mkEadUrl(a.arquivo):window.mkEadReescrever(a.url||"");
    return '<p>📎 <a href="'+esc(url)+'" target="_blank" rel="noopener"><b>'+esc(a.titulo)+'</b></a>'+(a.descricao?'<br><span class="hint">'+esc(a.descricao)+'</span>':'')+'</p>'}).join("")
    :'<p class="hint">Nenhum anexo neste treinamento.</p>';
   var adm=$("admAnexos");
@@ -2268,11 +2310,13 @@ window.admAdicionarAnexo=function(){
  var id=Date.now().toString(36)+Math.random().toString(36).slice(2,8);
  var caminho=PROJ_ATUAL+"/anexos/"+id+"."+ext;
  var btn=$("btnAddAnexo");btn.disabled=true;$("anxMsg").textContent="Enviando anexo para o servidor…";
- fetch(SB+"/storage/v1/object/"+BUCKET+"/"+caminho,{method:"POST",
+ window.mkEadSubir(caminho,arq,arq.type||"application/pdf")
+ .catch(function(){return fetch(SB+"/storage/v1/object/"+BUCKET+"/"+caminho,{method:"POST",
   headers:{apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":arq.type||"application/pdf","x-upsert":"false"},body:arq})
- .then(function(r){if(!r.ok)throw new Error("upload "+r.status);
+  .then(function(r){if(!r.ok)throw new Error("upload "+r.status);return SB+"/storage/v1/object/public/"+BUCKET+"/"+caminho})})
+ .then(function(urlSubida){
   var rec={id:id,projeto:PROJ_ATUAL,titulo:titulo,descricao:$("anxDesc").value.trim(),arquivo:caminho,
-   url:SB+"/storage/v1/object/public/"+BUCKET+"/"+caminho,tipo:arq.type||"application/pdf",ordem:anexosProjeto.length+1,ativo:true};
+   url:urlSubida,tipo:arq.type||"application/pdf",ordem:anexosProjeto.length+1,ativo:true};
   return fetch(SB+"/rest/v1/ead_anexos",{method:"POST",headers:hdrs({Prefer:"return=minimal"}),body:JSON.stringify(rec)})
   .then(function(r2){if(!r2.ok)throw new Error("tabela "+r2.status);return rec})})
  .then(function(){btn.disabled=false;$("anxTitulo").value=$("anxDesc").value="";$("anxArquivo").value="";
@@ -2360,7 +2404,7 @@ window.admNovaSenha=function(login){
    Aulas 1 e 2, como na v2 — nada quebra. ===== */
 var BUCKET="ead-videos";
 var videosServidor=[];
-function urlVideo(v){var u=v.url||(SB+"/storage/v1/object/public/"+BUCKET+"/"+v.arquivo);return u+(u.indexOf("?")>=0?"&":"?")+"v=35"}
+function urlVideo(v){var u=v.arquivo?window.mkEadUrl(v.arquivo):window.mkEadReescrever(v.url||"");return u+(u.indexOf("?")>=0?"&":"?")+"v=43"}
 function carregarVideosServidor(){
  var proj=window.__eadProjetoId||"libero-seguranca-nts0392";
  var todos=fetch(SB+"/rest/v1/ead_videos?select=id,curso,titulo,descricao,arquivo,url,ordem,ativo,criado_em&order=ordem.asc,criado_em.asc",{headers:hdrs()})
@@ -2462,16 +2506,25 @@ window.admAdicionarVideo=function(){
  var caminho=(window.CURSO||"libero-seguranca-nts0392")+"/"+id+"."+ext;
  var btn=$("btnAddVideo");btn.disabled=true;
  $("vidMsg").textContent="Enviando o vídeo para o servidor… 0% (não feche esta tela)";
+ var cfgSrv=window.mkEadCfg(),tentouApoio=false;
  var xhr=new XMLHttpRequest();
- xhr.open("POST",SB+"/storage/v1/object/"+BUCKET+"/"+caminho);
- xhr.setRequestHeader("apikey",KEY);xhr.setRequestHeader("Authorization","Bearer "+KEY);
- xhr.setRequestHeader("Content-Type",arq.type||"video/mp4");xhr.setRequestHeader("x-upsert","false");
+ function abrirEnvio(apoio){
+  if(apoio){xhr.open("POST",SB+"/storage/v1/object/"+BUCKET+"/"+caminho);
+   xhr.setRequestHeader("apikey",KEY);xhr.setRequestHeader("Authorization","Bearer "+KEY);
+   xhr.setRequestHeader("x-upsert","false");}
+  else{xhr.open("POST",cfgSrv.url+"/api/midia/ead?nome="+encodeURIComponent(caminho)+"&publico=1&sufixo=nao");
+   xhr.setRequestHeader("X-MK-Chave",cfgSrv.chave);}
+  xhr.setRequestHeader("Content-Type",arq.type||"video/mp4");}
+ abrirEnvio(!cfgSrv.chave);tentouApoio=!cfgSrv.chave;
  xhr.upload.onprogress=function(e){if(e.lengthComputable)$("vidMsg").textContent="Enviando o vídeo para o servidor… "+Math.round(e.loaded/e.total*100)+"% (não feche esta tela)"};
- xhr.onerror=function(){btn.disabled=false;$("vidMsg").textContent="⚠️ Falha de rede no envio. Confira a internet e tente de novo."};
+ xhr.onerror=function(){if(!tentouApoio){tentouApoio=true;$("vidMsg").textContent="Servidor MK não respondeu; enviando pelo apoio…";abrirEnvio(true);xhr.send(arq);return}
+  btn.disabled=false;$("vidMsg").textContent="⚠️ Falha de rede no envio. Confira a internet e tente de novo."};
  xhr.onload=function(){
-  if(xhr.status<200||xhr.status>=300){btn.disabled=false;
-   $("vidMsg").textContent="⚠️ O servidor recusou o vídeo (código "+xhr.status+"). Rode o schema-ead-v4.sql 1 vez no Supabase (cria o espaço de vídeos) e tente de novo.";return}
-  var url=SB+"/storage/v1/object/public/"+BUCKET+"/"+caminho;
+  if(xhr.status<200||xhr.status>=300){
+   if(!tentouApoio){tentouApoio=true;$("vidMsg").textContent="Servidor MK recusou ("+xhr.status+"); enviando pelo apoio…";abrirEnvio(true);xhr.send(arq);return}
+   btn.disabled=false;
+   $("vidMsg").textContent="⚠️ O servidor recusou o vídeo (código "+xhr.status+"). Confira a internet e tente de novo.";return}
+  var url=tentouApoio?(SB+"/storage/v1/object/public/"+BUCKET+"/"+caminho):window.mkEadUrl(caminho);
   var rec={id:id,curso:(window.CURSO||"libero-seguranca-nts0392"),titulo:titulo,descricao:desc,arquivo:caminho,url:url,ordem:videosServidor.length+BASE_AULAS+1,ativo:true};
   fetch(SB+"/rest/v1/ead_videos",{method:"POST",headers:hdrs({Prefer:"return=minimal"}),body:JSON.stringify(rec)})
   .then(function(r){if(!r.ok)throw new Error("http "+r.status);
@@ -2479,7 +2532,7 @@ window.admAdicionarVideo=function(){
   .then(function(){
    videosServidor.push(rec);lsSet("ead-videos-cache",videosServidor);
    $("vidTitulo").value=$("vidDesc").value="";$("vidArquivo").value="";btn.disabled=false;
-   $("vidMsg").textContent="✅ Vídeo guardado no servidor e já reproduzindo no curso (celular, qualquer aparelho e Datashow).";
+   $("vidMsg").textContent=tentouApoio?"✅ Vídeo guardado no apoio (Servidor MK não respondeu/sem chave neste aparelho) e já reproduzindo no curso.":"✅ Vídeo guardado no Servidor MK e já reproduzindo no curso (celular, qualquer aparelho e Datashow).";
    renderAulasExtras();admRenderVideos()})
   .catch(function(){btn.disabled=false;
    $("vidMsg").textContent="⚠️ O arquivo subiu, mas não consegui cadastrar o vídeo na lista. Rode o schema-ead-v4.sql 1 vez no Supabase e adicione de novo."})};
@@ -2495,7 +2548,8 @@ window.admVideoExcluir=function(id){
  if(!v||!confirm("Excluir o vídeo “"+v.titulo+"” do servidor e do curso?"))return;
  fetch(SB+"/rest/v1/ead_videos?id=eq."+encodeURIComponent(id),{method:"DELETE",headers:hdrs({Prefer:"return=minimal"})})
  .then(function(r){if(!r.ok)throw new Error("http");
-  return fetch(SB+"/storage/v1/object/"+BUCKET+"/"+v.arquivo,{method:"DELETE",headers:hdrs()}).catch(function(){})})
+  var c=window.mkEadCfg();
+  return (c.chave?fetch(c.url+"/api/midia/ead/"+v.arquivo+"?publico=1",{method:"DELETE",headers:{"X-MK-Chave":c.chave}}):Promise.reject(new Error("sem-chave"))).catch(function(){})})
  .then(function(){videosServidor=videosServidor.filter(function(x){return x.id!==id});
   lsSet("ead-videos-cache",videosServidor);renderAulasExtras();admRenderVideos();
   $("vidMsg").textContent="Vídeo excluído do servidor e do curso."})
